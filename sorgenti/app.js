@@ -15,9 +15,27 @@
   const PREMIUM = { link: '', verifica: '', prezzo: '2,99 €', gratis: 3 };
   if (/[?&]provaPremium=1/.test(location.search)) PREMIUM.link = '#premium'; // solo per provare il blocco: non sblocca niente
 
-  // Prova con gli amici: per chi apre Cassandra normalmente NON parte nessuna chiamata.
+  // Contatore anonimo: aggiunge 1 a un totale del giorno (aperture, usi, ritorni, condivisioni, errori). Mai la chat, i nomi o un codice.
+  // Sul dispositivo restano solo le cose già contate, per non contarle due volte. Si spegne da privacy.html o con Global Privacy Control.
+  const CONTA = { indirizzo: 'https://itnueqnmnbaphckdonjn.supabase.co', chiave: 'sb_publishable_a9N78fLjSYED6aUbjL-uQQ_TOCGWq-l' };
+  const CHIAVE_CONTA = 'pizia.conta', CHIAVE_NON_CONTARE = 'pizia.nonContare';
+  function conta(evento) {
+    try {
+      if (location.hostname !== 'polyglottentacle.github.io' || navigator.globalPrivacyControl || localStorage.getItem(CHIAVE_NON_CONTARE)) return;
+      const d = new Date(), oggi = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      const gia = JSON.parse(localStorage.getItem(CHIAVE_CONTA)) || {};
+      const unaVolta = evento === 'uso' || evento === 'ritorno' || evento === 'condiviso';
+      if (gia[evento] && (unaVolta || gia[evento] === oggi)) return; // aperture ed errori: al massimo uno al giorno
+      if (evento === 'ritorno' && (!gia.uso || gia.uso === oggi)) return; // torna chi l'ha già usata in un altro giorno
+      gia[evento] = oggi;
+      localStorage.setItem(CHIAVE_CONTA, JSON.stringify(gia));
+      fetch(CONTA.indirizzo + '/rest/v1/rpc/conta', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: CONTA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_progetto: 'cassandra', p_evento: evento }) }).catch(() => {});
+    } catch (e) { /* senza memoria non si conta: l'app funziona lo stesso */ }
+  }
+
+  // Prova con gli amici: per chi apre Cassandra normalmente non parte niente della sua chat.
   // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
-  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-21' };
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-22' };
   const CHIAVE_PROVA = 'pizia.prova';
   const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
   let codiceProva = null, battito = null;
@@ -107,7 +125,7 @@
     if (!codiceProva) return Promise.resolve(null);
     return chiama('segna', { p_codice: codiceProva, p_tipo: tipo, p_dati: dati || null, p_versione: PROVA.versione, p_lingua: lingua, p_dispositivo: navigator.userAgent }).catch(() => null);
   }
-  window.cassandraSegnaErrore = (testo) => { segna('errore', { testo: String(testo).slice(0, 500), dove: 'pagina' }); };
+  window.cassandraSegnaErrore = (testo) => { conta('errore'); segna('errore', { testo: String(testo).slice(0, 500), dove: 'pagina' }); };
   function pulisciIndirizzo() { try { history.replaceState(null, '', location.pathname); } catch (e) { /* resta com'è */ } }
   function mostraProva(attiva) { // chi è in prova lo vede sempre, e può uscire
     $('fasciaProva').hidden = !attiva;
@@ -237,6 +255,7 @@
       bottone.disabled = false;
       bottone.textContent = t('Rifai la martellata');
       if (!rivelato) { rivelato = true; rivela(); }
+      conta('uso');
     }
     bottone.onclick = async () => {
       bottone.disabled = true;
@@ -833,6 +852,7 @@
       } catch (e) { /* le foto sono un di più: se non si leggono, il responso resta */ }
     } catch (e) {
       errore.textContent = e && e.message ? e.message : t('Non riesco a leggere questo file.');
+      conta('errore');
       segna('errore', { testo: String(e && e.message || e).slice(0, 500), dove: 'file', peso: file && file.size });
       errore.hidden = false;
     }
@@ -903,6 +923,7 @@
 
   // manda l'indirizzo dell'app a qualcuno: parte solo il link, mai la chat
   $('manda').onclick = async () => {
+    conta('condiviso');
     const indirizzo = 'https://polyglottentacle.github.io/cassandra/';
     if (navigator.share) {
       try { await navigator.share({ title: 'Cassandra', text: t('Analizza le tue chat di WhatsApp: gratis, e la chat resta sul tuo telefono.'), url: indirizzo }); return; }
@@ -926,5 +947,6 @@
   disegnaArchivio();
   controllaPagamento();
   avviaProva();
+  conta('apertura'); conta('ritorno');
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
