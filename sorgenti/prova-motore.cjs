@@ -1,0 +1,35 @@
+// Esportazioni ricostruite a memoria dei testi di WhatsApp: vanno confermate con file veri.
+const P = require('../pizia.js'); const L='\u200e', N='\u202f';
+const ios=(d,n,t,s)=>`[${d}] ${n}: ${s?L:''}${t}`;
+const casi={
+ es_ios:[['cif','Los mensajes y las llamadas están cifrados de extremo a extremo.'],['sis','Bloqueaste a este contacto.'],['chi','Llamada perdida'],['eli','Se eliminó este mensaje.'],['eli','Eliminaste este mensaje.'],['med','imagen omitida'],['med','<adjunto: 0001-PHOTO.jpg>']],
+ pt_ios:[['cif','As mensagens e as chamadas são protegidas com a criptografia de ponta a ponta.'],['sis','Você bloqueou este contato.'],['chi','Ligação de voz perdida'],['eli','Mensagem apagada'],['eli','Você apagou esta mensagem.'],['med','imagem ocultada'],['med','<anexado: 0001-PHOTO.jpg>']],
+ fr_ios:[['cif','Les messages et les appels sont chiffrés de bout en bout.'],['sis','Vous avez bloqué ce contact.'],['chi','Appel vocal manqué'],['eli','Ce message a été supprimé.'],['eli','Vous avez supprimé ce message.'],['med','image absente'],['med','<pièce jointe : 0001-PHOTO.jpg>']],
+ de_ios:[['cif','Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt.'],['sis','Du hast diesen Kontakt blockiert.'],['chi','Verpasster Sprachanruf'],['eli','Diese Nachricht wurde gelöscht.'],['eli','Du hast diese Nachricht gelöscht.'],['med','Bild weggelassen'],['med','<Anhang: 0001-PHOTO.jpg>']],
+ it_ios:[['cif','I messaggi e le chiamate sono crittografati end-to-end.'],['sis','Hai bloccato questo contatto.'],['chi','Chiamata persa'],['eli','Questo messaggio è stato eliminato.'],['eli','Hai eliminato questo messaggio.'],['med','immagine omessa'],['med','<allegato: 0001-PHOTO.jpg>']],
+ en_ios:[['cif','Messages and calls are end-to-end encrypted.'],['sis','You blocked this contact.'],['chi','Missed voice call'],['eli','This message was deleted.'],['eli','You deleted this message.'],['med','image omitted'],['med','<attached: 0001-PHOTO.jpg>']],
+ nl_ios:[['cif','Berichten en oproepen zijn end-to-end versleuteld.'],['sis','Je hebt dit contact geblokkeerd.'],['chi','Gemiste spraakoproep'],['eli','Dit bericht is verwijderd.'],['eli','Je hebt dit bericht verwijderd.'],['med','afbeelding weggelaten'],['med','<bijgevoegd: 0001-PHOTO.jpg>']]};
+let ok=0,ko=0; const v=(n,c,x)=>{c?ok++:(ko++,console.log('  NO',n,x===undefined?'':JSON.stringify(x)));};
+for(const k in casi){const r=casi[k].map((c,i)=>ios(`23/11/26, 07:2${i}:10`,'Ana',c[1],true)).concat(ios('23/11/26, 07:30:10','Luca','ciao'));
+ const l=P.leggi(r.join('\n')),s=P.statistiche(l); casi[k].forEach((c,i)=>{const att={cif:'sistema',sis:'sistema',chi:'sistema',eli:'eliminato',med:'media'}[c[0]];v(k+' «'+c[1]+'»',l.messaggi[i].tipo===att,l.messaggi[i].tipo);});
+ v(k+' blocchi 1',s.blocchiTuoi===1,s.blocchiTuoi); v(k+' chiamate 1',s.chiamate===1,s.chiamate);}
+// Android: file omessi e formati di data dei vari Paesi
+for(const t of ['<Multimedia omitido>','<Mídia oculta>','<Ficheiro não revelado>','<Médias omis>','<Medien ausgeschlossen>','<Media omessi>','<Media omitted>','<Media weggelaten>','IMG-1.jpg (archivo adjunto)','IMG-1.jpg (arquivo anexado)','IMG-1.jpg (fichier joint)','IMG-1.jpg (Datei angehängt)']){const l=P.leggi('23/11/26, 07:23 - Ana: '+t);v('android '+t,l.messaggi[0].tipo==='media',l.messaggi[0].tipo);}
+const D=(g)=>g.toLocaleString('sv');
+for(const [n,r,a] of [['Brasile','23/11/2026 07:23 - Ana: oi','2026-11-23 07:23:00'],['USA',`11/23/26, 7:23${N}PM - Ana: hi`,'2026-11-23 19:23:00'],['Germania','23.11.26, 07:23 - Ana: hi','2026-11-23 07:23:00'],['Messico','23/11/2026 7:23 p. m. - Ana: hola','2026-11-23 19:23:00'],['Messico nbsp','23/11/2026 7:23 p.\u00a0m. - Ana: hola','2026-11-23 19:23:00'],['Francia','23/11/2026 à 07:23 - Ana: salut','2026-11-23 07:23:00'],['Indonesia','23/11/26 07.23 - Ana: hai','2026-11-23 07:23:00'],['India','23/11/26, 7:23 am - Ana: hi','2026-11-23 07:23:00'],['Ungheria','2026. 11. 23. 7:23 - Ana: szia','2026-11-23 07:23:00'],['Canada iPhone','[2026-11-23, 7:23:10 PM] Ana: hi','2026-11-23 19:23:10']]){const l=P.leggi(r);v('data '+n,l.messaggi[0]&&D(l.messaggi[0].timestamp)===a,l.messaggi[0]&&D(l.messaggi[0].timestamp));}
+// USA senza nessun giorno sopra il 12: decide l'ordine cronologico
+{const l=P.leggi(['1/2/26, 9:00 AM - A: hi','1/5/26, 9:00 AM - B: hi','1/9/26, 9:00 AM - A: hi','2/1/26, 9:00 AM - B: hi','2/3/26, 9:00 AM - A: hi'].join('\n'));v('USA ambiguo',D(l.messaggi[4].timestamp).startsWith('2026-02-03'),D(l.messaggi[4].timestamp));}
+{const l=P.leggi(['1/2/26, 09:00 - A: hi','5/2/26, 09:00 - B: hi','9/2/26, 09:00 - A: hi','1/3/26, 09:00 - B: hi'].join('\n'));v('Europa ambiguo',D(l.messaggi[3].timestamp).startsWith('2026-03-01'),D(l.messaggi[3].timestamp));}
+// messaggi modificati: la nota non deve entrare nelle parole
+for(const t of ['<Questo messaggio è stato modificato>','<This message was edited>','<Se editó este mensaje.>','<Mensagem editada>','<Ce message a été modifié>','<Diese Nachricht wurde bearbeitet.>','<Dit bericht is bewerkt>']){const l=P.leggi('23/11/26, 07:23 - Ana: pizza '+L+t);v('modificato '+t,l.messaggi[0].testo.trim()==='pizza',l.messaggi[0].testo);}
+// parole vere che NON devono diventare avvisi
+for(const t of ['no me llames, llamada perdida de tiempo','ich habe das Bild vergessen','je suis absente demain','ho cancellato la cena','você apagou a luz?','fatto <3 ti amo <3','a < b e b > c','elle est absente'])
+ {const l=P.leggi('23/11/26, 07:23 - Ana: '+t);v('testo vero «'+t+'»',l.messaggi[0].tipo==='testo'&&l.messaggi[0].testo===t,l.messaggi[0]);}
+// lessico: ogni lingua deve accendere i temi
+const tema=(t,id)=>{const s=P.statistiche(P.leggi('23/11/26, 07:23 - Ana: '+t+'\n23/11/26, 07:24 - B: x'));const z=(s.temi||[]).find(q=>q.id===id);return !!(z&&z.totale);};
+for(const [t,id] of [['je t’aime fort','amore'],["je t'aime",'amore'],['Ich liebe dich','amore'],['hab dich lieb','amore'],['amo você','amore'],['te amo','amore'],['tu me manques','manchi'],['ich vermisse dich','manchi'],['que saudade de você','manchi'],['désolée','scuse'],['Entschuldigung!','scuse'],['me desculpa','scuse'],['beijos','baci'],['gros bisous','baci'],['Küsschen','baci'],['meu namorado','coppia'],['ma copine','coppia'],['mein Mann','coppia'],['jaloux','gelosia'],['eifersüchtig','gelosia'],['ciúmes','gelosia'],['somos só amigos','soloamici'],['on est juste amis','soloamici'],['nur Freunde','soloamici'],['mon cœur','nomignoli'],['Schatz','nomignoli'],['ich verspreche es','promesse'],['para sempre','promesse']])v('tema '+id+' «'+t+'»',tema(t,id));
+v('nu olandese non è intimità',!tema('wat doe je nu','intimita'));
+const tono=(t,q)=>P.statistiche(P.leggi('23/11/26, 07:23 - Ana: '+t)).mesi[0][q]===1;
+for(const t of ['merci','danke dir','obrigada','ich bin glücklich','muito feliz','saudades','superbe'])v('bello '+t,tono(t,'belli'));
+for(const t of ['je te déteste','ich hasse das','que raiva','odeio isso','je suis en colère','lass mich in Ruhe','cala a boca'])v('brutto '+t,tono(t,'brutti'));
+console.log(ok + ' ok, ' + ko + ' no'); process.exit(ko ? 1 : 0);

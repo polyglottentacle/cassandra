@@ -6,7 +6,7 @@
 |---|---|
 | `pagina.html` | struttura e stile della pagina |
 | `../pizia.js` | lettura della chat, conti e giudizio |
-| `lingue.js` | traduzioni inglese, olandese, spagnolo |
+| `lingue.js` | traduzioni inglese, olandese, spagnolo, portoghese, francese, tedesco |
 | `app.js` | quello che si vede e si tocca, consenso compreso |
 
 Dopo una modifica:
@@ -17,4 +17,6 @@ Dopo una modifica:
 
 Pubblicare vuol dire portare le modifiche sul ramo `main`.
 
-In `lingue.js` lo spagnolo è una lista a parte, nello stesso ordine delle frasi: ogni frase nuova va aggiunta in tutte e due, nella stessa posizione.
+In `lingue.js` spagnolo, portoghese, francese e tedesco sono liste a parte, nello stesso ordine delle frasi: ogni frase nuova va aggiunta in tutte, nella stessa posizione. Se una lista è più corta l'app si ferma e lo dice.
+
+`node sorgenti/prova-motore.cjs` controlla che il motore riconosca avvisi, date e parole dei vari Paesi.

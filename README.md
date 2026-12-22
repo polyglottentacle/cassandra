@@ -22,9 +22,13 @@ No hace falta saber programar, crear una cuenta ni instalar nada.
 
 Es un juego con reglas fijas, no una sentencia: los números no conocen vuestra vida.
 
+## In English
+
+Export a WhatsApp chat (“Without media”), open [Cassandra](https://polyglottentacle.github.io/cassandra/), choose the file and swing the hammer. Free, no account, and in normal use the chat never leaves your phone. Available in English, Spanish, Portuguese, French, German, Italian and Dutch.
+
 ## In italiano
 
-Esporta una chat da WhatsApp («Senza media»), apri [Cassandra](https://polyglottentacle.github.io/cassandra/), scegli il file e dai la martellata. È gratis e la chat resta sul tuo telefono. Disponibile in italiano, spagnolo, inglese e olandese.
+Esporta una chat da WhatsApp («Senza media»), apri [Cassandra](https://polyglottentacle.github.io/cassandra/), scegli il file e dai la martellata. È gratis e la chat resta sul tuo telefono. Disponibile in italiano, spagnolo, inglese, olandese, portoghese, francese e tedesco.
 
 ## Para quien programa
 

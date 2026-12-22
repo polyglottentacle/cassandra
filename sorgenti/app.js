@@ -9,7 +9,7 @@
   const CHIAVE = 'pizia.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'pizia.premium';
   const ETICHETTE = [K('Coppia'), K('Crush'), K('Famiglia'), K('Amicizia'), K('Lavoro')]; // in memoria restano in italiano
   const PAGINE = [['giudizio', K('Giudizio')], ['frasi', K('Frasi')], ['numeri', K('Numeri')], ['tempo', K('Tempo')], ['chiedi', K('Chiedi')]];
-  const LINGUE = { it: 'it-IT', en: 'en-GB', nl: 'nl-NL', es: 'es-ES' };
+  const LINGUE = { it: 'it-IT', en: 'en-GB', nl: 'nl-NL', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
   const MAX_NOMI = 6;
   // Premium: spento finché «link» è vuoto. link = Payment Link di Stripe; verifica = indirizzo del servizio che conferma il pagamento.
   const PREMIUM = { link: '', verifica: '', prezzo: '2,99 €', gratis: 3 };
@@ -35,7 +35,7 @@
 
   // Prova con gli amici: per chi apre Cassandra normalmente non parte niente della sua chat.
   // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
-  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-23' };
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-24' };
   const CHIAVE_PROVA = 'pizia.prova';
   const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
   let codiceProva = null, battito = null;
@@ -112,7 +112,7 @@
   Object.keys(LINGUE).forEach((l) => {
     const b = el('button', null, l.toUpperCase());
     b.type = 'button'; b.dataset.lingua = l;
-    b.setAttribute('aria-label', { it: 'Italiano', en: 'English', nl: 'Nederlands', es: 'Español' }[l]);
+    b.setAttribute('aria-label', { it: 'Italiano', en: 'English', nl: 'Nederlands', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch' }[l]);
     b.onclick = () => cambiaLingua(l);
     $('lingue').appendChild(b);
   });
@@ -449,11 +449,11 @@
   // che riceve la domanda e il riassunto di soli numeri (mai i messaggi, mai i nomi).
   const DOMANDE = [['ossessione', K('È un\'ossessione o un buon rapporto?')], ['tiene', K('Chi ci tiene di più?')], ['basi', K('Ci sono le basi per un buon rapporto?')], ['guai', K('Devo preoccuparmi di qualcosa?')], ['bene', K('Cosa va bene tra noi?')]];
   const PAROLE = [
-    ['ossessione', /ossession|fissa|obse|geobsed|troppo|too much|demasiado|te veel/i],
-    ['guai', /preoc|worr|zorg|problem|risch|red flag|tossic|toxic|tóxic|giftig|allarm/i],
-    ['tiene', /ci tien|tiene di pi|interess|cares?\b|importa|geeft|\bama\b|love|liefde|quiere|sforz|effort|moeite|esfuerz/i],
-    ['basi', /\bbas[ie]s?\b|futur|toekomst|funzion|durer|\blast\b|\bwork/i],
-    ['bene', /\bbene\b|bell[oae]|good|goed|\bbien\b|positiv|\bwell\b/i]
+    ['ossessione', /ossession|fissa|obse|geobsed|besess|troppo|too much|demasiado|te veel|demais|\btrop\b|zu viel/i],
+    ['guai', /preoc|worr|zorg|problem|risch|red flag|tossic|toxic|tóxic|giftig|allarm|inqui[eè]t|sorgen/i],
+    ['tiene', /ci tien|tiene di pi|interess|cares?\b|importa|geeft|\bama\b|love|liefde|quiere|sforz|effort|moeite|esfuerz|\bliegt\b|tient le plus|\baime|\bliebt/i],
+    ['basi', /\bbas[ie]s?\b|futur|toekomst|funzion|durer|\blast\b|\bwork|avenir|zukunft/i],
+    ['bene', /\bbene\b|bell[oae]|good|goed|\bbien\b|positiv|\bwell\b|\bbem\b|\bbon(ne)?s?\b|\bgut(es)?\b/i]
   ];
   let cervelloSpento = false, ioSono = null;
   function intento(testo) { const p = PAROLE.find((x) => x[1].test(testo)); return p ? p[0] : null; }

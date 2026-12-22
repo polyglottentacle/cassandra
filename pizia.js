@@ -18,54 +18,60 @@
   }
   function K(it) { return it; } // segna una frase che verrà tradotta più tardi
 
-  const DATA ='(\\d{1,4})[\\/.\\-](\\d{1,2})[\\/.\\-](\\d{1,4})';
+  const DATA = '(\\d{1,4})[\\/.\\-]\\s?(\\d{1,2})[\\/.\\-]\\s?(\\d{1,4})\\.?';
   const ORA = '(\\d{1,2})[:.](\\d{2})(?:[:.](\\d{2}))?(?:\\s*([AaPp])\\.?\\s?[Mm]\\.?)?';
   // iOS:     [23/11/26, 07:23:10] Nome: testo
   // Android: 23/11/26, 07:23 - Nome: testo
-  const RE_IOS = new RegExp('^\\[' + DATA + ',?\\s+' + ORA + '\\]\\s?([\\s\\S]*)$');
-  const RE_ANDROID = new RegExp('^' + DATA + ',?\\s+' + ORA + '\\s+[-\\u2013]\\s([\\s\\S]*)$');
+  const RE_IOS = new RegExp('^\\[' + DATA + '(?:,| à| às| um)?\\s+' + ORA + '\\]\\s?([\\s\\S]*)$');
+  const RE_ANDROID = new RegExp('^' + DATA + '(?:,| à| às| um)?\\s+' + ORA + '\\s+[-\\u2013]\\s([\\s\\S]*)$');
 
   const SEGNO = /^[‎‏]+/; // il segno invisibile che WhatsApp mette davanti alle righe speciali
-  const RE_MEDIA = /omess|omitted|weggelaten|omitid|<allegato|<attached|<bijgevoegd|\(file allegato\)|\(file attached\)|\(bestand bijgevoegd\)|^posizione:|^location:|^locatie:|^sondaggio:|^poll:/i;
-  const RE_ELIMINATO = /messaggio è stato eliminato|eliminato questo messaggio|message was deleted|deleted this message|bericht is verwijderd|dit bericht verwijderd/i;
-  const RE_BLOCCO = /bloccato quest[oa] (contatto|persona)|blocked this (contact|person)|dit contact geblokkeerd/i;
-  const RE_CHIAMATA = /chiamata|\bcall\b|oproep/i;
+  const RE_MEDIA = /omess|omitted|weggelaten|omitid|<allegato|<attached|<bijgevoegd|\(file allegato\)|\(file attached\)|\(bestand bijgevoegd\)|^posizione:|^location:|^locatie:|^sondaggio:|^poll:|^<m[ií]dia oculta>|^<ficheiro não revelado>|^<m[ée]dias? omis>|^<medien ausgeschlossen>|^<(adjunto|anexado|anexo|pi[èe]ce jointe|anhang)\s?:|\((archivo adjunto|arquivo anexado|ficheiro anexado|fichier joint|datei angehängt)\)|^[^\s<]+ (ocultad[oa]|absente?|omise?|weggelassen)$|^(ubicación|localização|localisation|standort|encuesta|enquete|sondage|umfrage)\s?:/i;
+  const RE_ELIMINATO = /messaggio è stato eliminato|eliminato questo messaggio|message was deleted|deleted this message|bericht is verwijderd|dit bericht verwijderd|^se eliminó este mensaje|^eliminaste este mensaje|^(esta )?mensagem (foi )?(apagada|eliminada)|^você apagou esta mensagem|^eliminou esta mensagem|^ce message a été supprimé|^vous avez supprimé ce message|^diese nachricht wurde gelöscht|^du hast diese nachricht gelöscht/i;
+  const RE_BLOCCO = /bloccato quest[oa] (contatto|persona)|blocked this (contact|person)|dit contact geblokkeerd|bloqueaste a est[ae] (contacto|persona)|bloqueou est[ea] (contato|contacto|pessoa)|bloqué (ce contact|cette personne)|diesen? (kontakt|person) blockiert/i;
+  const RE_CHIAMATA = /chiamata|\b(video)?call\b|oproep|(video)?llamada|\bchamada|ligação|\bappel\b|appel (vocal|vidéo)|anruf/i;
   // avvisi che WhatsApp scrive a nome di qualcuno ma che non sono messaggi
-  const RE_AVVISO = /crittograf|end-to-end|encrypt|versleuteld|chiamata|\bcall\b|oproep|bloccato|blocked|geblokkeerd|codice di sicurezza|security code|beveiligingscode|effimer|disappearing|verdwijnende|ha aggiunto|ha abbandonato|ha creato|toegevoegd|verlaten|\badded\b|\bleft\b/i;
-  const RE_SBLOCCO = /sbloccato|unblocked|gedeblokkeerd/i;
+  const RE_AVVISO = /crittograf|end-to-end|encrypt|versleuteld|chiamata|\bcall\b|oproep|bloccato|blocked|geblokkeerd|codice di sicurezza|security code|beveiligingscode|effimer|disappearing|verdwijnende|ha aggiunto|ha abbandonato|ha creato|toegevoegd|verlaten|\badded\b|\bleft\b|cifrad[oa]s?|criptografia|chiffrés?|verschlüsselt|llamada|chamada|ligação|\bappel\b|anruf|bloqueaste|bloqueou|bloqué|blockiert|código de seguridad|código de segurança|code de sécurité|sicherheitsnummer|sicherheitscode|temporales|temporárias|éphémères|selbstlöschende|añadió|añadiste|adicionou|a ajouté|hinzugefügt|\bsalió\b|\bsaiu\b|a quitté|verlassen|\bcreó\b|\bcriou\b|a créé|erstellt/i;
+  const RE_CIFRATURA = /crittograf|criptograf|end-to-end|encrypt|versleuteld|cifrad|chiffr|verschlüsselt/i;
+  // la nota «modificato» in coda a un messaggio: non l'ha scritta una persona
+  const RE_MODIFICATO = /\s*[\u200e\u200f]?<[^<>\n]*(modificato|edited|editó|editad[oa]|modifié|bearbeitet|bewerkt)[^<>\n]*>$/i;
+  const RE_SBLOCCO = /sbloccato|unblocked|gedeblokkeerd|desbloqueaste|desbloqueou|débloqué|freigegeben|blockierung/i;
   const GIORNO_MS = 24 * 60 * 60 * 1000;
   const MEZZORA_MS = 30 * 60 * 1000;
-  const RE_SCUSE = /(^|[^a-zà-ÿ])(scusa|scusami|scusate|perdonami|perdona|perdonad|perdone|disculpe|disculpad|mi dispiace|perd[oó]n|perd[oó]name|lo siento|disculpa|sorry|sry|forgive me|het spijt me|spijt me|vergeef me|excuses)(?![a-zà-ÿ])/;
-  const RE_AFFETTO = /(^|[^a-zà-ÿ])(ti amo|ti voglio bene|tvb|te amo|te quiero|tqm|love you|ik hou van je|ik hou van jou|hou van je|hou van jou)(?![a-zà-ÿ])/;
+  const RE_SCUSE = /(^|[^a-zß-ÿœ])(scusa|scusami|scusate|perdonami|perdona|perdonad|perdone|disculpe|disculpad|mi dispiace|perd[oó]n|perd[oó]name|lo siento|disculpa|sorry|sry|forgive me|het spijt me|spijt me|vergeef me|excuses|desculpas?|desculpe|me perdoa|perdão|désolée?|pardon|excuse.moi|excusez.moi|entschuldige|entschuldigung|tut mir leid|verzeih mir|verzeihung)(?![a-zß-ÿœ])/;
+  const RE_AFFETTO = /(^|[^a-zß-ÿœ])(ti amo|ti voglio bene|tvb|te amo|te quiero|tqm|love you|ik hou van je|ik hou van jou|hou van je|hou van jou|amo você|amo vc|je t.aime|ich liebe dich|hab dich lieb|hdl|hdgdl)(?![a-zß-ÿœ])/;
   const RE_EMOJI = /\p{Extended_Pictographic}/gu;
-  const RE_PAROLA = /[a-zà-ÿ]{4,}/g;
+  const RE_PAROLA = /[a-zß-ÿœ]{4,}/g;
   const RE_RISATA = /^(?:[jh]+[aeiou]+)+[jh]*$/;
   // parole che non dicono niente (italiano, spagnolo, inglese, olandese)
   const VUOTE = new Set(('sono anche come cosa però perché quando dove questo questa quello quella siamo hanno molto poco tutto tutti ancora allora quindi adesso dopo prima sempre solo così bene male fare fatto essere avere deve devo puoi posso vuoi voglio stai stavo della dello delle degli nella nelle alla alle agli dalla ecco ' +
     'para pero porque como cuando donde esta este esto estoy estas está estás eres tengo tienes tiene quiero quieres puedo puedes vamos hace hacer nada todo toda todos bien pues entonces ahora luego también tambien menos algo aquí aqui allí sólo vale claro bueno igual sisi nono okok ' +
     'that this with have what when where your just like dont about there they them then than from will would could should been were yeah okay ' +
+    'você voce para mais isso essa esse está estou aqui ainda muito tudo então entao depois quando porque como hoje agora fazer tenho seja também tambem minha pode vamos quem onde ' +
+    'pour avec dans mais tout tous toute cette suis êtes sont être avoir fait faire comme quand parce alors aussi bien plus moins très encore déjà oui voilà juste chez leur vous nous elle elles quoi peux veux vais ' +
+    'aber auch auf dann dass denn dich doch dein deine einen einer eine habe haben hast heute hier ich immer jetzt kann kannst mein meine mich mehr mit nicht noch nur oder schon sein sind über und uns wann warum weil wenn werden wieder wird wir wirklich gerade dir mir dem den das der die ist ' +
     'voor niet maar deze heeft naar over door mijn jouw waar wanneer').split(' '));
 
   // Lessico corto e dichiarato per il tono: conta le parole, non capisce l'ironia.
-  const RE_BELLO = /(^|[^a-zà-ÿ])(grazie|amore|bello|bella|bellissim[oa]|brav[oa]|felice|contento|contenta|mi manchi|ti amo|ti voglio bene|tesoro|perfetto|fantastico|stupendo|adoro|gracias|te quiero|te amo|hermos[oa]|lind[oa]|feliz|love|thanks|thank you|great|happy|beautiful|wonderful|miss you|dank je|dankjewel|bedankt|lief|mooi|prachtig|geweldig|blij|gelukkig|mis je|❤️|😍|🥰|😘|😊)(?![a-zà-ÿ])/;
-  const RE_BRUTTO = /(^|[^a-zà-ÿ])(basta|stanc[oa]|odio|schifo|bugiard[oa]|stronz[oa]|vaffanculo|fanculo|lasciami|non mi scrivere|arrabbiat[oa]|delus[oa]|triste|piango|litigare|colpa tua|mentiros[oa]|mentira|te odio|d[eé]jame|harta|harto|enojad[oa]|hate|liar|leave me|angry|sad|shut up|moe van|haat|boos|verdrietig|leugenaar|laat me met rust|hou je mond|😡|🤬|😭|💔|😤)(?![a-zà-ÿ])/;
+  const RE_BELLO = /(^|[^a-zß-ÿœ])(grazie|amore|bello|bella|bellissim[oa]|brav[oa]|felice|contento|contenta|mi manchi|ti amo|ti voglio bene|tesoro|perfetto|fantastico|stupendo|adoro|gracias|te quiero|te amo|hermos[oa]|lind[oa]|feliz|love|thanks|thank you|great|happy|beautiful|wonderful|miss you|dank je|dankjewel|bedankt|lief|mooi|prachtig|geweldig|blij|gelukkig|mis je|saudades?|obrigad[oa]|ador[oa]|merci|heureux|heureuse|contente|génial|superbe|magnifique|belle|adore|tu me manques|danke|schön|wunderschön|glücklich|wunderbar|vermisse dich|liebe dich|freue mich|❤️|😍|🥰|😘|😊)(?![a-zß-ÿœ])/;
+  const RE_BRUTTO = /(^|[^a-zß-ÿœ])(basta|stanc[oa]|odio|schifo|bugiard[oa]|stronz[oa]|vaffanculo|fanculo|lasciami|non mi scrivere|arrabbiat[oa]|delus[oa]|triste|piango|litigare|colpa tua|mentiros[oa]|te odio|d[eé]jame|harta|harto|enojad[oa]|hate|liar|leave me|angry|sad|shut up|moe van|haat|boos|verdrietig|leugenaar|laat me met rust|hou je mond|ódio|odeio|raiva|chatead[oa]|cansad[oa] de|mentira|cala a boca|me deixa em paz|déteste|menteur|menteuse|en colère|marre|laisse.moi|tais.toi|ta gueule|hasse|lügner(in)?|lügst|wütend|traurig|genervt|lass mich in ruhe|halt den mund|😡|🤬|😭|💔|😤)(?![a-zß-ÿœ])/;
   const RE_LINK = /https?:\/\/([^\s\/]+)/g;
 
   // Temi (i «tag»): liste corte e dichiarate di parole in italiano, spagnolo, inglese e olandese.
   // Contano le parole, non capiscono il contesto: «amici» può parlare di altre persone.
-  function parole(lista) { return new RegExp('(^|[^a-zà-ÿ])(' + lista + ')(?![a-zà-ÿ])'); }
+  function parole(lista) { return new RegExp('(^|[^a-zß-ÿœ])(' + lista + ')(?![a-zß-ÿœ])'); }
   const TEMI = [
-    { id: 'amore', nome: K('Ti amo'), colore: '#ff5d8f', re: parole('ti amo|te amo|i love you|love you|ik hou van je|ik hou van jou|hou van je|hou van jou|ti voglio bene|tvb|te quiero|tqm') },
-    { id: 'nomignoli', nome: K('Nomignoli'), colore: '#ffb23f', re: parole('amore|amor|mi vida|vita mia|cariño|tesoro|bebé|bebe|baby|babe|honey|sweetheart|darling|schat|schatje|liefje|lieverd|cucciol[oa]|princes[as]|principessa') },
-    { id: 'baci', nome: K('Baci'), colore: '#ff7b54', re: /(^|[^a-zà-ÿ])(baci[oa]?|bacion[ei]|bes[oa]s?|besit[oa]s?|kiss(es)?|kus(je|jes)?)(?![a-zà-ÿ])|😘|💋/ },
-    { id: 'coppia', nome: K('Coppia'), colore: '#8f5bff', re: parole('fidanzat[oaie]|mio ragazzo|mia ragazza|novi[oa]|pareja|relazione|relaci[oó]n|stiamo insieme|estamos juntos|la mia donna|il mio uomo|mi mujer|mi hombre|moglie|marito|espos[oa]|boyfriend|girlfriend|relationship|husband|wife|verkering|relatie|mijn man|mijn vrouw') },
-    { id: 'manchi', nome: K('Mi manchi'), colore: '#3fb6ff', re: parole('mi manchi|te extraño|te extrano|te echo de menos|i miss you|miss you|ik mis je|mis je|mis jou') },
-    { id: 'promesse', nome: K('Promesse'), colore: '#22c9a5', re: parole('ti prometto|te prometo|prometto|te lo juro|te lo giuro|lo giuro|i promise|i swear|per sempre|para siempre|forever|ik beloof|beloofd|voor altijd') },
-    { id: 'intimita', nome: K('Intimità'), colore: '#e0469b', re: parole('sesso|fare l.amore|hacer el amor|letto insieme|dormire insieme|dormir juntos|nud[oa]|desnud[oa]|sexy|naked|naakt|seks') },
-    { id: 'gelosia', nome: K('Gelosia'), colore: '#9acd32', re: parole('gelos[oaie]|gelosia|celos[oa]?|celos|jealous|jealousy|jaloers') },
-    { id: 'soloamici', nome: K('Solo amici'), colore: '#5c6b82', re: parole('solo amic[oi]|solo amig[oa]s|siamo amici|somos amigos|just friends|only friends|come amic[oi]|como amig[oa]s|restiamo amici|quedamos como amigos|gewoon vrienden|alleen vrienden') },
-    { id: 'amici', nome: K('Amicizia'), colore: '#2f80ed', re: parole('amic[oaie]|amig[oa]s?|amicizia|amistad|friends?|friendship|vriend|vrienden|vriendin|vriendinnen|vriendschap') },
-    { id: 'rottura', nome: K('Lasciarsi'), colore: '#e23b4e', re: parole('lasciamoci|ci lasciamo|ti lascio|terminamos|se acab[oó]|[eè] finita|abbiamo chiuso|non mi scrivere pi[uù]|no me escribas|addio|break up|breaking up|it.s over|we.re done|het is uit|het is voorbij|ik maak het uit') },
+    { id: 'amore', nome: K('Ti amo'), colore: '#ff5d8f', re: parole('amo você|amo vc|je t.aime|ich liebe dich|liebe dich|hab dich lieb|hdl|hdgdl|ti amo|te amo|i love you|love you|ik hou van je|ik hou van jou|hou van je|hou van jou|ti voglio bene|tvb|te quiero|tqm') },
+    { id: 'nomignoli', nome: K('Nomignoli'), colore: '#ffb23f', re: parole('meu bem|minha vida|meu amor|mon amour|mon cœur|mon coeur|ma chérie|mon chéri|chérie?|bébé|schatz|schatzi|liebling|süße[r]?|mein herz|amore|amor|mi vida|vita mia|cariño|tesoro|bebé|bebe|baby|babe|honey|sweetheart|darling|schat|schatje|liefje|lieverd|cucciol[oa]|princes[as]|principessa') },
+    { id: 'baci', nome: K('Baci'), colore: '#ff7b54', re: /(^|[^a-zß-ÿœ])(baci[oa]?|bacion[ei]|bes[oa]s?|besit[oa]s?|kiss(es)?|kus(je|jes)?|beij(o|os|inho|inhos|ão)|bisous?|baisers?|küss(e|chen)|kuss|bussi)(?![a-zß-ÿœ])|😘|💋/ },
+    { id: 'coppia', nome: K('Coppia'), colore: '#8f5bff', re: parole('namorad[oa]s?|meu marido|minha mulher|minha esposa|relacionamento|ma copine|mon copain|mon mec|ma meuf|mon mari|ma femme|en couple|meine freundin|mein freund|mein mann|meine frau|beziehung|verlobt[er]?|fidanzat[oaie]|mio ragazzo|mia ragazza|novi[oa]|pareja|relazione|relaci[oó]n|stiamo insieme|estamos juntos|la mia donna|il mio uomo|mi mujer|mi hombre|moglie|marito|espos[oa]|boyfriend|girlfriend|relationship|husband|wife|verkering|relatie|mijn man|mijn vrouw') },
+    { id: 'manchi', nome: K('Mi manchi'), colore: '#3fb6ff', re: parole('saudades? de você|saudades? de ti|saudades? sua|sinto (a )?sua falta|que saudades?|tu me manques|tu m.as manqué|vermisse dich|du fehlst mir|mi manchi|te extraño|te extrano|te echo de menos|i miss you|miss you|ik mis je|mis je|mis jou') },
+    { id: 'promesse', nome: K('Promesse'), colore: '#22c9a5', re: parole('eu prometo|te juro|eu juro|para sempre|pra sempre|je te promets|je te le promets|promis|je te jure|pour toujours|ich verspreche|versprochen|ich schwöre|für immer|ti prometto|te prometo|prometto|te lo juro|te lo giuro|lo giuro|i promise|i swear|per sempre|para siempre|forever|ik beloof|beloofd|voor altijd') },
+    { id: 'intimita', nome: K('Intimità'), colore: '#e0469b', re: parole('sexo|fazer amor|pelad[oa]|dormir juntinhos|sexe|faire l.amour|dormir ensemble|sex|nackt|miteinander schlafen|sesso|fare l.amore|hacer el amor|letto insieme|dormire insieme|dormir juntos|nud[oa]|desnud[oa]|sexy|naked|naakt|seks') },
+    { id: 'gelosia', nome: K('Gelosia'), colore: '#9acd32', re: parole('ciúmes?|ciument[oa]|jaloux|jalouse|jalousie|eifersüchtig|eifersucht|gelos[oaie]|gelosia|celos[oa]?|celos|jealous|jealousy|jaloers') },
+    { id: 'soloamici', nome: K('Solo amici'), colore: '#5c6b82', re: parole('só amig[oa]s|apenas amig[oa]s|somos só amig[oa]s|juste ami(e)?s|seulement ami(e)?s|on est amis|nur freunde|bleiben wir freunde|solo amic[oi]|solo amig[oa]s|siamo amici|somos amigos|just friends|only friends|come amic[oi]|como amig[oa]s|restiamo amici|quedamos como amigos|gewoon vrienden|alleen vrienden') },
+    { id: 'amici', nome: K('Amicizia'), colore: '#2f80ed', re: parole('amizade|amie?s?|amitié|freund(e|in|innen|schaft)?|amic[oaie]|amig[oa]s?|amicizia|amistad|friends?|friendship|vriend|vrienden|vriendin|vriendinnen|vriendschap') },
+    { id: 'rottura', nome: K('Lasciarsi'), colore: '#e23b4e', re: parole('vamos terminar|quero terminar|está tudo acabado|adeus|on se quitte|je te quitte|c.est fini entre|rompre|rupture|adieu|es ist aus|schluss machen|mache schluss|ich verlasse dich|trennung|lasciamoci|ci lasciamo|ti lascio|terminamos|se acab[oó]|[eè] finita|abbiamo chiuso|non mi scrivere pi[uù]|no me escribas|addio|break up|breaking up|it.s over|we.re done|het is uit|het is voorbij|ik maak het uit') },
     { id: 'scuse', nome: K('Scuse'), colore: '#f2c94c', re: RE_SCUSE }
   ];
 
@@ -174,6 +180,15 @@
     let giornoPrima = true;
     if (!annoPrima && !grezzi.some(function (g) { return +g.d[0] > 12; }) &&
         grezzi.some(function (g) { return +g.d[1] > 12; })) giornoPrima = false;
+    else if (!annoPrima && !grezzi.some(function (g) { return +g.d[0] > 12 || +g.d[1] > 12; })) {
+      // nessun numero sopra 12: vince la lettura in cui i messaggi tornano meno volte indietro nel tempo
+      const salti = function (g, m) {
+        let n = 0, prima = -1;
+        grezzi.forEach(function (x) { const k = +x.d[2] * 10000 + +x.d[m] * 100 + +x.d[g]; if (k < prima) n++; prima = k; });
+        return n;
+      };
+      if (salti(1, 0) < salti(0, 1)) giornoPrima = false;
+    }
 
     const messaggi = grezzi.map(function (g) {
       let anno, mese, giorno;
@@ -192,7 +207,7 @@
       return {
         timestamp: new Date(anno, mese - 1, giorno, ora, g.o[1], g.o[2]),
         autore: g.autore,
-        testo: g.testo.replace(/\n+$/, ''),
+        testo: g.testo.replace(/\n+$/, '').replace(RE_MODIFICATO, ''),
         tipo: g.tipo
       };
     });
@@ -230,7 +245,7 @@
         sistema++;
         if (RE_SBLOCCO.test(m.testo)) { /* sblocco: non si conta */ }
         else if (RE_BLOCCO.test(m.testo)) blocchi++;
-        else if (RE_CHIAMATA.test(m.testo)) chiamate++;
+        else if (RE_CHIAMATA.test(m.testo) && !RE_CIFRATURA.test(m.testo)) chiamate++;
         continue;
       }
       const s = scheda(m.autore);
