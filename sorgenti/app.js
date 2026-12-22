@@ -1,0 +1,930 @@
+/* Cassandra · la pagina: disegna il responso, le pagine, le lingue.
+   Le frasi sono scritte in italiano dentro t(): lingue.js le traduce in inglese e olandese.
+   Questo file viene incollato dentro index.html da prove/unisci.cjs. */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const t = Pizia.t;
+  const K = (it) => it; // frase tradotta più tardi con t(variabile)
+  const CHIAVE = 'pizia.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'pizia.premium';
+  const ETICHETTE = [K('Coppia'), K('Crush'), K('Famiglia'), K('Amicizia'), K('Lavoro')]; // in memoria restano in italiano
+  const PAGINE = [['giudizio', K('Giudizio')], ['frasi', K('Frasi')], ['numeri', K('Numeri')], ['tempo', K('Tempo')], ['chiedi', K('Chiedi')]];
+  const LINGUE = { it: 'it-IT', en: 'en-GB', nl: 'nl-NL', es: 'es-ES' };
+  const MAX_NOMI = 6;
+  // Premium: spento finché «link» è vuoto. link = Payment Link di Stripe; verifica = indirizzo del servizio che conferma il pagamento.
+  const PREMIUM = { link: '', verifica: '', prezzo: '2,99 €', gratis: 3 };
+  if (/[?&]provaPremium=1/.test(location.search)) PREMIUM.link = '#premium'; // solo per provare il blocco: non sblocca niente
+
+  // Prova con gli amici: per chi apre Cassandra normalmente NON parte nessuna chiamata.
+  // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-20' };
+  const CHIAVE_PROVA = 'pizia.prova';
+  const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
+  let codiceProva = null, battito = null;
+
+  let aperto = null; // { id, etichetta, salvato, st }
+  let letturaAperta = null; // i messaggi (e le foto) dell'ultima chat caricata: mai salvati
+  let lingua = 'it', nf = new Intl.NumberFormat('it-IT');
+  let pagina = 'giudizio', paginaVista = 'giudizio';
+  let rivelato = false; // i dati si vedono solo dopo la martellata
+
+  // memoria: solo i numeri, mai il testo dei messaggi
+  function leggiArchivio() { try { return JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch (e) { return []; } }
+  function scriviArchivio(lista) { try { localStorage.setItem(CHIAVE, JSON.stringify(lista.slice(0, 30))); } catch (e) { /* senza memoria si usa lo stesso */ } }
+
+  const dataLunga = (ms) => new Date(ms).toLocaleDateString(LINGUE[lingua], { day: 'numeric', month: 'long', year: 'numeric' });
+  const dataCorta = (ms) => new Date(ms).toLocaleDateString(LINGUE[lingua], { day: 'numeric', month: 'short', year: 'numeric' });
+  const giornoSettimana = (g, forma) => new Date(2024, 0, 1 + g).toLocaleDateString(LINGUE[lingua], { weekday: forma }); // 1/1/2024 è lunedì
+  const decimale = (x) => new Intl.NumberFormat(LINGUE[lingua], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
+
+  function el(tag, classe, testo) {
+    const n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (testo != null) n.textContent = testo;
+    return n;
+  }
+  function carta(colore, titolo) {
+    const c = el('article', 'carta ' + colore);
+    c.dataset.pagina = pagina;
+    c.appendChild(el('h2', 'serif', titolo));
+    $('carte').appendChild(c);
+    return c;
+  }
+  function riga(c, chi, numero, piccolo) {
+    const r = el('div', 'riga');
+    r.appendChild(el('span', 'chi', chi));
+    const n = el('span', 'num', numero);
+    if (piccolo) { n.appendChild(document.createTextNode(' ')); n.appendChild(el('small', null, piccolo)); }
+    r.appendChild(n);
+    c.appendChild(r);
+  }
+  function titoloDi(st) {
+    const nomi = st.autori.map((a) => a.nome);
+    if (nomi.length <= 2) return nomi;
+    return [nomi[0], t('altri {0}', nomi.length - 1)];
+  }
+
+  // ---- lingue ----
+  function linguaIniziale() {
+    let l = null;
+    try { l = localStorage.getItem(CHIAVE_LINGUA); } catch (e) { /* senza memoria */ }
+    if (!LINGUE[l]) l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return LINGUE[l] ? l : 'en';
+  }
+  const originali = new Map();
+  function mettiLingua(l) {
+    lingua = l;
+    Pizia.lingua(l === 'it' ? null : PiziaLingue[l]);
+    nf = new Intl.NumberFormat(LINGUE[l]);
+    document.documentElement.lang = l;
+    document.title = t('Cassandra · dice la verità sulle tue chat');
+    // i testi fissi della pagina: l'italiano scritto nell'HTML è la chiave
+    document.querySelectorAll('[data-t]').forEach((n) => {
+      if (!originali.has(n)) originali.set(n, n.innerHTML.trim());
+      n.innerHTML = t(originali.get(n)); // testi nostri, scritti in lingue.js: dentro non c'è nulla della chat
+    });
+    $('etichette').setAttribute('aria-label', t('Che rapporto è'));
+    Array.from($('lingue').children).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lingua === l)));
+  }
+  function cambiaLingua(l) {
+    try { localStorage.setItem(CHIAVE_LINGUA, l); } catch (e) { /* senza memoria */ }
+    mettiLingua(l);
+    if (aperto) mostra(aperto, true); else disegnaArchivio();
+  }
+  Object.keys(LINGUE).forEach((l) => {
+    const b = el('button', null, l.toUpperCase());
+    b.type = 'button'; b.dataset.lingua = l;
+    b.setAttribute('aria-label', { it: 'Italiano', en: 'English', nl: 'Nederlands', es: 'Español' }[l]);
+    b.onclick = () => cambiaLingua(l);
+    $('lingue').appendChild(b);
+  });
+
+  // ---- prova con gli amici ----
+  function chiama(nome, corpo) {
+    return fetch(PROVA.indirizzo + (nome === 'cervello' ? '/functions/v1/' : '/rest/v1/rpc/') + nome, { method: 'POST', headers: { apikey: PROVA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }).then((r) => r.json());
+  }
+  function segna(tipo, dati) {
+    if (!codiceProva) return Promise.resolve(null);
+    return chiama('segna', { p_codice: codiceProva, p_tipo: tipo, p_dati: dati || null, p_versione: PROVA.versione, p_lingua: lingua, p_dispositivo: navigator.userAgent }).catch(() => null);
+  }
+  window.cassandraSegnaErrore = (testo) => { segna('errore', { testo: String(testo).slice(0, 500), dove: 'pagina' }); };
+  function pulisciIndirizzo() { try { history.replaceState(null, '', location.pathname); } catch (e) { /* resta com'è */ } }
+  function mostraProva(attiva) { // chi è in prova lo vede sempre, e può uscire
+    $('fasciaProva').hidden = !attiva;
+    $('pattoCasa').hidden = attiva;
+    $('pattoProva').hidden = !attiva;
+  }
+  function esciDallaProva() {
+    codiceProva = null;
+    if (battito) clearInterval(battito);
+    battito = null;
+    try { localStorage.removeItem(CHIAVE_PROVA); localStorage.removeItem(CHIAVE_CONSENSO); } catch (e) { /* senza memoria */ }
+    mostraProva(false);
+  }
+  function entraInProva(codice) {
+    codiceProva = codice;
+    mostraProva(true);
+    segna('aperta', { pagina: 'casa' }).then((ok) => {
+      if (ok !== false) return;
+      esciDallaProva();
+      $('avvisoCasa').textContent = t('Questo invito non è più attivo.');
+    });
+    battito = setInterval(() => { if (document.visibilityState === 'visible') segna('viva', { pagina: aperto ? paginaVista : 'casa' }); }, 60000);
+  }
+  // Niente parte prima del sì. trovaCodice: l'invito già in mano, oppure quello che la regia crea sul momento (Fase 1)
+  function chiediConsenso(trovaCodice) {
+    const chiudi = () => { $('consenso').hidden = true; $('accettaProva').disabled = false; pulisciIndirizzo(); };
+    $('consenso').hidden = false;
+    $('accettaProva').onclick = async () => {
+      $('accettaProva').disabled = true;
+      const codice = await trovaCodice();
+      if ($('consenso').hidden) return; // nel frattempo ha detto no
+      chiudi();
+      if (!codice || typeof codice !== 'string') { $('avvisoCasa').textContent = t('Questo invito non è più attivo.'); return; } // Fase 1 chiusa: resta l'app normale
+      try { localStorage.setItem(CHIAVE_PROVA, codice); localStorage.setItem(CHIAVE_CONSENSO, CONSENSO); } catch (e) { /* vale finché la pagina resta aperta */ }
+      entraInProva(codice);
+    };
+    $('rifiutaProva').onclick = () => { chiudi(); esciDallaProva(); };
+  }
+  function avviaProva() {
+    const m = /[?&]prova=([\w-]{4,40})/.exec(location.search);
+    const f1 = /[?&]fase1\b/.test(location.search); // Fase 1: un link unico, l'amico si iscrive da solo
+    let salvato = null, consenso = null;
+    try { salvato = localStorage.getItem(CHIAVE_PROVA); consenso = localStorage.getItem(CHIAVE_CONSENSO); } catch (e) { /* senza memoria */ }
+    if (m && m[1] !== salvato) return chiediConsenso(() => m[1]);
+    if (salvato && consenso !== CONSENSO) return chiediConsenso(() => salvato);
+    if (f1 && !salvato) return chiediConsenso(() => chiama('fase1_entra', {}).catch(() => null));
+    if (m || f1) pulisciIndirizzo();
+    if (salvato) entraInProva(salvato);
+  }
+  function consegna(file, testo, r, ms) {
+    if (!codiceProva) return;
+    const v = Pizia.verdetto(r.st, r.etichetta);
+    let risultati = { st: r.st, giudizio: { punti: v.punti, titolo: v.titolo }, ms: ms };
+    if (JSON.stringify(risultati).length > 380000) risultati = { giudizio: risultati.giudizio, totale: r.st.totale, ms: ms, tagliato: true };
+    segna('analisi', { totale: r.st.totale, persone: r.st.autori.length, punti: v.punti, ms: ms, peso: file.size });
+    chiama('consegna', { p_codice: codiceProva, p_nome_file: file.name, p_testo: testo.length <= 6000000 ? testo : null, p_risultati: risultati })
+      .then((ok) => { if (ok !== true) segna('errore', { testo: 'consegna rifiutata', dove: 'consegna' }); })
+      .catch((e) => { segna('errore', { testo: String(e && e.message || e).slice(0, 300), dove: 'consegna' }); });
+  }
+
+  // ---- premium ----
+  function sbloccato() {
+    if (!PREMIUM.link) return true;
+    try { return localStorage.getItem(CHIAVE_PREMIUM) === '1'; } catch (e) { return false; }
+  }
+  async function controllaPagamento() {
+    const m = /[?&]pagato=([\w-]{10,200})/.exec(location.search);
+    if (!m || !PREMIUM.verifica) return;
+    let ok = false;
+    try {
+      const risposta = await fetch(PREMIUM.verifica + '?s=' + encodeURIComponent(m[1]));
+      ok = (await risposta.json()).ok === true;
+      if (ok) localStorage.setItem(CHIAVE_PREMIUM, '1');
+    } catch (e) { ok = false; }
+    $('avvisoCasa').textContent = ok ? t('Premium attivo su questo dispositivo. Grazie!') : t('Non riesco a confermare il pagamento. Riapri il link che hai ricevuto dopo aver pagato.');
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* resta l'indirizzo com'è */ }
+  }
+
+  // La giostra del martello: le chat finiscono nella macchina, il peso sale fino al giudizio.
+  function scena() {
+    const colori = ['#e23b4e', '#ff7b54', '#ffb23f', '#f2c94c', '#9acd32', '#22c9a5', '#3fb6ff'];
+    const posti = [[20, 60], [72, 28], [100, 96], [28, 134], [92, 158], [226, 56], [282, 96], [246, 148], [300, 36]];
+    let s = '<svg class="scena" viewBox="0 0 340 380" role="img">';
+    posti.forEach(function (p, i) {
+      s += '<g class="vola" data-x="' + p[0] + '" data-y="' + p[1] + '"><g class="bolla" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's">' +
+        '<rect x="' + p[0] + '" y="' + p[1] + '" width="34" height="22" rx="8" fill="' + (i % 2 ? '#a8f1d6' : '#fff') + '"/>' +
+        '<path d="M' + (p[0] + 7) + ' ' + (p[1] + 8) + 'h20M' + (p[0] + 7) + ' ' + (p[1] + 14) + 'h13" stroke="#10233a" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g></g>';
+    });
+    s += '<rect x="146" y="40" width="48" height="260" rx="10" fill="#10233a"/>';
+    colori.forEach(function (c, i) { s += '<rect x="150" y="' + (260 - i * 36) + '" width="40" height="34" rx="5" fill="' + c + '"/>'; });
+    s += '<circle id="campana" cx="170" cy="24" r="15" fill="#ffd23f" stroke="#10233a" stroke-width="3"/><circle cx="170" cy="24" r="4" fill="#10233a"/>';
+    s += '<rect id="peso" x="152" y="284" width="36" height="12" rx="5" fill="#fff" stroke="#10233a" stroke-width="3"/>';
+    s += '<g id="macchina"><path d="M98 312L54 290v62l44-14z" fill="#ffd23f" stroke="#10233a" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="96" y="300" width="150" height="64" rx="16" fill="#10233a" stroke="#fff" stroke-width="3"/>' +
+      '<circle cx="120" cy="322" r="6" fill="#ff5d8f"/><circle cx="140" cy="322" r="6" fill="#ffd23f"/><circle cx="160" cy="322" r="6" fill="#22c9a5"/>' +
+      '<text id="targa" x="171" y="350" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="inherit"></text></g>';
+    s += '<rect x="250" y="352" width="60" height="12" rx="6" fill="#e23b4e" stroke="#10233a" stroke-width="3"/>';
+    s += '<use href="#angelo" x="0" y="196" width="78" height="94"/><use href="#diavolo" x="262" y="196" width="78" height="94"/>';
+    s += '<g id="martello" style="transform-origin:272px 262px"><path d="M272 262V186" stroke="#7d5733" stroke-width="9" stroke-linecap="round"/>' +
+      '<rect x="248" y="164" width="48" height="28" rx="7" fill="#ffd23f" stroke="#10233a" stroke-width="3"/></g>';
+    return s + '</svg>';
+  }
+
+  function giostra(r) {
+    const v = Pizia.verdetto(r.st, r.etichetta);
+    const c = carta('giostra', t('Vuoi sapere il nostro giudizio?'));
+    c.id = 'cartaGiostra';
+    const palco = el('div');
+    palco.innerHTML = scena(); // disegno fisso scritto qui sopra: dentro non c'è nulla della chat
+    palco.querySelector('svg').setAttribute('aria-label', t('Giostra del martello con angelo avvocato e diavolo detective'));
+    palco.querySelector('#targa').textContent = t('MACCHINA DELLA VERITÀ');
+    c.appendChild(palco);
+    const bottone = el('button', 'bottone', t('Dai la martellata'));
+    bottone.type = 'button';
+    bottone.id = 'martella';
+    c.appendChild(bottone);
+    const esito = el('p', 'esito'); esito.setAttribute('aria-live', 'polite');
+    const punti = el('p', 'punti'), conto = el('p', 'conto');
+    c.appendChild(esito); c.appendChild(punti); c.appendChild(conto);
+    c.appendChild(el('p', 'nota', t('È un gioco con regole fisse, non una sentenza: i numeri non conoscono la vostra vita.')));
+    const q = (sel) => palco.querySelector(sel);
+    let vive = [];
+    function fine() {
+      esito.textContent = v.titolo;
+      punti.textContent = t('{0} su 100', v.punti);
+      conto.textContent = t('Si parte da {0} (equilibrio).', v.base) + ' ' + v.voci.map((x) => x.nome + ' ' + (x.punti > 0 ? '+' : '') + x.punti).join(' · ');
+      bottone.disabled = false;
+      bottone.textContent = t('Rifai la martellata');
+      if (!rivelato) { rivelato = true; rivela(); }
+    }
+    bottone.onclick = async () => {
+      bottone.disabled = true;
+      vive.forEach((a) => a.cancel()); vive = [];
+      esito.textContent = ''; punti.textContent = ''; conto.textContent = '';
+      const salita = -v.punti / 100 * 240;
+      const fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const anima = (nodo, passi, opz) => { const a = nodo.animate(passi, Object.assign({ fill: 'forwards' }, opz)); vive.push(a); return a.finished; };
+      try {
+        if (fermo || !palco.animate) { q('#peso').style.transform = 'translateY(' + salita + 'px)'; fine(); return; }
+        q('#peso').style.transform = '';
+        q('#macchina').classList.add('trema');
+        await Promise.all(Array.from(palco.querySelectorAll('.vola')).map((g, i) => {
+          const dx = 62 - (+g.dataset.x + 17), dy = 320 - (+g.dataset.y + 11);
+          g.style.transformOrigin = (+g.dataset.x + 17) + 'px ' + (+g.dataset.y + 11) + 'px';
+          return anima(g, [{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.15)', opacity: 0 }], { duration: 800, delay: i * 90, easing: 'ease-in' });
+        }));
+        await anima(q('#martello'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(30deg)', offset: 0.4 }, { transform: 'rotate(-180deg)' }], { duration: 700, easing: 'ease-in' });
+        q('#macchina').classList.remove('trema');
+        anima(q('#martello'), [{ transform: 'rotate(-180deg)' }, { transform: 'rotate(0deg)' }], { duration: 900, delay: 300, easing: 'ease-out' });
+        await anima(q('#peso'), [{ transform: 'translateY(0)' }, { transform: 'translateY(' + (salita - 10) + 'px)', offset: 0.8 }, { transform: 'translateY(' + salita + 'px)' }], { duration: 1300, easing: 'cubic-bezier(.1,.8,.2,1)' });
+        if (v.gradino === 6) anima(q('#campana'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 160, iterations: 6, fill: 'none' });
+      } catch (e) { /* animazione interrotta: il giudizio si mostra lo stesso */ }
+      q('#macchina').classList.remove('trema');
+      fine();
+    };
+  }
+
+  // La ruota dei temi: ogni spicchio è un tag; toccandolo si leggono le frasi.
+  function ruota(r) {
+    const st = r.st;
+    if (!st.temi) return;
+    let temi = st.temi.filter((x) => x.totale > 0);
+    if (!temi.length) return;
+    if (r.etichetta === 'Amicizia' || r.etichetta === 'Famiglia' || r.etichetta === 'Lavoro') {
+      const primaAmici = (x) => (x.id === 'amici' || x.id === 'soloamici' || x.id === 'scuse') ? 0 : 1;
+      temi = temi.slice().sort((a, b) => primaAmici(a) - primaAmici(b));
+    }
+    const lettura = (letturaAperta && letturaAperta.id === r.id) ? letturaAperta.lettura : null;
+    const c = carta('marmo', t('La ruota delle parole'));
+    const somma = temi.reduce((a, x) => a + x.totale, 0);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('class', 'ruota');
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', t('Ruota dei temi della chat'));
+    let giro = -Math.PI / 2;
+    const punto = (raggio, ang) => (100 + raggio * Math.cos(ang)).toFixed(2) + ' ' + (100 + raggio * Math.sin(ang)).toFixed(2);
+    const spicchi = {};
+    temi.forEach((x) => {
+      const ampio = Math.max(0.02, x.totale / somma * Math.PI * 2 - 0.02), a0 = giro, a1 = giro + ampio;
+      giro += x.totale / somma * Math.PI * 2;
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M' + punto(94, a0) + 'A94 94 0 ' + (ampio > Math.PI ? 1 : 0) + ' 1 ' + punto(94, a1) + 'L' + punto(52, a1) + 'A52 52 0 ' + (ampio > Math.PI ? 1 : 0) + ' 0 ' + punto(52, a0) + 'Z');
+      p.setAttribute('fill', x.colore);
+      const tt = document.createElementNS(NS, 'title'); tt.textContent = t(x.nome) + ': ' + nf.format(x.totale); p.appendChild(tt);
+      p.onclick = () => scegli({ tema: x.id });
+      spicchi[x.id] = p;
+      svg.appendChild(p);
+    });
+    const centro = document.createElementNS(NS, 'text');
+    centro.setAttribute('x', '100'); centro.setAttribute('y', '106'); centro.setAttribute('text-anchor', 'middle');
+    centro.setAttribute('font-size', '22'); centro.setAttribute('font-weight', '800'); centro.setAttribute('fill', '#10233a');
+    centro.textContent = nf.format(somma);
+    svg.appendChild(centro);
+    c.appendChild(svg);
+
+    const tag = el('div', 'tag');
+    const bottoni = {};
+    temi.forEach((x) => {
+      const b = el('button');
+      b.type = 'button';
+      const pallino = el('i'); pallino.style.background = x.colore;
+      b.appendChild(pallino);
+      b.appendChild(document.createTextNode(t(x.nome) + ' ' + nf.format(x.totale)));
+      b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => scegli({ tema: x.id });
+      bottoni[x.id] = b;
+      tag.appendChild(b);
+    });
+    c.appendChild(tag);
+
+    const rigaCerca = el('div', 'cercaRiga');
+    const campo = el('input'); campo.type = 'search'; campo.placeholder = t('Cerca una parola tua'); campo.setAttribute('aria-label', t('Cerca una parola nella chat'));
+    const chi = el('select'); chi.setAttribute('aria-label', t('Chi l\'ha scritto'));
+    [['', t('Tutti')]].concat(st.autori.slice(0, MAX_NOMI).map((a) => [a.nome, a.nome])).forEach((o) => { const op = el('option', null, o[1]); op.value = o[0]; chi.appendChild(op); });
+    rigaCerca.appendChild(campo); rigaCerca.appendChild(chi);
+    c.appendChild(rigaCerca);
+    const conta = el('p', 'nota', lettura ? t('Tocca un tag o uno spicchio per leggere le frasi. Restano su questo dispositivo e non vengono salvate.') : t('Per leggere le frasi ricarica il file: Cassandra non conserva i messaggi.'));
+    c.appendChild(conta);
+    const frasi = el('div', 'frasi'); frasi.hidden = true;
+    c.appendChild(frasi);
+    if (!lettura) { campo.disabled = true; chi.disabled = true; }
+
+    let scelta = null, viste = 0, trovate = [];
+    function altre() {
+      const vecchio = frasi.querySelector('button'); if (vecchio) vecchio.remove();
+      const libero = sbloccato();
+      const passo = libero ? 60 : Math.max(0, PREMIUM.gratis - viste);
+      trovate.slice(viste, viste + passo).forEach((m) => {
+        const f = el('div', 'frase');
+        f.appendChild(el('small', null, m.autore + ' · ' + new Date(m.quando).toLocaleString(LINGUE[lingua], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })));
+        f.appendChild(document.createTextNode(m.testo.length > 600 ? m.testo.slice(0, 600) + '…' : m.testo));
+        frasi.appendChild(f);
+      });
+      viste = Math.min(trovate.length, viste + passo);
+      if (viste >= trovate.length) return;
+      if (libero) { const b = el('button', 'piano', t('Mostra altre {0}', Math.min(60, trovate.length - viste))); b.type = 'button'; b.onclick = altre; frasi.appendChild(b); return; }
+      const box = el('div', 'premium');
+      box.appendChild(el('strong', null, t('Hai letto {0} frasi su {1}.', viste, nf.format(trovate.length))));
+      const paga = el('a', 'bottone', t('Sblocca tutte le frasi · {0}', lingua === 'en' ? '$2.99' : PREMIUM.prezzo));
+      paga.href = PREMIUM.link; paga.id = 'sblocca';
+      box.appendChild(paga);
+      box.appendChild(el('span', 'perche', t('Si paga una volta sola. La chat resta sul tuo dispositivo: chi incassa non riceve nessun messaggio.')));
+      frasi.appendChild(box);
+    }
+    function scegli(cosa) {
+      if (cosa) scelta = cosa;
+      Object.keys(bottoni).forEach((id) => { const su = !!scelta && scelta.tema === id; bottoni[id].setAttribute('aria-pressed', String(su)); spicchi[id].classList.toggle('scelto', su); });
+      if (!lettura || !scelta) return;
+      trovate = Pizia.cerca(lettura, Object.assign({ autore: chi.value || null }, scelta));
+      const per = {};
+      trovate.forEach((m) => { per[m.autore] = (per[m.autore] || 0) + 1; });
+      conta.textContent = trovate.length
+        ? (trovate.length === 1 ? t('1 frase') : t('{0} frasi', nf.format(trovate.length))) + ' · ' + Object.keys(per).map((n) => n + ' ' + nf.format(per[n])).join(' · ') + '. ' + t('Le parole non dicono il contesto: leggile.')
+        : t('Nessuna frase trovata.');
+      frasi.textContent = ''; viste = 0; frasi.hidden = !trovate.length;
+      altre();
+    }
+    campo.onchange = () => { if (campo.value.trim().length >= 2) scegli({ parola: campo.value }); };
+    chi.onchange = () => scegli();
+  }
+
+  function disegnaFoto(md) {
+    if (!md || md.foto + md.video + md.audio <= 0) return;
+    if (!md.indirizzi) md.indirizzi = md.anteprime.map((b) => URL.createObjectURL(b));
+    pagina = 'frasi';
+    const c = carta('porpora', t('Foto della chat'));
+    c.appendChild(el('p', 'grande', t('{0} foto', nf.format(md.foto))));
+    c.appendChild(el('p', 'nota', t('{0} video · {1} audio. Qui sotto le ultime foto: restano sul tuo dispositivo e non vengono salvate.', nf.format(md.video), nf.format(md.audio))));
+    const gal = el('div', 'galleria');
+    md.indirizzi.forEach((u) => { const im = new Image(); im.src = u; im.alt = t('Foto della chat'); im.loading = 'lazy'; gal.appendChild(im); });
+    c.appendChild(gal);
+  }
+
+  // La lente del rapporto: scelta l'etichetta, il responso cambia colore e mette in cima i fatti che contano per quel rapporto.
+  const RAPPORTI = {
+    Coppia: { colore: 'terracotta', accento: '#c2255c', titolo: K('Voi due, da vicino') },
+    Crush: { colore: 'porpora', accento: '#7b3fe4', titolo: K('Chi insegue chi') },
+    Famiglia: { colore: 'oro', accento: '#a85f00', titolo: K('La vostra famiglia in chat') },
+    Amicizia: { colore: 'egeo', accento: '#0b7fab', titolo: K('Amici alla prova') },
+    Lavoro: { colore: 'marmo', accento: '#3b4a5e', titolo: K('Lavoro e confini') }
+  };
+  function lente(r, autori) {
+    const st = r.st, tipo = RAPPORTI[r.etichetta];
+    document.documentElement.style.setProperty('--accento', tipo ? tipo.accento : '#2b2fa8');
+    if (!tipo) {
+      const invito = el('p', 'periodo', t('Tocca qui sopra che rapporto è: il responso cambia colore e lettura.'));
+      invito.dataset.pagina = 'giudizio';
+      $('carte').appendChild(invito);
+      return;
+    }
+    const primo = (campo) => { const a = autori.reduce((x, y) => ((y[campo] || 0) > (x[campo] || 0) ? y : x)); return (a[campo] || 0) > 0 ? a : null; };
+    const svelto = autori.filter((a) => a.risposte && a.rispostaMedianaMs != null).sort((x, y) => x.rispostaMedianaMs - y.rispostaMedianaMs)[0];
+    const fatti = {
+      affetto: () => { const a = primo('affetto'); return a && t('Più parole d\'affetto: {0} ({1})', a.nome, nf.format(a.affetto)); },
+      scuse: () => { const a = primo('scuse'); return a && t('Chiede più spesso scusa: {0} ({1})', a.nome, nf.format(a.scuse)); },
+      notte: () => { const a = primo('notte'); return a && t('Scrive di più di notte: {0} ({1})', a.nome, nf.format(a.notte)); },
+      apre: () => { const a = primo('apreGiornata'); return a && t('Apre più spesso la giornata: {0} ({1}% dei giorni)', a.nome, Math.round(a.apreGiornata / st.giorniAttivi * 100)); },
+      svelto: () => svelto && t('Risponde più in fretta: {0} (di solito {1})', svelto.nome, Pizia.durata(svelto.rispostaMedianaMs)),
+      insiste: () => { const a = primo('insistenze'); return a && t('Riscrive più spesso senza risposta: {0} ({1} volte)', a.nome, nf.format(a.insistenze)); },
+      viva: () => { const a = primo('messaggi'); return a && t('Tiene viva la chat: {0} ({1}% dei messaggi)', a.nome, Math.round(a.messaggi / st.totale * 100)); },
+      media: () => { const n = autori.reduce((s, a) => s + (a.media || 0), 0); return n > 0 && t('Foto, video e audio condivisi: {0}', nf.format(n)); },
+      link: () => { const a = primo('link'); return a && t('Manda più link: {0} ({1})', a.nome, nf.format(a.link)); },
+      striscia: () => st.striscia > 0 && t('Striscia più lunga: {0} giorni di fila.', nf.format(st.striscia)),
+      fuori: () => {
+        if (!st.settimana) return null;
+        let tutti = 0, dentro = 0;
+        st.settimana.forEach((giorno, g) => giorno.forEach((n, h) => { tutti += n; if (g < 5 && h >= 9 && h < 18) dentro += n; }));
+        return tutti > 0 && t('Messaggi fuori orario (sera, notte e weekend): {0}%', Math.round((tutti - dentro) / tutti * 100));
+      }
+    };
+    const SCELTA = { Coppia: ['affetto', 'scuse', 'notte'], Crush: ['apre', 'svelto', 'insiste'], Famiglia: ['viva', 'apre', 'media'], Amicizia: ['striscia', 'apre', 'link'], Lavoro: ['fuori', 'svelto', 'notte'] };
+    const righe = SCELTA[r.etichetta].map((k) => fatti[k]()).filter(Boolean);
+    if (!righe.length) return;
+    const c = carta(tipo.colore + ' lente', t(tipo.titolo));
+    righe.forEach((x) => c.appendChild(el('p', 'fatto', x)));
+  }
+
+  // ---- chiedi: l'angelo e il diavolo rispondono con i numeri della chat ----
+  // Per tutti rispondono le regole qui sotto, sul telefono. Solo per gli amici su invito, e solo se il cervello è acceso, risponde un'IA
+  // che riceve la domanda e il riassunto di soli numeri (mai i messaggi, mai i nomi).
+  const DOMANDE = [['ossessione', K('È un\'ossessione o un buon rapporto?')], ['tiene', K('Chi ci tiene di più?')], ['basi', K('Ci sono le basi per un buon rapporto?')], ['guai', K('Devo preoccuparmi di qualcosa?')], ['bene', K('Cosa va bene tra noi?')]];
+  const PAROLE = [
+    ['ossessione', /ossession|fissa|obse|geobsed|troppo|too much|demasiado|te veel/i],
+    ['guai', /preoc|worr|zorg|problem|risch|red flag|tossic|toxic|tóxic|giftig|allarm/i],
+    ['tiene', /ci tien|tiene di pi|interess|cares?\b|importa|geeft|\bama\b|love|liefde|quiere|sforz|effort|moeite|esfuerz/i],
+    ['basi', /\bbas[ie]s?\b|futur|toekomst|funzion|durer|\blast\b|\bwork/i],
+    ['bene', /\bbene\b|bell[oae]|good|goed|\bbien\b|positiv|\bwell\b/i]
+  ];
+  let cervelloSpento = false, ioSono = null;
+  function intento(testo) { const p = PAROLE.find((x) => x[1].test(testo)); return p ? p[0] : null; }
+  function rispondi(st, etichetta, quale) {
+    if (!quale) return { angelo: t('Questa non la so leggere nei numeri. Prova con una delle domande qui sopra.'), diavolo: null };
+    const conta = t('{0} messaggi in {1} giorni non si scrivono per caso.', nf.format(st.totale), nf.format(st.giorniAttivi));
+    const pct = (n) => Math.round(n / Math.max(1, st.totale) * 100);
+    if (st.autori.length !== 2) return { angelo: conta, diavolo: t('In una chat di gruppo so dire solo chi la tiene viva: {0}, con il {1}% dei messaggi.', st.autori[0].nome, pct(st.autori[0].messaggi)) };
+    const v = Pizia.verdetto(st, etichetta), segni = Pizia.segnali(st);
+    const elenco = (tono) => segni.filter((s) => s.tono === tono).map((s) => s.titolo).join(' · ');
+    const buoni = elenco('buono'), storti = elenco('attenzione');
+    const a = st.autori[0], b = st.autori[1];
+    const ins = (a.insistenze || 0) >= (b.insistenze || 0) ? a : b, altro = ins === a ? b : a;
+    const apre = a.apreGiornata >= b.apreGiornata ? a : b, quotaApre = Math.round(apre.apreGiornata / Math.max(1, st.giorniAttivi) * 100);
+    const eq = st.equilibrio == null ? 50 : st.equilibrio;
+    if (quale === 'ossessione') {
+      const pende = ((ins.insistenze || 0) >= 20 && (ins.insistenze || 0) >= 2 * (altro.insistenze || 0)) || quotaApre > 70 || pct(a.messaggi) > 60;
+      return pende
+        ? { angelo: t('Cercare tanto qualcuno non è per forza ossessione: conta se dall\'altra parte torna qualcosa. Qui l\'equilibrio è {0} su 100: parlatene, più che contare.', eq), diavolo: t('Guardo i fatti: {0} ha riscritto {1} volte senza risposta e {2} apre la giornata nel {3}% dei giorni. La rincorsa pende da una parte.', ins.nome, nf.format(ins.insistenze || 0), apre.nome, quotaApre) }
+        : { angelo: t('Vi cercate tutti e due: equilibrio {0} su 100. Somiglia a un rapporto, non a una fissazione.', eq), diavolo: t('Ossessione? I numeri dicono di no: {0}% dei messaggi da una parte, {1}% dall\'altra, e nessuno rincorre in modo vistoso.', pct(a.messaggi), pct(b.messaggi)) };
+    }
+    if (quale === 'tiene') {
+      return {
+        angelo: a.rispostaMedianaMs != null && b.rispostaMedianaMs != null ? t('Tenerci non si misura solo in messaggi: c\'è chi scrive poco e risponde subito. Di solito {0} risponde in {1} e {2} in {3}.', a.nome, Pizia.durata(a.rispostaMedianaMs), b.nome, Pizia.durata(b.rispostaMedianaMs)) : t('Tenerci non si misura solo in messaggi: guardate anche come state quando vi sentite.'),
+        diavolo: t('I conti. {0}: {1}% dei messaggi, apre la giornata {2} volte, riscrive senza risposta {3} volte. {4}: {5}%, {6} volte, {7} volte.', a.nome, pct(a.messaggi), nf.format(a.apreGiornata), nf.format(a.insistenze || 0), b.nome, pct(b.messaggi), nf.format(b.apreGiornata), nf.format(b.insistenze || 0))
+      };
+    }
+    if (quale === 'basi') return { angelo: buoni ? t('Le basi che vedo: {0}.', buoni) : t('Nei numeri non trovo ancora segni forti, né belli né brutti: serve più tempo.'), diavolo: storti ? t('Prima di parlare di basi, guarderei questo: {0}.', storti) : t('Non trovo niente di storto nei conti. Il giudizio della macchina: {0} su 100.', v.punti) };
+    if (quale === 'guai') {
+      const primo = segni.find((s) => s.tono === 'attenzione');
+      return { angelo: t('Un numero non è una condanna: è una domanda da fare a voce. Il giudizio complessivo è {0} su 100.', v.punti), diavolo: primo ? t('Terrei d\'occhio questo: {0}', primo.titolo + '. ' + primo.testo) : t('Nessun campanello d\'allarme nei numeri.') };
+    }
+    return { angelo: buoni ? t('Va bene questo: {0}.', buoni) : t('Nei numeri non trovo ancora segni forti, né belli né brutti: serve più tempo.'), diavolo: conta };
+  }
+  function chiedi(r) {
+    const st = r.st;
+    const c = carta('giostra chiedi', t('Chiedi all\'angelo e al diavolo'));
+    c.appendChild(el('p', 'intro', t('Rispondono con i numeri di questa chat. L\'angelo cerca il buono, il diavolo parla franco.')));
+    if (codiceProva && st.autori.length === 2) {
+      const chi = el('div', 'chi');
+      chi.appendChild(el('span', null, t('Chi sei tu?')));
+      st.autori.forEach((x, n) => {
+        const b = el('button', null, x.nome);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(ioSono === n));
+        b.onclick = () => { ioSono = ioSono === n ? null : n; Array.from(chi.querySelectorAll('button')).forEach((y, m) => y.setAttribute('aria-pressed', String(ioSono === m))); };
+        chi.appendChild(b);
+      });
+      c.appendChild(chi);
+    }
+    const scelte = el('div', 'scelte'), filo = el('div', 'filo'), modulo = el('form', 'domanda'), campo = el('input'), invia = el('button', 'bottone', t('Chiedi'));
+    filo.setAttribute('aria-live', 'polite');
+    campo.type = 'text'; campo.maxLength = 300; campo.placeholder = t('Scrivi la tua domanda'); campo.setAttribute('aria-label', t('Scrivi la tua domanda')); campo.autocomplete = 'off';
+    invia.type = 'submit';
+    modulo.appendChild(campo); modulo.appendChild(invia);
+    let occupato = false;
+    async function domanda(testo, quale) {
+      testo = testo.trim().slice(0, 300);
+      if (!testo || occupato) return;
+      occupato = true;
+      filo.appendChild(el('p', 'mia', testo));
+      const attesa = el('p', 'voce', t('Ci penso…'));
+      filo.appendChild(attesa);
+      let risposta = null, ia = false;
+      segna('domanda', { testo: testo, intento: quale });
+      if (codiceProva && !cervelloSpento) {
+        try {
+          const x = await Promise.race([
+            chiama('cervello', { codice: codiceProva, domanda: testo, numeri: Pizia.riassunto(st), etichetta: r.etichetta || null, lingua: lingua, io: ioSono == null ? null : 'AB'[ioSono] }),
+            new Promise((ok) => setTimeout(() => ok(null), 30000))
+          ]);
+          if (x && x.attiva === true && (x.angelo || x.diavolo)) { risposta = { angelo: x.angelo || null, diavolo: x.diavolo || null }; ia = true; }
+          else if (!x || x.attiva !== true) cervelloSpento = x ? x.riprova !== true : true;
+        } catch (e) { cervelloSpento = true; }
+      }
+      if (!risposta) risposta = rispondi(st, r.etichetta, quale);
+      attesa.remove();
+      [['angelo', t('Angelo')], ['diavolo', t('Diavolo')]].forEach((x) => {
+        if (!risposta[x[0]]) return;
+        const p = el('p', 'voce ' + x[0]);
+        p.appendChild(el('strong', null, x[1]));
+        p.appendChild(document.createTextNode(String(risposta[x[0]])));
+        filo.appendChild(p);
+      });
+      if (ia) filo.appendChild(el('p', 'nota', t('Ha risposto un\'intelligenza artificiale: ha ricevuto la tua domanda e i numeri della chat, mai i messaggi.')));
+      occupato = false;
+      if (filo.lastChild.scrollIntoView) filo.lastChild.scrollIntoView({ block: 'nearest' });
+    }
+    DOMANDE.forEach((d) => {
+      const b = el('button', null, t(d[1]));
+      b.type = 'button';
+      b.onclick = () => domanda(t(d[1]), d[0]);
+      scelte.appendChild(b);
+    });
+    modulo.onsubmit = (e) => { e.preventDefault(); const testo = campo.value; campo.value = ''; domanda(testo, intento(testo)); };
+    c.appendChild(scelte); c.appendChild(filo); c.appendChild(modulo);
+    c.appendChild(el('p', 'nota', t('È una lettura dei numeri, non una diagnosi: della vostra vita sapete di più voi.')));
+  }
+
+  // ---- le pagine del responso ----
+  function mostraPagina(id) {
+    const carte = Array.from($('carte').children);
+    const piene = PAGINE.filter((p) => carte.some((c) => c.dataset.pagina === p[0]));
+    if (!piene.some((p) => p[0] === id)) id = piene.length ? piene[0][0] : 'giudizio';
+    if (!rivelato) id = 'giudizio';
+    paginaVista = id;
+    carte.forEach((c) => { c.hidden = c.dataset.pagina !== id || (!rivelato && c.id !== 'cartaGiostra'); });
+    const barra = $('pagine');
+    barra.hidden = !rivelato;
+    barra.textContent = '';
+    piene.forEach((p) => {
+      const b = el('button', null, t(p[1]));
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.pagina = p[0];
+      b.setAttribute('aria-selected', String(p[0] === id));
+      b.onclick = () => { mostraPagina(p[0]); const y = $('pagine').getBoundingClientRect().top + window.scrollY - 8; if (window.scrollY > y) window.scrollTo(0, y); };
+      barra.appendChild(b);
+    });
+  }
+
+  function rivela() {
+    mostraPagina(paginaVista);
+    const sotto = Array.from($('carte').children).filter((c) => c.id !== 'cartaGiostra' && !c.hidden)[0];
+    if (sotto && sotto.scrollIntoView) sotto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function mostra(r, stessa) {
+    const nuova = !stessa && !(aperto && aperto.id === r.id);
+    if (nuova) rivelato = false;
+    aperto = r;
+    const st = r.st;
+    const autori = st.autori.slice(0, MAX_NOMI);
+    $('carte').textContent = '';
+
+    const tit = $('titolo');
+    tit.textContent = '';
+    const nomi = titoloDi(st);
+    tit.appendChild(el('span', null, nomi[0] || 'Chat'));
+    if (nomi[1]) { tit.appendChild(el('span', 'e', ' ' + t('e') + ' ')); tit.appendChild(el('span', 'b', nomi[1])); }
+    $('periodo').textContent = st.primo
+      ? t('{0} messaggi in {1} giorni · dal {2} al {3}', nf.format(st.totale), nf.format(st.giorniAttivi), dataCorta(st.primo.quando), dataCorta(st.ultimo))
+      : '';
+
+    const et = $('etichette');
+    et.textContent = '';
+    ETICHETTE.forEach((nome) => {
+      const b = el('button', null, t(nome));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(r.etichetta === nome));
+      b.onclick = () => { r.etichetta = r.etichetta === nome ? null : nome; salva(r); mostra(r, true); };
+      et.appendChild(b);
+    });
+
+    // pagina 1 · il giudizio
+    pagina = 'giudizio';
+    giostra(r);
+    lente(r, autori);
+    let c;
+    const segni = Pizia.segnali(st);
+    if (segni.length) {
+      c = carta('marmo', t('Segnali'));
+      const NOMI = { attenzione: t('Da guardare'), buono: t('Buon segno'), nota: t('Da sapere') };
+      segni.forEach((s) => {
+        const box = el('div', 'segno ' + s.tono);
+        box.appendChild(el('span', 'pillola', NOMI[s.tono]));
+        box.appendChild(el('strong', null, s.titolo));
+        box.appendChild(el('span', 'perche', s.testo));
+        c.appendChild(box);
+      });
+      c.appendChild(el('p', 'nota', t('Sono conti fatti con regole fisse, non giudizi. I numeri non sanno perché succede una cosa.')));
+    }
+    if (st.equilibrio != null) {
+      c = carta('ulivo', t('Equilibrio'));
+      c.appendChild(el('p', 'grande', t('{0} su 100', st.equilibrio)));
+      c.appendChild(el('p', 'nota', t('Quanto lo sforzo è diviso in parti uguali: messaggi, chi apre la giornata, velocità di risposta. Non misura l\'amore.')));
+    }
+
+    // pagina 2 · le frasi e le parole
+    pagina = 'frasi';
+    ruota(r);
+    if (autori[0] && autori[0].emojiTop) {
+      if (autori.some((a) => a.emojiTop.length || (a.paroleTop && a.paroleTop.length))) {
+        c = carta('oro', t('Emoji e parole'));
+        autori.forEach((a) => {
+          c.appendChild(el('p', 'chi2', a.nome));
+          if (a.emojiTop.length) c.appendChild(el('p', 'faccine', a.emojiTop.map((e) => e[0]).join(' ')));
+          if (a.paroleTop && a.paroleTop.length) c.appendChild(el('p', 'parole', a.paroleTop.map((p) => p[0]).join(' · ')));
+        });
+      }
+      c = carta('terracotta', t('Affetto, scuse e notte'));
+      autori.forEach((a) => riga(c, a.nome, nf.format(a.affetto), t('parole d\'affetto · {0} scuse · {1} di notte', nf.format(a.scuse), nf.format(a.notte))));
+      c.appendChild(el('p', 'nota', t('Affetto: ti amo, te quiero, love you, ik hou van je e simili. Notte: tra mezzanotte e le 5.')));
+    }
+    if (autori.some((a) => a.link > 0)) {
+      c = carta('marmo', t('Link mandati'));
+      autori.forEach((a) => riga(c, a.nome, nf.format(a.link || 0), t('link')));
+      if (st.sitiTop && st.sitiTop.length) c.appendChild(el('p', 'parole', st.sitiTop.map((x) => x[0]).join(' · ')));
+    }
+    if (letturaAperta && letturaAperta.id === r.id) disegnaFoto(letturaAperta.md);
+
+    // pagina 3 · i numeri
+    pagina = 'numeri';
+    c = carta('ulivo', t('Messaggi'));
+    autori.forEach((a) => riga(c, a.nome, nf.format(a.messaggi), Math.round(a.messaggi / st.totale * 100) + '%'));
+    const barra = el('div', 'barra');
+    autori.forEach((a) => { const i = el('i'); i.style.flex = String(a.messaggi); barra.appendChild(i); });
+    c.appendChild(barra);
+
+    c = carta('porpora', t('Tempo medio di risposta'));
+    autori.forEach((a) => riga(c, a.nome, Pizia.durata(a.rispostaMediaMs), a.risposte ? t('di solito {0}', Pizia.durata(a.rispostaMedianaMs)) : ''));
+    c.appendChild(el('p', 'nota', t('Conta solo quando cambia chi scrive. I silenzi oltre 24 ore restano fuori. «Di solito» è il tempo di mezzo: una notte di sonno non lo sposta.')));
+
+    if (st.primo) {
+      c = carta('oro', t('Primo messaggio'));
+      c.appendChild(el('p', 'grande', dataLunga(st.primo.quando)));
+      c.appendChild(el('p', 'nota', t('Ha scritto per primo: {0}', st.primo.autore)));
+      if (st.primo.testo) c.appendChild(el('p', 'detto', st.primo.testo.length > 240 ? st.primo.testo.slice(0, 240) + '…' : st.primo.testo));
+    }
+
+    c = carta('egeo', t('Chi apre la giornata'));
+    autori.forEach((a) => riga(c, a.nome, nf.format(a.apreGiornata), t('{0}% dei giorni', Math.round(a.apreGiornata / st.giorniAttivi * 100))));
+
+    c = carta('terracotta', t('Parole e foto'));
+    autori.forEach((a) => {
+      const scritti = a.messaggi - a.media - a.eliminati;
+      riga(c, a.nome, scritti ? decimale(a.parole / scritti) : '—', t('parole a messaggio · {0} media', nf.format(a.media)));
+    });
+    if (st.giornoRecord) {
+      const p = st.giornoRecord.data.split('-');
+      c.appendChild(el('p', 'nota', t('Giorno record: {0} con {1} messaggi.', dataLunga(new Date(+p[0], +p[1] - 1, +p[2]).getTime()), nf.format(st.giornoRecord.messaggi))));
+    }
+
+    if (autori[0] && autori[0].emojiTop) {
+      c = carta('porpora', t('Insistenze e silenzi'));
+      autori.forEach((a) => riga(c, a.nome, nf.format(a.insistenze), t('volte ha riscritto senza risposta')));
+      c.appendChild(el('p', 'nota', (st.silenzioMax
+        ? (st.silenzi === 1 ? t('1 silenzio di oltre 3 giorni') : t('{0} silenzi di oltre 3 giorni', nf.format(st.silenzi))) + '; ' + t('il più lungo {0} giorni, rotto da {1}.', Math.round(st.silenzioMax.ms / 86400000), st.silenzioMax.rotto)
+        : t('Nessun silenzio di oltre 3 giorni.')) + ' ' + t('Striscia più lunga: {0} giorni di fila.', nf.format(st.striscia))));
+    }
+    if (st.chiamate > 0) {
+      c = carta('egeo', t('Chiamate'));
+      c.appendChild(el('p', 'grande', st.chiamate === 1 ? t('1 chiamata') : t('{0} chiamate', nf.format(st.chiamate))));
+      c.appendChild(el('p', 'nota', t('Fatte, ricevute o perse: il file non dice chi ha chiamato.')));
+    }
+    if (st.blocchiTuoi > 0) {
+      c = carta('porpora', t('Blocchi'));
+      c.appendChild(el('p', 'grande', st.blocchiTuoi === 1 ? t('Hai bloccato questa chat {0} volta', 1) : t('Hai bloccato questa chat {0} volte', st.blocchiTuoi)));
+      c.appendChild(el('p', 'nota', t('WhatsApp scrive nel file solo i blocchi fatti da te. Quelli dell\'altra persona non ci sono, quindi nessuno li può contare.')));
+    }
+    if (st.autori.length > MAX_NOMI) {
+      const avviso = el('p', 'periodo', t('Nel gruppo ci sono {0} persone: qui vedi le {1} che scrivono di più.', st.autori.length, MAX_NOMI));
+      avviso.dataset.pagina = 'numeri';
+      $('carte').appendChild(avviso);
+    }
+
+    // pagina 4 · il tempo
+    pagina = 'tempo';
+    c = carta('marmo', t('Ore più attive'));
+    c.appendChild(el('p', 'grande', t('Tra le {0} e le {1}', st.oraPicco, (st.oraPicco + 1) % 24)));
+    const ore = el('div', 'ore');
+    const massimo = Math.max.apply(null, st.ore) || 1;
+    st.ore.forEach((n, h) => {
+      const i = el('i', h === st.oraPicco ? 'picco' : null);
+      i.style.height = Math.max(2, n / massimo * 100) + '%';
+      i.title = h + ':00 · ' + nf.format(n);
+      ore.appendChild(i);
+    });
+    ore.setAttribute('role', 'img');
+    ore.setAttribute('aria-label', t('Messaggi per ora del giorno, picco alle {0}', st.oraPicco));
+    c.appendChild(ore);
+    const assi = el('div', 'assi');
+    ['0', '6', '12', '18', '23'].forEach((x) => assi.appendChild(el('span', null, x)));
+    c.appendChild(assi);
+
+    if (st.mesi && st.mesi.length > 1) {
+      c = carta('oro', t('Mese per mese'));
+      const mx = Math.max.apply(null, st.mesi.map((m) => m.totale)) || 1;
+      const gr = el('div', 'ore');
+      st.mesi.forEach((m) => {
+        const i = el('i', m.totale === mx ? 'picco' : null);
+        i.style.height = Math.max(2, m.totale / mx * 100) + '%';
+        i.title = m.mese + ' · ' + nf.format(m.totale);
+        gr.appendChild(i);
+      });
+      gr.setAttribute('role', 'img');
+      gr.setAttribute('aria-label', t('Messaggi per mese'));
+      c.appendChild(gr);
+      const as = el('div', 'assi');
+      [st.mesi[0].mese, st.mesi[st.mesi.length - 1].mese].forEach((x) => as.appendChild(el('span', null, x)));
+      c.appendChild(as);
+      const conTono = st.mesi.filter((m) => m.belli + m.brutti >= 10);
+      if (conTono.length) {
+        const quota = (m) => m.belli / (m.belli + m.brutti);
+        const su = conTono.reduce((a, b) => quota(b) > quota(a) ? b : a), giu = conTono.reduce((a, b) => quota(b) < quota(a) ? b : a);
+        c.appendChild(el('p', 'nota', t('Tono: il mese più dolce è {0} ({1}% di parole belle), il più teso {2} ({3}%). Conta le parole, non capisce l\'ironia.', su.mese, Math.round(quota(su) * 100), giu.mese, Math.round(quota(giu) * 100))));
+      }
+    }
+    if (st.settimana) {
+      c = carta('egeo', t('La vostra settimana'));
+      const mxs = Math.max.apply(null, st.settimana.map((g) => Math.max.apply(null, g))) || 1;
+      const tab = el('div', 'mappa');
+      st.settimana.forEach((giorno, g) => {
+        const nome = giornoSettimana(g, 'short');
+        tab.appendChild(el('span', null, nome));
+        giorno.forEach((n, h) => {
+          const q = el('i');
+          q.style.opacity = (0.08 + 0.92 * n / mxs).toFixed(2);
+          q.title = nome + ' ' + h + ':00 · ' + nf.format(n);
+          tab.appendChild(q);
+        });
+      });
+      tab.setAttribute('role', 'img');
+      tab.setAttribute('aria-label', t('Mappa dei messaggi per giorno della settimana e ora'));
+      c.appendChild(tab);
+      const tot = st.settimana.map((g) => g.reduce((a, b) => a + b, 0));
+      const top = tot.indexOf(Math.max.apply(null, tot));
+      c.appendChild(el('p', 'nota', t('Il giorno in cui vi scrivete di più: {0}.', giornoSettimana(top, 'long'))));
+    }
+
+    // pagina 5 · chiedi
+    pagina = 'chiedi';
+    chiedi(r);
+
+    $('casa').hidden = true;
+    $('responso').hidden = false;
+    mostraPagina(nuova ? 'giudizio' : paginaVista);
+    if (nuova) window.scrollTo(0, 0);
+  }
+
+  function salva(r) {
+    const st = Object.assign({}, r.st);
+    if (st.primo) st.primo = { quando: st.primo.quando, autore: st.primo.autore, testo: '', tipo: st.primo.tipo }; // il testo non si conserva
+    st.autori = st.autori.map((a) => Object.assign({}, a, { paroleTop: [] })); // nemmeno le parole più usate
+    st.sitiTop = []; // né i siti dei link
+    const lista = leggiArchivio().filter((x) => x.id !== r.id);
+    lista.unshift({ id: r.id, etichetta: r.etichetta, salvato: r.salvato, st: st });
+    scriviArchivio(lista);
+  }
+
+  function disegnaArchivio() {
+    const lista = leggiArchivio();
+    $('archivio').hidden = lista.length === 0;
+    $('lista').textContent = '';
+    lista.forEach((r) => {
+      const nomi = titoloDi(r.st).join(' ' + t('e') + ' ');
+      const box = el('div', 'responso');
+      const apri = el('button', 'apri');
+      apri.type = 'button';
+      apri.appendChild(el('span', 'nome', nomi));
+      apri.appendChild(el('span', 'sotto', (r.etichetta ? t(r.etichetta) + ' · ' : '') + t('{0} messaggi · letto il {1}', nf.format(r.st.totale), dataCorta(r.salvato))));
+      apri.onclick = () => mostra(r);
+      const via = el('button', 'via', '×');
+      via.type = 'button';
+      via.setAttribute('aria-label', t('Dimentica {0}', nomi));
+      via.onclick = () => { scriviArchivio(leggiArchivio().filter((x) => x.id !== r.id)); disegnaArchivio(); };
+      box.appendChild(apri);
+      box.appendChild(via);
+      $('lista').appendChild(box);
+    });
+  }
+
+  function tornaACasa() {
+    if (letturaAperta && letturaAperta.md && letturaAperta.md.indirizzi) letturaAperta.md.indirizzi.forEach((u) => URL.revokeObjectURL(u));
+    aperto = null;
+    letturaAperta = null;
+    document.documentElement.style.removeProperty('--accento');
+    $('responso').hidden = true;
+    $('casa').hidden = false;
+    $('file').value = '';
+    $('avviso').textContent = '';
+    disegnaArchivio();
+    window.scrollTo(0, 0);
+  }
+
+  async function ricevi(file) {
+    const errore = $('errore');
+    errore.hidden = true;
+    try {
+      const inizio = Date.now();
+      segna('file', { tipo: (/\.([a-z0-9]+)$/i.exec(file.name) || [0, '?'])[1].toLowerCase(), peso: file.size });
+      const testo = await Pizia.testoDaFile(file);
+      const lettura = Pizia.leggi(testo);
+      const st = Pizia.statistiche(lettura);
+      if (!st.totale) throw new Error(t('Qui dentro non trovo messaggi di WhatsApp. Serve il file creato con «Esporta chat».'));
+      const r = { id: Date.now().toString(36), etichetta: null, salvato: Date.now(), st: st };
+      letturaAperta = { id: r.id, lettura: lettura, md: null }; // solo in memoria, finché la pagina resta aperta
+      salva(r);
+      mostra(r);
+      consegna(file, testo, r, Date.now() - inizio);
+      try {
+        const md = await Pizia.mediaDaZip(file, 12);
+        if (letturaAperta && letturaAperta.id === r.id && md.foto + md.video + md.audio > 0) {
+          letturaAperta.md = md;
+          disegnaFoto(md);
+          mostraPagina(paginaVista);
+        }
+      } catch (e) { /* le foto sono un di più: se non si leggono, il responso resta */ }
+    } catch (e) {
+      errore.textContent = e && e.message ? e.message : t('Non riesco a leggere questo file.');
+      segna('errore', { testo: String(e && e.message || e).slice(0, 500), dove: 'file', peso: file && file.size });
+      errore.hidden = false;
+    }
+  }
+
+  $('file').addEventListener('change', (e) => { if (e.target.files[0]) ricevi(e.target.files[0]); });
+  const porta = $('porta');
+  ['dragenter', 'dragover'].forEach((n) => porta.addEventListener(n, (e) => { e.preventDefault(); porta.classList.add('sopra'); }));
+  ['dragleave', 'drop'].forEach((n) => porta.addEventListener(n, (e) => { e.preventDefault(); porta.classList.remove('sopra'); }));
+  porta.addEventListener('drop', (e) => { if (e.dataTransfer.files[0]) ricevi(e.dataTransfer.files[0]); });
+  function avvisa(testo) { $('avviso').textContent = testo; }
+
+  $('perIA').onclick = async () => {
+    if (!aperto) return;
+    const testo = Pizia.riassunto(aperto.st);
+    try { await navigator.clipboard.writeText(testo); avvisa(t('Copiato. Sono solo numeri, senza nomi e senza messaggi: incollalo nella tua IA.')); }
+    catch (e) { window.prompt(t('Copia questo testo e incollalo nella tua IA:'), testo); }
+  };
+
+  // un'immagine 1080×1350 disegnata qui, da salvare o condividere
+  function disegna(st) {
+    const tela = document.createElement('canvas');
+    tela.width = 1080; tela.height = 1350;
+    const g = tela.getContext('2d');
+    const FONT = '"Arial Rounded MT Bold", ui-rounded, -apple-system, "Segoe UI", sans-serif';
+    function scatola(x, y, w, h, colore) { g.fillStyle = colore; g.beginPath(); g.roundRect(x, y, w, h, 56); g.fill(); }
+    function scrivi(testo, x, y, px, colore, allinea, largo) {
+      g.font = '800 ' + px + 'px ' + FONT; g.fillStyle = colore; g.textAlign = allinea || 'left';
+      while (largo && g.measureText(testo).width > largo && testo.length > 4) testo = testo.slice(0, -2).trimEnd() + '…';
+      g.fillText(testo, x, y);
+    }
+    const a = st.autori[0], b = st.autori[1] || { nome: '', messaggi: 0, rispostaMedianaMs: null };
+    g.fillStyle = '#fafaf6'; g.fillRect(0, 0, 1080, 1350);
+    scrivi('Cassandra', 70, 120, 54, '#2b2fa8');
+    scrivi(a.nome, 70, 250, 76, '#10233a', 'left', 940);
+    if (b.nome) scrivi(t('e') + ' ' + b.nome, 70, 340, 76, '#2b2fa8', 'left', 940);
+    const blocchi = [
+      ['#a8f1d6', '#0b3a34', t('Messaggi'), nf.format(a.messaggi), nf.format(b.messaggi)],
+      ['#d9c7fd', '#2c1763', t('Di solito risponde in'), Pizia.durata(a.rispostaMedianaMs), Pizia.durata(b.rispostaMedianaMs)],
+      ['#ffe9a8', '#4a3500', t('Apre la giornata'), nf.format(a.apreGiornata), nf.format(b.apreGiornata || 0)]
+    ];
+    blocchi.forEach((r, i) => {
+      const y = 410 + i * 280;
+      scatola(60, y, 960, 250, r[0]);
+      scrivi(r[2], 110, y + 70, 38, r[1]);
+      scrivi(a.nome, 110, y + 125, 30, r[1], 'left', 420);
+      scrivi(r[3], 110, y + 210, 78, r[1], 'left', 440);
+      if (b.nome) { scrivi(b.nome, 970, y + 125, 30, r[1], 'right', 420); scrivi(r[4], 970, y + 210, 78, r[1], 'right', 440); }
+    });
+    const v = Pizia.verdetto(st, aperto && aperto.etichetta);
+    scrivi(t('Giudizio {0}/100 · {1}', v.punti, v.titolo), 70, 1262, 36, '#2b2fa8', 'left', 940);
+    scrivi(t('{0} messaggi · striscia di {1} giorni', nf.format(st.totale), nf.format(st.striscia || 0)), 70, 1312, 30, '#4a5a70', 'left', 940);
+    return tela;
+  }
+  $('immagine').onclick = () => {
+    if (!aperto) return;
+    disegna(aperto.st).toBlob(async (blob) => {
+      const file = new File([blob], 'cassandra.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob); link.download = 'cassandra.png';
+      document.body.appendChild(link); link.click(); link.remove();
+      avvisa(t('Immagine salvata come cassandra.png.'));
+    }, 'image/png');
+  };
+
+  // manda l'indirizzo dell'app a qualcuno: parte solo il link, mai la chat
+  $('manda').onclick = async () => {
+    const indirizzo = 'https://polyglottentacle.github.io/cassandra/';
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Cassandra', text: t('Analizza le tue chat di WhatsApp: gratis, e la chat resta sul tuo telefono.'), url: indirizzo }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(indirizzo); $('avvisoCasa').textContent = t('Link copiato: incollalo in un messaggio.'); }
+    catch (e) { window.prompt('Link:', indirizzo); }
+  };
+
+  $('esciProva').onclick = esciDallaProva;
+  $('nuova').onclick = tornaACasa;
+  $('dimentica').onclick = () => { if (aperto) scriviArchivio(leggiArchivio().filter((x) => x.id !== aperto.id)); tornaACasa(); };
+
+  // Android e Chrome: il browser offre l'installazione, noi mostriamo il bottone
+  let invito = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invito = e; $('rigaInstalla').hidden = false; });
+  $('installa').onclick = async () => { if (!invito) return; invito.prompt(); try { await invito.userChoice; } catch (e) { /* chiuso senza scegliere */ } invito = null; $('rigaInstalla').hidden = true; };
+  window.addEventListener('appinstalled', () => { $('rigaInstalla').hidden = true; });
+
+  mettiLingua(linguaIniziale());
+  disegnaArchivio();
+  controllaPagamento();
+  avviaProva();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();

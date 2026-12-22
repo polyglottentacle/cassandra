@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cassandra · The truth about your chats</title>
+<meta name="description" content="Bring a WhatsApp chat to the oracle: an angel lawyer and a devil detective give their verdict. Counted on your phone, free, no account.">
+<link rel="canonical" href="https://polyglottentacle.github.io/cassandra/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cassandra">
+<meta property="og:url" content="https://polyglottentacle.github.io/cassandra/">
+<meta property="og:title" content="Cassandra · The truth about your chats">
+<meta property="og:description" content="An angel lawyer and a devil detective read your WhatsApp chat and give their verdict. Counted on your phone.">
+<meta property="og:image" content="https://polyglottentacle.github.io/cassandra/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cassandra: the angel lawyer and the devil detective">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cassandra · The truth about your chats">
+<meta name="twitter:image" content="https://polyglottentacle.github.io/cassandra/preview.jpg">
+<meta name="theme-color" content="#fafaf6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<style>
+  :root {
+    --notte: #fafaf6; --notte-2: #ffffff; --avorio: #10233a; --velo: #4a5a70; --inchiostro: #10233a; --accento: #2b2fa8; --bordo: #e3e6ea;
+    --oro: #ffe9a8; --terracotta: #ffbfd0; --ulivo: #a8f1d6; --egeo: #bde6fb; --marmo: #eceef2; --porpora: #d9c7fd;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--notte); color: var(--avorio);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  main { max-width: 520px; margin: 0 auto; }
+  h1, h2, .serif { font-family: "Arial Rounded MT Bold", "SF Pro Rounded", ui-rounded, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 800; letter-spacing: -.4px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0 6px; }
+  header svg { width: 44px; height: 44px; flex: none; }
+  header h1 { margin: 0; font-size: 30px; color: var(--accento); line-height: 1; }
+  header p { margin: 3px 0 0; color: var(--velo); font-size: 13px; }
+  [hidden] { display: none !important; }
+
+  .porta { margin-top: 22px; border: 0; border-radius: 30px; padding: 30px 20px; text-align: center; background: var(--ulivo); }
+  .porta.sopra { outline: 3px solid var(--accento); }
+  .porta h2 { margin: 0 0 6px; font-size: 22px; }
+  .porta p { margin: 0 0 18px; font-size: 14px; font-weight: 600; }
+  button, .bottone { font: inherit; cursor: pointer; border: 0; border-radius: 999px; min-height: 48px; padding: 12px 22px; }
+  .bottone { display: inline-flex; align-items: center; justify-content: center; background: var(--accento); color: #fff; font-weight: 800; }
+  .bottone:focus-within, button:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 2px; }
+  .piano { background: #fff; color: var(--avorio); border: 1.5px solid var(--bordo); font-weight: 700; }
+  .patto { margin: 16px 2px 0; font-size: 14px; color: var(--avorio); display: flex; gap: 10px; align-items: flex-start; }
+  .patto b { color: var(--accento); }
+  details { margin-top: 18px; background: var(--oro); border-radius: 24px; padding: 4px 18px; }
+  summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
+  details ol { margin: 0 0 14px; padding-left: 20px; font-size: 14px; font-weight: 600; }
+  details li { margin: 5px 0; }
+  .errore { margin-top: 14px; background: #8a1b2e; color: #fff; font-weight: 600; border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+
+  h3.sezione { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--velo); margin: 28px 2px 10px; font-weight: 600; }
+  .responso { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid var(--bordo); border-radius: 24px; padding: 8px 6px 8px 18px; margin-bottom: 10px; }
+  .responso button.apri { flex: 1; text-align: left; background: none; color: var(--avorio); padding: 8px 0; border-radius: 8px; min-width: 0; }
+  .responso .nome { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .responso .sotto { display: block; color: var(--velo); font-size: 12.5px; }
+  .responso button.via { background: none; color: var(--velo); width: 48px; padding: 0; font-size: 20px; }
+
+  .titolo { margin: 22px 2px 4px; font-size: 30px; line-height: 1.12; overflow-wrap: anywhere; }
+  .titolo .e { color: var(--velo); font-style: italic; }
+  .titolo .b { color: var(--accento); }
+  .periodo { margin: 0 2px 12px; color: var(--velo); font-size: 14px; }
+  .etichette { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .etichette button { min-height: 40px; padding: 6px 14px; background: #fff; color: var(--avorio); border: 1.5px solid #c9cfd8; font-size: 14px; font-weight: 600; }
+  .etichette button[aria-pressed="true"] { background: var(--avorio); color: #fff; border-color: var(--avorio); font-weight: 700; }
+
+  .carta { border-radius: 30px; padding: 22px; margin-bottom: 14px; color: var(--inchiostro); }
+  .carta h2 { margin: 0 0 12px; font-size: 18px; }
+  .carta .nota { font-size: 13px; opacity: .75; margin: 10px 0 0; }
+  .oro { background: var(--oro); } .terracotta { background: var(--terracotta); } .ulivo { background: var(--ulivo); }
+  .egeo { background: var(--egeo); } .marmo { background: var(--marmo); } .porpora { background: var(--porpora); }
+  .riga { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; }
+  .riga .chi { font-size: 14px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .riga .num { font-size: 30px; font-weight: 800; letter-spacing: -.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .riga .num { text-align: right; line-height: 1.05; flex: none; max-width: 70%; }
+  .riga .num small { display: block; font-size: 12.5px; font-weight: 600; opacity: .7; letter-spacing: 0; white-space: normal; }
+  .barra { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: #1b1a2e22; margin-top: 10px; gap: 2px; }
+  .barra i { background: var(--inchiostro); display: block; }
+  .barra i:nth-child(even) { opacity: .45; }
+  .grande { font-size: 28px; font-weight: 800; margin: 0; line-height: 1.15; }
+  .detto { margin: 10px 0 0; padding: 10px 12px; background: #ffffff66; border-radius: 12px; font-size: 15px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .ore { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin-top: 6px; }
+  .ore i { flex: 1; background: var(--inchiostro); opacity: .35; border-radius: 3px 3px 0 0; min-height: 2px; }
+  .ore i.picco { opacity: 1; }
+  .assi { display: flex; justify-content: space-between; font-size: 11px; opacity: .7; margin-top: 4px; }
+  .segno { background: #fff; border-radius: 18px; padding: 12px 14px; margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+  .segno strong { font-size: 15.5px; overflow-wrap: anywhere; }
+  .segno .perche { font-size: 13.5px; color: var(--velo); overflow-wrap: anywhere; }
+  .pillola { align-self: flex-start; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 10px; }
+  .segno.attenzione .pillola { background: var(--terracotta); color: #5e0f2e; }
+  .segno.buono .pillola { background: var(--ulivo); color: #0b3a34; }
+  .segno.nota .pillola { background: var(--oro); color: #4a3500; }
+  .chi2 { margin: 10px 0 2px; font-size: 14px; font-weight: 700; }
+  .faccine { margin: 0; font-size: 28px; letter-spacing: 2px; }
+  .parole { margin: 4px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .fasciaProva { background: var(--ulivo); color: #0b3a34; border-radius: 999px; padding: 6px 8px 6px 16px; margin: 0 0 14px; font-size: 13px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .fasciaProva[hidden], .consenso[hidden] { display: none; }
+  .fasciaProva button { min-height: 32px; padding: 4px 14px; background: #fff; color: #0b3a34; font-weight: 700; font-size: 13px; }
+  .consenso { background: var(--ulivo); color: #0b3a34; border-radius: 24px; padding: 22px; margin: 0 0 16px; }
+  .consenso h2 { margin: 0 0 8px; font-size: 22px; }
+  .consenso p { margin: 0; line-height: 1.5; }
+  .consenso p + p { margin-top: 10px; }
+  .consenso a { color: inherit; font-weight: 700; }
+  .fatto { margin: 10px 0 0; font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .lente { outline: 3px solid var(--accento); outline-offset: -3px; }
+  .chiedi .intro { margin: 0 0 12px; font-size: 14.5px; opacity: .92; }
+  .chiedi .scelte, .chiedi .chi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chiedi .chi { margin: 0 0 12px; font-size: 14px; font-weight: 700; }
+  .chiedi .scelte button, .chiedi .chi button { min-height: 40px; padding: 6px 14px; background: rgba(255,255,255,.16); color: #fff; border: 1.5px solid rgba(255,255,255,.5); font-size: 14px; font-weight: 700; text-align: left; }
+  .chiedi .chi button[aria-pressed="true"] { background: #fff; color: #10233a; }
+  .chiedi .filo { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .chiedi .filo:empty { margin-top: 0; }
+  .chiedi .mia { align-self: flex-end; max-width: 85%; margin: 0; background: #ffd23f; color: #10233a; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .chiedi .voce { align-self: flex-start; max-width: 92%; margin: 0; background: #fff; color: #10233a; border-radius: 18px 18px 18px 4px; padding: 10px 14px; line-height: 1.4; overflow-wrap: anywhere; }
+  .chiedi .voce strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .chiedi .voce.angelo strong { color: #0b7fab; }
+  .chiedi .voce.diavolo strong { color: #c2255c; }
+  .chiedi .domanda { display: flex; gap: 8px; margin-top: 14px; }
+  .chiedi .domanda input { flex: 1; min-width: 0; min-height: 48px; border-radius: 999px; border: 0; padding: 0 16px; font: inherit; font-size: 16px; color: #10233a; background: #fff; }
+  .chiedi .domanda .bottone { width: auto; margin-top: 0; padding: 0 18px; }
+  .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .azioni > * { flex: 1 1 180px; }
+  footer { margin-top: 30px; text-align: center; color: var(--velo); font-size: 12.5px; }
+  header .coppia { display: flex; flex: none; }
+  header .coppia svg { width: 40px; height: 48px; margin-right: -8px; }
+  .eroe { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
+  .eroe svg { width: 92px; height: 110px; animation: dondola 2.6s ease-in-out infinite; }
+  .eroe svg + svg { animation-delay: -1.3s; }
+  @keyframes dondola { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+  .giostra { background: linear-gradient(160deg, #2b2fa8, #7b3fe4 60%, #e0469b); color: #fff; overflow: hidden; }
+  .giostra h2 { font-size: 22px; }
+  .giostra svg.scena { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+  .giostra .bottone { background: #ffd23f; color: #10233a; width: 100%; margin-top: 8px; font-size: 17px; }
+  .giostra .esito { min-height: 64px; margin: 14px 0 0; font-size: 24px; font-weight: 800; line-height: 1.15; text-align: center; }
+  .giostra .punti { text-align: center; font-size: 14px; font-weight: 700; opacity: .9; margin: 4px 0 0; }
+  .giostra .conto { font-size: 12.5px; opacity: .85; margin: 8px 0 0; }
+  .giostra .nota { opacity: .85; }
+  .bolla { animation: fluttua 3s ease-in-out infinite; }
+  @keyframes fluttua { 50% { transform: translateY(-5px); } }
+  .trema { animation: trema .12s linear infinite; }
+  @keyframes trema { 25% { transform: translate(1.5px, -1px); } 75% { transform: translate(-1.5px, 1px); } }
+  .ruota { display: block; width: 210px; height: 210px; margin: 0 auto 6px; }
+  .ruota path { cursor: pointer; transition: transform .15s; transform-origin: 100px 100px; }
+  .ruota path:hover, .ruota path.scelto { transform: scale(1.06); }
+  .tag { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag button { min-height: 38px; padding: 4px 12px; background: #fff; color: var(--avorio); border: 2px solid transparent; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .tag button i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .tag button[aria-pressed="true"] { border-color: var(--avorio); }
+  .cercaRiga { display: flex; gap: 8px; margin-top: 10px; }
+  .cercaRiga input, .cercaRiga select { font: inherit; min-height: 44px; border-radius: 14px; border: 1.5px solid #c9cfd8; padding: 6px 12px; background: #fff; color: var(--avorio); min-width: 0; }
+  .cercaRiga input { flex: 1; }
+  .frasi { margin-top: 10px; max-height: 420px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+  .frase { background: #fff; border-radius: 14px; padding: 8px 12px; font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .frase small { display: block; color: var(--velo); font-size: 11.5px; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .eroe svg, .bolla, .trema { animation: none; } }
+  header { flex-wrap: wrap; }
+  header .marchio { flex: 1 1 150px; min-width: 0; }
+  .lingue { display: flex; gap: 4px; flex: none; margin-left: auto; }
+  .lingue button { min-height: 36px; min-width: 34px; padding: 4px 6px; font-size: 12.5px; font-weight: 800; background: #fff; color: var(--velo); border: 1.5px solid var(--bordo); }
+  .lingue button[aria-pressed="true"] { background: var(--accento); color: #fff; border-color: var(--accento); }
+  .pagine { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 8px 0; margin-bottom: 8px; background: var(--notte); }
+  .pagine button { flex: 1; min-height: 44px; padding: 6px 4px; font-size: 14px; font-weight: 800; background: #fff; color: var(--avorio); border: 1.5px solid var(--bordo); }
+  .pagine button[aria-selected="true"] { background: var(--accento); color: #fff; border-color: var(--accento); }
+  .premium { background: var(--oro); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+  .premium .bottone { text-decoration: none; }
+  .premium .perche { font-size: 12.5px; color: var(--velo); }
+  .galleria{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .galleria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+  .mappa{display:grid;grid-template-columns:2.4em repeat(24,1fr);gap:2px;align-items:center;margin-top:10px}
+  .mappa span{font-size:11px;opacity:.7}
+  .mappa i{display:block;aspect-ratio:1;border-radius:3px;background:var(--accento)}
+</style>
+</head>
+<body>
+<main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="angelo" viewBox="0 0 100 120">
+      <ellipse cx="50" cy="11" rx="19" ry="5" fill="none" stroke="#ffc93c" stroke-width="4.5"/>
+      <path d="M24 74C5 68 2 46 11 37c4 13 12 18 21 20z" fill="#fff" stroke="#10233a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M76 74c19-6 22-28 13-37-4 13-12 18-21 20z" fill="#fff" stroke="#10233a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M24 119c0-29 11-41 26-41s26 12 26 41z" fill="#1d2440" stroke="#10233a" stroke-width="2.5"/>
+      <path d="M43 79h14l2 20-9 8-9-8z" fill="#fff" stroke="#10233a" stroke-width="2"/>
+      <path d="M50 80v26" stroke="#10233a" stroke-width="1.5"/>
+      <circle cx="50" cy="48" r="25" fill="#ffd9b8" stroke="#10233a" stroke-width="2.5"/>
+      <path d="M26 45c1-17 13-24 24-24s23 7 24 24c-7-9-14-12-24-12s-17 3-24 12z" fill="#f6c453" stroke="#10233a" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="41" cy="50" r="3.2" fill="#10233a"/><circle cx="59" cy="50" r="3.2" fill="#10233a"/>
+      <circle cx="35" cy="57" r="4" fill="#ff8fa8" opacity=".7"/><circle cx="65" cy="57" r="4" fill="#ff8fa8" opacity=".7"/>
+      <path d="M42 59q8 8 16 0" fill="none" stroke="#10233a" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="diavolo" viewBox="0 0 100 120">
+      <path d="M78 104q16-2 13-20l6 3-3-14-10 9 4 2q1 11-10 13z" fill="#e23b4e" stroke="#10233a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24 119c0-29 11-41 26-41s26 12 26 41z" fill="#d2a968" stroke="#10233a" stroke-width="2.5"/>
+      <path d="M37 80l13 16 13-16-3 38H40z" fill="#b08a4f" stroke="#10233a" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="50" cy="50" r="25" fill="#f0525f" stroke="#10233a" stroke-width="2.5"/>
+      <path d="M25 37c1-17 13-24 25-24s24 7 25 24z" fill="#6b4a2b" stroke="#10233a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M12 39q38-11 76 0-38 9-76 0z" fill="#7d5733" stroke="#10233a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M27 31q23-6 46 0" fill="none" stroke="#10233a" stroke-width="3.5"/>
+      <path d="M29 20l-7-15 15 7z" fill="#f0525f" stroke="#10233a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M71 20l7-15-15 7z" fill="#f0525f" stroke="#10233a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M36 49l10 3M64 49l-10 3" stroke="#10233a" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="42" cy="56" r="3.2" fill="#10233a"/><circle cx="58" cy="56" r="3.2" fill="#10233a"/>
+      <path d="M42 65q10 6 18-3" fill="none" stroke="#10233a" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="16" cy="86" r="10" fill="#bde6fb" fill-opacity=".7" stroke="#10233a" stroke-width="3"/>
+      <path d="M23 93l8 9" stroke="#10233a" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+  <header>
+    <span class="coppia" aria-hidden="true"><svg><use href="#angelo"/></svg><svg><use href="#diavolo"/></svg></span>
+    <div class="marchio">
+      <h1>Cassandra</h1>
+      <p data-t>Dice la verità sulle tue chat</p>
+    </div>
+    <div class="lingue" id="lingue" role="group" aria-label="Lingua · Language · Taal · Idioma"></div>
+  </header>
+
+  <div class="fasciaProva" id="fasciaProva" hidden><span data-t>Sei nella prova: le chat che carichi vengono inviate</span> <button type="button" id="esciProva" data-t>Esci</button></div>
+  <section class="consenso" id="consenso" hidden>
+    <h2 data-t>Benvenuto in Cassandra</h2>
+    <p data-t>Carica una chat di WhatsApp e Cassandra ti dice com'è il vostro rapporto: un giudizio, i numeri e due voci a cui puoi chiedere.</p>
+    <p data-t><b>Prima di entrare, leggi qui.</b> Se accetti, la chat che carichi viene inviata a chi sviluppa Cassandra, con tutti i messaggi e i nomi, e conservata in un database in Europa. Può leggerla.</p>
+    <p data-t>Vengono inviati anche i risultati, le domande che fai, gli errori, il tipo di dispositivo e quando usi l'app. Serve a migliorare Cassandra. Le foto non vengono inviate.</p>
+    <p data-t>Nella chat ci sono anche le parole di altri: carica solo chat per cui hai il loro permesso. Puoi uscire quando vuoi con «Esci» e chiedere di cancellare tutto.</p>
+    <p><a href="privacy.html" target="_blank" rel="noopener" data-t>Leggi la Privacy</a></p>
+    <div class="azioni"><button class="bottone" type="button" id="accettaProva" data-t>Accetto e invio le mie chat</button><button class="piano" type="button" id="rifiutaProva" data-t>No, uso Cassandra senza inviare niente</button></div>
+  </section>
+  <section id="casa">
+    <div class="porta" id="porta">
+      <div class="eroe" aria-hidden="true"><svg><use href="#angelo"/></svg><svg><use href="#diavolo"/></svg></div>
+      <h2 data-t>Vuoi sapere il nostro giudizio?</h2>
+      <p data-t>L'angelo avvocato difende, il diavolo detective indaga. Porta il file che WhatsApp crea con «Esporta chat» (.zip o .txt).</p>
+      <label class="bottone"><span data-t>Scegli il file</span>
+        <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip" style="position:absolute;opacity:0;width:1px;height:1px">
+      </label>
+    </div>
+    <div class="errore" id="errore" role="alert" hidden></div>
+    <p class="periodo" id="avvisoCasa" role="status" style="margin-top:10px"></p>
+    <div class="azioni" style="margin-top:14px"><button class="piano" id="manda" type="button" data-t>Manda Cassandra a un amico</button></div>
+    <div class="azioni" id="rigaInstalla" hidden style="margin-top:14px"><button class="piano" id="installa" type="button" data-t>Installa Cassandra sul telefono</button></div>
+    <p class="patto" id="pattoCasa"><span data-t><b>Resta tutto qui.</b> I conti si fanno su questo dispositivo: nessun server, nessun account.</span></p>
+    <p class="patto" id="pattoProva" hidden><span data-t><b>Sei nella prova.</b> La chat che carichi viene inviata a chi sviluppa Cassandra. Per tenere tutto sul dispositivo, premi «Esci».</span></p>
+    <details>
+      <summary data-t>Come si esporta una chat da WhatsApp</summary>
+      <ol>
+        <li data-t>Apri la chat e tocca il nome in alto.</li>
+        <li data-t>Scorri fino in fondo e tocca <b>Esporta chat</b>.</li>
+        <li data-t>Scegli <b>Senza media</b>: è più veloce.</li>
+        <li data-t>Tocca <b>Salva su File</b> (iPhone) o salva il file sul telefono (Android).</li>
+        <li data-t>Torna qui e tocca «Scegli il file».</li>
+      </ol>
+    </details>
+    <div id="archivio" hidden>
+      <h3 class="sezione" data-t>Responsi salvati</h3>
+      <div id="lista"></div>
+    </div>
+  </section>
+
+  <section id="responso" hidden>
+    <h2 class="titolo" id="titolo"></h2>
+    <p class="periodo" id="periodo"></p>
+    <div class="etichette" id="etichette" role="group"></div>
+    <nav class="pagine" id="pagine" role="tablist"></nav>
+    <div id="carte"></div>
+    <div class="azioni">
+      <button class="bottone" id="immagine" data-t>Salva come immagine</button>
+      <button class="piano" id="perIA" data-t>Copia il riassunto per la tua IA</button>
+    </div>
+    <p class="periodo" id="avviso" role="status" style="margin-top:10px"></p>
+    <div class="azioni">
+      <button class="bottone" id="nuova" data-t>Un'altra chat</button>
+      <button class="piano" id="dimentica" data-t>Dimentica questo responso</button>
+    </div>
+  </section>
+
+  <footer><span data-t>Cassandra · un gioco, non una sentenza</span> · <a href="privacy.html" style="color:inherit;font-weight:700">Privacy</a> · <a href="terms.html" style="color:inherit;font-weight:700">Terms</a></footer>
+</main>
+
+<script>
+// Se qualcosa si rompe lo si legge in pagina, così chi usa l'app può dirci cosa vede.
+window.addEventListener('error', function (e) { var n = document.getElementById('errore'); if (n) { n.textContent = 'Errore · Error: ' + (e.message || '?') + (e.lineno ? ' (' + e.lineno + ')' : ''); n.hidden = false; } if (window.cassandraSegnaErrore) window.cassandraSegnaErrore((e.message || '?') + (e.lineno ? ' (' + e.lineno + ')' : '')); });
+window.addEventListener('unhandledrejection', function (e) { var n = document.getElementById('errore'); if (n) { n.textContent = 'Errore · Error: ' + ((e.reason && e.reason.message) || e.reason || '?'); n.hidden = false; } if (window.cassandraSegnaErrore) window.cassandraSegnaErrore((e.reason && e.reason.message) || e.reason || '?'); });
+</script>
+<script>/*MOTORE-QUI*/</script>
+<script>/*LINGUE-QUI*/</script>
+<script>/*APP-QUI*/</script>
+</body>
+</html>
