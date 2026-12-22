@@ -26,8 +26,13 @@
   <p><a href="./">← Back to Cassandra</a></p>
   <h1>Privacy Policy</h1>
   <p><small>Last updated: December 22, 2026</small></p>
+  <p><a href="#en">English</a> · <a href="#it">Italiano</a> · <a href="#nl">Nederlands</a> · <a href="#es">Español</a></p>
+  <div id="scelta" lang="en">
+    <p>We only count anonymous daily totals, never your chat. You can turn that off here:</p>
+    <p><button type="button" class="nonContare" data-no="Don't count me" data-si="Count me again">Don't count me</button></p>
+  </div>
 
-  <p class="scheda">In short: in normal use your chat never leaves your device. Cassandra reads the file in your browser and does the counting there. No account, no ads, no tracking cookies, and we never sell anything about you.</p>
+  <p class="scheda" id="en">In short: in normal use your chat never leaves your device. Cassandra reads the file in your browser and does the counting there. No account, no ads, no tracking cookies, and we never sell anything about you.</p>
 
   <h2>What happens to the file you load</h2>
   <ul>
@@ -73,7 +78,7 @@
 
   <hr>
 
-  <h2 lang="it">Italiano</h2>
+  <h2 lang="it" id="it">Italiano</h2>
   <div lang="it">
   <p class="scheda">In breve: nell'uso normale la tua chat non lascia mai il tuo dispositivo. Cassandra legge il file nel tuo browser e fa i conti lì: niente account, niente cookie di tracciamento, e non manda i tuoi messaggi a nessuna intelligenza artificiale.</p>
   <h2>Che cosa succede al file che carichi</h2>
@@ -104,12 +109,12 @@
   </div>
 
   <h2 lang="nl">Nederlands · in het kort</h2>
-  <p lang="nl">Bij normaal gebruik verlaat je chat je apparaat nooit. Cassandra leest het bestand in je browser en telt daar: geen account, geen trackingcookies, en er gaat geen enkel bericht naar een AI. Alleen de cijfers van een uitslag en de namen uit de chat worden op je apparaat bewaard zodat je die terugvindt; nooit de tekst van de berichten, nooit de foto's. Je verwijdert ze met “Vergeet deze uitslag”. De bestanden van de app worden geleverd door GitHub Pages, dat technische gegevens zoals het IP-adres kan registreren. Het oordeel is een spel met vaste, openbare regels: het is geen psychologisch of juridisch advies.</p>
+  <p lang="nl" id="nl">Bij normaal gebruik verlaat je chat je apparaat nooit. Cassandra leest het bestand in je browser en telt daar: geen account, geen trackingcookies, en er gaat geen enkel bericht naar een AI. Alleen de cijfers van een uitslag en de namen uit de chat worden op je apparaat bewaard zodat je die terugvindt; nooit de tekst van de berichten, nooit de foto's. Je verwijdert ze met “Vergeet deze uitslag”. De bestanden van de app worden geleverd door GitHub Pages, dat technische gegevens zoals het IP-adres kan registreren. Het oordeel is een spel met vaste, openbare regels: het is geen psychologisch of juridisch advies.</p>
   <p lang="nl"><strong>Alleen op uitnodiging:</strong> met een uitnodiging, en totdat je op “Verlaten” drukt, worden de chat die je laadt, de resultaten en de vragen die je stelt bewaard (database in de EU) om de app te verbeteren en je te antwoorden; je kunt verwijdering vragen. Zonder uitnodiging wordt er niets van je chat verstuurd.</p>
   <p lang="nl"><strong>Anonieme dagtotalen:</strong> we tellen per dag alleen hoe vaak de app wordt geopend, een oordeel wordt bereikt, iemand op een andere dag terugkomt, de app wordt doorgestuurd en een bestand niet te lezen is. We bewaren alleen de datum en het totaal (Supabase, EU), nooit je chat, namen, IP-adres of een code die jou herkent. Supabase kan kort technische gegevens zoals het IP-adres registreren.</p>
   <p><button type="button" class="nonContare" data-no="Tel mij niet mee" data-si="Tel mij weer mee" lang="nl">Tel mij niet mee</button></p>
 
-  <h2 lang="es">Español · en breve</h2>
+  <h2 lang="es" id="es">Español · en breve</h2>
   <p lang="es">En el uso normal tu chat nunca sale de tu dispositivo. Cassandra lee el archivo en tu navegador y hace allí las cuentas: sin cuenta, sin cookies de seguimiento, y ningún mensaje se envía a ninguna IA. En tu dispositivo solo se guardan los números de una lectura y los nombres del chat para que la encuentres de nuevo; nunca el texto de los mensajes, nunca las fotos. Los borras con «Olvidar esta lectura». Los archivos de la app los sirve GitHub Pages, que puede registrar datos técnicos como la dirección IP. El veredicto es un juego con reglas fijas y declaradas: no es un consejo psicológico ni legal.</p>
   <p lang="es"><strong>Solo con invitación:</strong> con una invitación, y hasta que pulses «Salir», el chat que cargas, los resultados y las preguntas que haces se conservan (base de datos en la UE) para mejorar la app y responderte; puedes pedir que se borren. Sin invitación no se envía nada de tu chat.</p>
   <p lang="es"><strong>Totales anónimos del día:</strong> solo contamos cuántas veces al día se abre la app, se llega al veredicto, alguien vuelve otro día, se comparte y no se puede leer un archivo. Guardamos solo la fecha y el total (Supabase, UE), nunca tu chat, los nombres, la dirección IP ni un código que te reconozca. Supabase puede registrar durante poco tiempo datos técnicos como la dirección IP.</p>
@@ -117,6 +122,12 @@
 </main>
 <script>
   (function () {
+    var T = {
+      it: ['Contiamo solo totali anonimi del giorno, mai la tua chat. Qui puoi disattivarlo:', 'Non contarmi', 'Contami di nuovo'],
+      nl: ['We tellen alleen anonieme dagtotalen, nooit je chat. Hier zet je dat uit:', 'Tel mij niet mee', 'Tel mij weer mee'],
+      es: ['Solo contamos totales anónimos del día, nunca tu chat. Aquí puedes desactivarlo:', 'No me cuentes', 'Vuelve a contarme']
+    }, L = (navigator.language || 'en').slice(0, 2).toLowerCase(), S = document.getElementById('scelta');
+    if (T[L]) { S.lang = L; S.querySelector('p').textContent = T[L][0]; var A = S.querySelector('button'); A.dataset.no = T[L][1]; A.dataset.si = T[L][2]; }
     var K = 'pizia.nonContare', B = document.querySelectorAll('.nonContare');
     function leggi() { try { return localStorage.getItem(K); } catch (e) { return null; } }
     function scrivi() { var no = leggi(); B.forEach(function (b) { b.textContent = no ? b.dataset.si : b.dataset.no; b.setAttribute('aria-pressed', String(!!no)); }); }
