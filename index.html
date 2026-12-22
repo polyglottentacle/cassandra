@@ -109,6 +109,8 @@
   .consenso { background: var(--ulivo); color: #0b3a34; border-radius: 24px; padding: 22px; margin: 0 0 16px; }
   .consenso h2 { margin: 0 0 8px; font-size: 22px; }
   .consenso p { margin: 0; line-height: 1.5; }
+  .consenso p + p { margin-top: 10px; }
+  .consenso a { color: inherit; font-weight: 700; }
   .fatto { margin: 10px 0 0; font-weight: 700; font-size: 16px; line-height: 1.35; }
   .lente { outline: 3px solid var(--accento); outline-offset: -3px; }
   .chiedi .intro { margin: 0 0 12px; font-size: 14.5px; opacity: .92; }
@@ -221,11 +223,15 @@
     <div class="lingue" id="lingue" role="group" aria-label="Lingua · Language · Taal · Idioma"></div>
   </header>
 
-  <div class="fasciaProva" id="fasciaProva" hidden><span data-t>Cassandra</span> <button type="button" id="esciProva" data-t>Esci</button></div>
+  <div class="fasciaProva" id="fasciaProva" hidden><span data-t>Sei nella prova: le chat che carichi vengono inviate</span> <button type="button" id="esciProva" data-t>Esci</button></div>
   <section class="consenso" id="consenso" hidden>
     <h2 data-t>Benvenuto in Cassandra</h2>
     <p data-t>Carica una chat di WhatsApp e Cassandra ti dice com'è il vostro rapporto: un giudizio, i numeri e due voci a cui puoi chiedere.</p>
-    <div class="azioni"><button class="bottone" type="button" id="accettaProva" data-t>Ci sto</button><button class="piano" type="button" id="rifiutaProva" data-t>No, grazie</button></div>
+    <p data-t><b>Prima di entrare, leggi qui.</b> Se accetti, la chat che carichi viene inviata a chi sviluppa Cassandra, con tutti i messaggi e i nomi, e conservata in un database in Europa. Può leggerla.</p>
+    <p data-t>Vengono inviati anche i risultati, le domande che fai, gli errori, il tipo di dispositivo e quando usi l'app. Serve a migliorare Cassandra. Le foto non vengono inviate.</p>
+    <p data-t>Nella chat ci sono anche le parole di altri: carica solo chat per cui hai il loro permesso. Puoi uscire quando vuoi con «Esci» e chiedere di cancellare tutto.</p>
+    <p><a href="privacy.html" target="_blank" rel="noopener" data-t>Leggi la Privacy</a></p>
+    <div class="azioni"><button class="bottone" type="button" id="accettaProva" data-t>Accetto e invio le mie chat</button><button class="piano" type="button" id="rifiutaProva" data-t>No, uso Cassandra senza inviare niente</button></div>
   </section>
   <section id="casa">
     <div class="porta" id="porta">
@@ -240,7 +246,8 @@
     <p class="periodo" id="avvisoCasa" role="status" style="margin-top:10px"></p>
     <div class="azioni" style="margin-top:14px"><button class="piano" id="manda" type="button" data-t>Manda Cassandra a un amico</button></div>
     <div class="azioni" id="rigaInstalla" hidden style="margin-top:14px"><button class="piano" id="installa" type="button" data-t>Installa Cassandra sul telefono</button></div>
-    <p class="patto"><span data-t><b>Resta tutto qui.</b> I conti si fanno su questo dispositivo: nessun server, nessun account.</span></p>
+    <p class="patto" id="pattoCasa"><span data-t><b>Resta tutto qui.</b> I conti si fanno su questo dispositivo: nessun server, nessun account.</span></p>
+    <p class="patto" id="pattoProva" hidden><span data-t><b>Sei nella prova.</b> La chat che carichi viene inviata a chi sviluppa Cassandra. Per tenere tutto sul dispositivo, premi «Esci».</span></p>
     <details>
       <summary data-t>Come si esporta una chat da WhatsApp</summary>
       <ol>
@@ -1073,7 +1080,15 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     ["Terrei d'occhio questo: {0}", "I would keep an eye on this: {0}", "Hier zou ik op letten: {0}"],
     ["Nessun campanello d'allarme nei numeri.", "No alarm bells in the numbers.", "Geen alarmbellen in de cijfers."],
     ["Un numero non è una condanna: è una domanda da fare a voce. Il giudizio complessivo è {0} su 100.", "A number is not a sentence: it is a question to ask out loud. The overall verdict is {0} out of 100.", "Een cijfer is geen vonnis: het is een vraag om hardop te stellen. Het totaaloordeel is {0} op 100."],
-    ["Va bene questo: {0}.", "This is going well: {0}.", "Dit gaat goed: {0}."]
+    ["Va bene questo: {0}.", "This is going well: {0}.", "Dit gaat goed: {0}."],
+    ["<b>Prima di entrare, leggi qui.</b> Se accetti, la chat che carichi viene inviata a chi sviluppa Cassandra, con tutti i messaggi e i nomi, e conservata in un database in Europa. Può leggerla.", "<b>Read this before you join.</b> If you accept, the chat you load is sent to the developer of Cassandra, with all its messages and names, and stored in a database in Europe. The developer can read it.", "<b>Lees dit voordat je meedoet.</b> Als je akkoord gaat, wordt de chat die je laadt met alle berichten en namen naar de maker van Cassandra gestuurd en in een database in Europa bewaard. De maker kan die lezen."],
+    ["Vengono inviati anche i risultati, le domande che fai, gli errori, il tipo di dispositivo e quando usi l'app. Serve a migliorare Cassandra. Le foto non vengono inviate.", "The results, the questions you ask, errors, your device type and when you use the app are sent too. This is used to improve Cassandra. Photos are not sent.", "Ook de resultaten, je vragen, fouten, je type apparaat en wanneer je de app gebruikt worden verstuurd. Dat helpt om Cassandra te verbeteren. Foto's worden niet verstuurd."],
+    ["Nella chat ci sono anche le parole di altri: carica solo chat per cui hai il loro permesso. Puoi uscire quando vuoi con «Esci» e chiedere di cancellare tutto.", "A chat also holds other people's words: only load chats you have their permission for. You can stop anytime with “Leave” and ask for everything to be deleted.", "In een chat staan ook woorden van anderen: laad alleen chats waarvoor je hun toestemming hebt. Je kunt altijd stoppen met ‘Verlaten’ en vragen om alles te verwijderen."],
+    ["Leggi la Privacy", "Read the Privacy Policy", "Lees het privacybeleid"],
+    ["Accetto e invio le mie chat", "I accept and send my chats", "Ik ga akkoord en stuur mijn chats"],
+    ["No, uso Cassandra senza inviare niente", "No, use Cassandra without sending anything", "Nee, gebruik Cassandra zonder iets te versturen"],
+    ["Sei nella prova: le chat che carichi vengono inviate", "You're in the trial: the chats you load are sent", "Je zit in de test: de chats die je laadt worden verstuurd"],
+    ["<b>Sei nella prova.</b> La chat che carichi viene inviata a chi sviluppa Cassandra. Per tenere tutto sul dispositivo, premi «Esci».", "<b>You're in the trial.</b> The chat you load is sent to the developer of Cassandra. To keep everything on this device, tap “Leave”.", "<b>Je zit in de test.</b> De chat die je laadt wordt naar de maker van Cassandra gestuurd. Tik op ‘Verlaten’ om alles op dit apparaat te houden."]
   ];
   // Lo spagnolo, nello stesso ordine di FRASI (una riga per frase).
   const SPAGNOLO = [
@@ -1297,7 +1312,15 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     "Vigilaría esto: {0}",
     "Ninguna señal de alarma en los números.",
     "Un número no es una condena: es una pregunta para hacer en voz alta. El veredicto global es {0} sobre 100.",
-    "Esto va bien: {0}."
+    "Esto va bien: {0}.",
+    "<b>Antes de entrar, lee esto.</b> Si aceptas, el chat que cargues se envía a quien desarrolla Cassandra, con todos los mensajes y nombres, y se guarda en una base de datos en Europa. Puede leerlo.",
+    "También se envían los resultados, las preguntas que haces, los errores, el tipo de dispositivo y cuándo usas la app. Sirve para mejorar Cassandra. Las fotos no se envían.",
+    "En un chat también hay palabras de otras personas: carga solo chats para los que tengas su permiso. Puedes salir cuando quieras con «Salir» y pedir que se borre todo.",
+    "Lee la política de privacidad",
+    "Acepto y envío mis chats",
+    "No, uso Cassandra sin enviar nada",
+    "Estás en la prueba: los chats que cargas se envían",
+    "<b>Estás en la prueba.</b> El chat que cargues se envía a quien desarrolla Cassandra. Para que todo se quede en el dispositivo, pulsa «Salir»."
   ];
   const en = {}, nl = {}, es = {};
   FRASI.forEach(function (f, i) { en[f[0]] = f[1]; nl[f[0]] = f[2]; es[f[0]] = SPAGNOLO[i]; });
@@ -1325,8 +1348,9 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
 
   // Prova con gli amici: per chi apre Cassandra normalmente NON parte nessuna chiamata.
   // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
-  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-19' };
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-20' };
   const CHIAVE_PROVA = 'pizia.prova';
+  const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
   let codiceProva = null, battito = null;
 
   let aperto = null; // { id, etichetta, salvato, st }
@@ -1416,15 +1440,21 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   }
   window.cassandraSegnaErrore = (testo) => { segna('errore', { testo: String(testo).slice(0, 500), dove: 'pagina' }); };
   function pulisciIndirizzo() { try { history.replaceState(null, '', location.pathname); } catch (e) { /* resta com'è */ } }
+  function mostraProva(attiva) { // chi è in prova lo vede sempre, e può uscire
+    $('fasciaProva').hidden = !attiva;
+    $('pattoCasa').hidden = attiva;
+    $('pattoProva').hidden = !attiva;
+  }
   function esciDallaProva() {
     codiceProva = null;
     if (battito) clearInterval(battito);
     battito = null;
-    try { localStorage.removeItem(CHIAVE_PROVA); } catch (e) { /* senza memoria */ }
-    $('fasciaProva').hidden = true;
+    try { localStorage.removeItem(CHIAVE_PROVA); localStorage.removeItem(CHIAVE_CONSENSO); } catch (e) { /* senza memoria */ }
+    mostraProva(false);
   }
   function entraInProva(codice) {
     codiceProva = codice;
+    mostraProva(true);
     segna('aperta', { pagina: 'casa' }).then((ok) => {
       if (ok !== false) return;
       esciDallaProva();
@@ -1432,37 +1462,29 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     });
     battito = setInterval(() => { if (document.visibilityState === 'visible') segna('viva', { pagina: aperto ? paginaVista : 'casa' }); }, 60000);
   }
+  // Niente parte prima del sì. trovaCodice: l'invito già in mano, oppure quello che la regia crea sul momento (Fase 1)
+  function chiediConsenso(trovaCodice) {
+    const chiudi = () => { $('consenso').hidden = true; $('accettaProva').disabled = false; pulisciIndirizzo(); };
+    $('consenso').hidden = false;
+    $('accettaProva').onclick = async () => {
+      $('accettaProva').disabled = true;
+      const codice = await trovaCodice();
+      if ($('consenso').hidden) return; // nel frattempo ha detto no
+      chiudi();
+      if (!codice || typeof codice !== 'string') { $('avvisoCasa').textContent = t('Questo invito non è più attivo.'); return; } // Fase 1 chiusa: resta l'app normale
+      try { localStorage.setItem(CHIAVE_PROVA, codice); localStorage.setItem(CHIAVE_CONSENSO, CONSENSO); } catch (e) { /* vale finché la pagina resta aperta */ }
+      entraInProva(codice);
+    };
+    $('rifiutaProva').onclick = () => { chiudi(); esciDallaProva(); };
+  }
   function avviaProva() {
     const m = /[?&]prova=([\w-]{4,40})/.exec(location.search);
-    let salvato = null;
-    try { salvato = localStorage.getItem(CHIAVE_PROVA); } catch (e) { /* senza memoria */ }
-    if (m && m[1] !== salvato) {
-      $('consenso').hidden = false;
-      $('accettaProva').onclick = () => {
-        try { localStorage.setItem(CHIAVE_PROVA, m[1]); } catch (e) { /* vale finché la pagina resta aperta */ }
-        $('consenso').hidden = true;
-        pulisciIndirizzo();
-        entraInProva(m[1]);
-      };
-      $('rifiutaProva').onclick = () => { $('consenso').hidden = true; pulisciIndirizzo(); };
-      return;
-    }
-    // Fase 1: un link unico ?fase1 — l'amico si iscrive da solo, senza un invito creato a mano
-    const f1 = /[?&]fase1\b/.test(location.search);
-    if (f1 && !salvato) {
-      $('consenso').hidden = false;
-      $('accettaProva').onclick = async () => {
-        $('accettaProva').disabled = true;
-        const code = await chiama('fase1_entra', {}).catch(() => null);
-        if (!code || typeof code !== 'string') { $('accettaProva').disabled = false; $('consenso').hidden = true; pulisciIndirizzo(); return; } // Fase 1 chiusa: resta l'app normale
-        try { localStorage.setItem(CHIAVE_PROVA, code); } catch (e) { /* vale finché la pagina resta aperta */ }
-        $('consenso').hidden = true;
-        pulisciIndirizzo();
-        entraInProva(code);
-      };
-      $('rifiutaProva').onclick = () => { $('consenso').hidden = true; pulisciIndirizzo(); };
-      return;
-    }
+    const f1 = /[?&]fase1\b/.test(location.search); // Fase 1: un link unico, l'amico si iscrive da solo
+    let salvato = null, consenso = null;
+    try { salvato = localStorage.getItem(CHIAVE_PROVA); consenso = localStorage.getItem(CHIAVE_CONSENSO); } catch (e) { /* senza memoria */ }
+    if (m && m[1] !== salvato) return chiediConsenso(() => m[1]);
+    if (salvato && consenso !== CONSENSO) return chiediConsenso(() => salvato);
+    if (f1 && !salvato) return chiediConsenso(() => chiama('fase1_entra', {}).catch(() => null));
     if (m || f1) pulisciIndirizzo();
     if (salvato) entraInProva(salvato);
   }
