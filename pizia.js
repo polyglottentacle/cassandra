@@ -35,7 +35,7 @@
   const RE_SBLOCCO = /sbloccato|unblocked|gedeblokkeerd/i;
   const GIORNO_MS = 24 * 60 * 60 * 1000;
   const MEZZORA_MS = 30 * 60 * 1000;
-  const RE_SCUSE = /(^|[^a-zà-ÿ])(scusa|scusami|perdonami|mi dispiace|perd[oó]n|perd[oó]name|lo siento|disculpa|sorry|sry|forgive me|het spijt me|spijt me|vergeef me|excuses)(?![a-zà-ÿ])/;
+  const RE_SCUSE = /(^|[^a-zà-ÿ])(scusa|scusami|scusate|perdonami|perdona|perdonad|perdone|disculpe|disculpad|mi dispiace|perd[oó]n|perd[oó]name|lo siento|disculpa|sorry|sry|forgive me|het spijt me|spijt me|vergeef me|excuses)(?![a-zà-ÿ])/;
   const RE_AFFETTO = /(^|[^a-zà-ÿ])(ti amo|ti voglio bene|tvb|te amo|te quiero|tqm|love you|ik hou van je|ik hou van jou|hou van je|hou van jou)(?![a-zà-ÿ])/;
   const RE_EMOJI = /\p{Extended_Pictographic}/gu;
   const RE_PAROLA = /[a-zà-ÿ]{4,}/g;

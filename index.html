@@ -130,6 +130,9 @@
   .chiedi .domanda .bottone { width: auto; margin-top: 0; padding: 0 18px; }
   .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .azioni > * { flex: 1 1 180px; }
+  @media (max-width: 430px) { .pagine { gap: 5px; } .pagine button { padding-left: 7px; padding-right: 7px; font-size: 12.5px; } }
+  .minori { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 8px; }
+  .minori button { min-height: 44px; padding: 8px 4px; border-radius: 8px; background: none; color: var(--velo); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   footer { margin-top: 30px; text-align: center; color: var(--velo); font-size: 12.5px; }
   header .coppia { display: flex; flex: none; }
   header .coppia svg { width: 40px; height: 48px; margin-right: -8px; }
@@ -272,12 +275,12 @@
     <div id="carte"></div>
     <div class="azioni">
       <button class="bottone" id="immagine" data-t>Salva come immagine</button>
-      <button class="piano" id="perIA" data-t>Copia il riassunto per la tua IA</button>
     </div>
     <p class="periodo" id="avviso" role="status" style="margin-top:10px"></p>
-    <div class="azioni">
-      <button class="bottone" id="nuova" data-t>Un'altra chat</button>
-      <button class="piano" id="dimentica" data-t>Dimentica questo responso</button>
+    <div class="minori">
+      <button id="nuova" data-t>Un'altra chat</button>
+      <button id="perIA" data-t>Copia il riassunto per la tua IA</button>
+      <button id="dimentica" data-t>Dimentica questo responso</button>
     </div>
   </section>
 
@@ -327,7 +330,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   const RE_SBLOCCO = /sbloccato|unblocked|gedeblokkeerd/i;
   const GIORNO_MS = 24 * 60 * 60 * 1000;
   const MEZZORA_MS = 30 * 60 * 1000;
-  const RE_SCUSE = /(^|[^a-zà-ÿ])(scusa|scusami|perdonami|mi dispiace|perd[oó]n|perd[oó]name|lo siento|disculpa|sorry|sry|forgive me|het spijt me|spijt me|vergeef me|excuses)(?![a-zà-ÿ])/;
+  const RE_SCUSE = /(^|[^a-zà-ÿ])(scusa|scusami|scusate|perdonami|perdona|perdonad|perdone|disculpe|disculpad|mi dispiace|perd[oó]n|perd[oó]name|lo siento|disculpa|sorry|sry|forgive me|het spijt me|spijt me|vergeef me|excuses)(?![a-zà-ÿ])/;
   const RE_AFFETTO = /(^|[^a-zà-ÿ])(ti amo|ti voglio bene|tvb|te amo|te quiero|tqm|love you|ik hou van je|ik hou van jou|hou van je|hou van jou)(?![a-zà-ÿ])/;
   const RE_EMOJI = /\p{Extended_Pictographic}/gu;
   const RE_PAROLA = /[a-zà-ÿ]{4,}/g;
@@ -1348,7 +1351,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
 
   // Prova con gli amici: per chi apre Cassandra normalmente NON parte nessuna chiamata.
   // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
-  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-20' };
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-21' };
   const CHIAVE_PROVA = 'pizia.prova';
   const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
   let codiceProva = null, battito = null;
@@ -1534,7 +1537,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     s += '<g id="macchina"><path d="M98 312L54 290v62l44-14z" fill="#ffd23f" stroke="#10233a" stroke-width="3" stroke-linejoin="round"/>' +
       '<rect x="96" y="300" width="150" height="64" rx="16" fill="#10233a" stroke="#fff" stroke-width="3"/>' +
       '<circle cx="120" cy="322" r="6" fill="#ff5d8f"/><circle cx="140" cy="322" r="6" fill="#ffd23f"/><circle cx="160" cy="322" r="6" fill="#22c9a5"/>' +
-      '<text id="targa" x="171" y="350" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="inherit"></text></g>';
+      '<text id="targa" x="171" y="350" text-anchor="middle" textLength="130" lengthAdjust="spacingAndGlyphs" font-size="12" font-weight="800" fill="#fff" font-family="inherit"></text></g>';
     s += '<rect x="250" y="352" width="60" height="12" rx="6" fill="#e23b4e" stroke="#10233a" stroke-width="3"/>';
     s += '<use href="#angelo" x="0" y="196" width="78" height="94"/><use href="#diavolo" x="262" y="196" width="78" height="94"/>';
     s += '<g id="martello" style="transform-origin:272px 262px"><path d="M272 262V186" stroke="#7d5733" stroke-width="9" stroke-linecap="round"/>' +

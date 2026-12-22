@@ -130,6 +130,9 @@
   .chiedi .domanda .bottone { width: auto; margin-top: 0; padding: 0 18px; }
   .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .azioni > * { flex: 1 1 180px; }
+  @media (max-width: 430px) { .pagine { gap: 5px; } .pagine button { padding-left: 7px; padding-right: 7px; font-size: 12.5px; } }
+  .minori { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 8px; }
+  .minori button { min-height: 44px; padding: 8px 4px; border-radius: 8px; background: none; color: var(--velo); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   footer { margin-top: 30px; text-align: center; color: var(--velo); font-size: 12.5px; }
   header .coppia { display: flex; flex: none; }
   header .coppia svg { width: 40px; height: 48px; margin-right: -8px; }
@@ -272,12 +275,12 @@
     <div id="carte"></div>
     <div class="azioni">
       <button class="bottone" id="immagine" data-t>Salva come immagine</button>
-      <button class="piano" id="perIA" data-t>Copia il riassunto per la tua IA</button>
     </div>
     <p class="periodo" id="avviso" role="status" style="margin-top:10px"></p>
-    <div class="azioni">
-      <button class="bottone" id="nuova" data-t>Un'altra chat</button>
-      <button class="piano" id="dimentica" data-t>Dimentica questo responso</button>
+    <div class="minori">
+      <button id="nuova" data-t>Un'altra chat</button>
+      <button id="perIA" data-t>Copia il riassunto per la tua IA</button>
+      <button id="dimentica" data-t>Dimentica questo responso</button>
     </div>
   </section>
 
