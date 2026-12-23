@@ -6,19 +6,19 @@
   const $ = (id) => document.getElementById(id);
   const t = Pizia.t;
   const K = (it) => it; // frase tradotta più tardi con t(variabile)
-  const CHIAVE = 'pizia.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'pizia.premium';
+  const CHIAVE = 'cassandraPremium.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'cassandraPremium.pagato';
   const ETICHETTE = [K('Coppia'), K('Crush'), K('Famiglia'), K('Amicizia'), K('Lavoro')]; // in memoria restano in italiano
   const PAGINE = [['giudizio', K('Giudizio')], ['frasi', K('Frasi')], ['numeri', K('Numeri')], ['tempo', K('Tempo')], ['chiedi', K('Chiedi')]];
   const LINGUE = { it: 'it-IT', en: 'en-GB', nl: 'nl-NL', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
   const MAX_NOMI = 6;
-  // Premium: spento finché «link» è vuoto. link = Payment Link di Stripe; verifica = indirizzo del servizio che conferma il pagamento.
-  const PREMIUM = { link: '', verifica: '', prezzo: '2,99 €', gratis: 3 };
-  if (/[?&]provaPremium=1/.test(location.search)) PREMIUM.link = '#premium'; // solo per provare il blocco: non sblocca niente
+  // Versione a pagamento. link = Payment Link di Stripe; verifica = indirizzo del servizio che conferma il pagamento.
+  // Finché link è '#premium' il blocco si vede ma non si può ancora pagare: non pubblicare.
+  const PREMIUM = { link: '#premium', verifica: '', prezzo: '2,99 €', gratis: 3 };
 
   // Contatore anonimo: aggiunge 1 a un totale del giorno (aperture, usi, ritorni, condivisioni, errori). Mai la chat, i nomi o un codice.
   // Sul dispositivo restano solo le cose già contate, per non contarle due volte. Si spegne da privacy.html o con Global Privacy Control.
   const CONTA = { indirizzo: 'https://itnueqnmnbaphckdonjn.supabase.co', chiave: 'sb_publishable_a9N78fLjSYED6aUbjL-uQQ_TOCGWq-l' };
-  const CHIAVE_CONTA = 'pizia.conta', CHIAVE_NON_CONTARE = 'pizia.nonContare';
+  const CHIAVE_CONTA = 'cassandraPremium.conta', CHIAVE_NON_CONTARE = 'pizia.nonContare';
   function conta(evento) {
     try {
       if (location.hostname !== 'polyglottentacle.github.io' || navigator.globalPrivacyControl || localStorage.getItem(CHIAVE_NON_CONTARE)) return;
@@ -29,13 +29,13 @@
       if (evento === 'ritorno' && (!gia.uso || gia.uso === oggi)) return; // torna chi l'ha già usata in un altro giorno
       gia[evento] = oggi;
       localStorage.setItem(CHIAVE_CONTA, JSON.stringify(gia));
-      fetch(CONTA.indirizzo + '/rest/v1/rpc/conta', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: CONTA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_progetto: 'cassandra', p_evento: evento }) }).catch(() => {});
+      fetch(CONTA.indirizzo + '/rest/v1/rpc/conta', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: CONTA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_progetto: 'cassandra-premium', p_evento: evento }) }).catch(() => {});
     } catch (e) { /* senza memoria non si conta: l'app funziona lo stesso */ }
   }
 
   // Prova con gli amici: per chi apre Cassandra normalmente non parte niente della sua chat.
   // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
-  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'pizia-24' };
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'premium-1' };
   const CHIAVE_PROVA = 'pizia.prova';
   const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
   let codiceProva = null, battito = null;
@@ -201,6 +201,7 @@
       if (ok) localStorage.setItem(CHIAVE_PREMIUM, '1');
     } catch (e) { ok = false; }
     $('avvisoCasa').textContent = ok ? t('Premium attivo su questo dispositivo. Grazie!') : t('Non riesco a confermare il pagamento. Riapri il link che hai ricevuto dopo aver pagato.');
+    if (!ok) return; // chi ha pagato ma è senza rete può ricaricare la stessa pagina
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* resta l'indirizzo com'è */ }
   }
 
@@ -365,7 +366,7 @@
       if (libero) { const b = el('button', 'piano', t('Mostra altre {0}', Math.min(60, trovate.length - viste))); b.type = 'button'; b.onclick = altre; frasi.appendChild(b); return; }
       const box = el('div', 'premium');
       box.appendChild(el('strong', null, t('Hai letto {0} frasi su {1}.', viste, nf.format(trovate.length))));
-      const paga = el('a', 'bottone', t('Sblocca tutte le frasi · {0}', lingua === 'en' ? '$2.99' : PREMIUM.prezzo));
+      const paga = el('a', 'bottone', t('Sblocca tutte le frasi · {0}', lingua === 'en' ? '€2.99' : PREMIUM.prezzo));
       paga.href = PREMIUM.link; paga.id = 'sblocca';
       box.appendChild(paga);
       box.appendChild(el('span', 'perche', t('Si paga una volta sola. La chat resta sul tuo dispositivo: chi incassa non riceve nessun messaggio.')));
@@ -924,7 +925,7 @@
   // manda l'indirizzo dell'app a qualcuno: parte solo il link, mai la chat
   $('manda').onclick = async () => {
     conta('condiviso');
-    const indirizzo = 'https://polyglottentacle.github.io/cassandra/';
+    const indirizzo = 'https://polyglottentacle.github.io/cassandra-premium/';
     if (navigator.share) {
       try { await navigator.share({ title: 'Cassandra', text: t('Analizza le tue chat di WhatsApp: gratis, e la chat resta sul tuo telefono.'), url: indirizzo }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
