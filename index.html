@@ -2143,7 +2143,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   const MAX_NOMI = 6;
   // Versione a pagamento. link = Payment Link di Stripe; verifica = indirizzo del servizio che conferma il pagamento.
   // Finché link è '#premium' il blocco si vede ma non si può ancora pagare: non pubblicare.
-  const PREMIUM = { link: '#premium', verifica: '', prezzo: '2,99 €', gratis: 3 };
+  const PREMIUM = { link: '#premium', verifica: 'https://itnueqnmnbaphckdonjn.supabase.co/functions/v1/verifica-pagamento', prezzo: '2,99 €', gratis: 3 };
 
   // Contatore anonimo: aggiunge 1 a un totale del giorno (aperture, usi, ritorni, condivisioni, errori). Mai la chat, i nomi o un codice.
   // Sul dispositivo restano solo le cose già contate, per non contarle due volte. Si spegne da privacy.html o con Global Privacy Control.

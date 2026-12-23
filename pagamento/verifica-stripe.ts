@@ -1,4 +1,4 @@
-// Verifica dei pagamenti di Cassandra con Stripe: funzione Supabase, NON ancora pubblicata.
+// Verifica dei pagamenti di Cassandra con Stripe: funzione Supabase.
 // La pagina chiede «questo acquisto è pagato?» e riceve soltanto {ok:true} o {ok:false}.
 // Segreti da salvare in Supabase (mai nel sito): STRIPE_CHIAVE (chiave limitata, sola lettura di Checkout Sessions), STRIPE_LINK (plink_...).
 const SITO = "https://polyglottentacle.github.io";
