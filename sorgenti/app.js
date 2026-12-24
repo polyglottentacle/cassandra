@@ -299,7 +299,13 @@
     let ora = 0, inizio = 0, passato = 0, pausa = fermo, vivo = true, registra = false;
     const muro = el('div', 'muro'); muro.hidden = true;
     if (!libero) {
+      const coppia = el('div', 'eroe'); coppia.setAttribute('aria-hidden', 'true');
+      coppia.innerHTML = '<svg viewBox="0 0 100 120"><use href="#angelo"/></svg><svg viewBox="0 0 100 120"><use href="#diavolo"/></svg>';
+      muro.appendChild(coppia);
       muro.appendChild(el('strong', 'serif', dt('Altre {0} scene ti aspettano', tutte.length - scene.length)));
+      const mancano = el('ul', 'contiene');
+      tutte.slice(scene.length, scene.length + 5).forEach((x) => mancano.appendChild(el('li', null, x.titolo)));
+      muro.appendChild(mancano);
       muro.appendChild(bottonePaga(dt('Sblocca il dossier · {0}', prezzo())));
       muro.appendChild(bottone('piano', dt('Vedi cosa contiene'), () => { film.close(); mostraPagina('dossier'); $('pagine').scrollIntoView(); }));
     }
@@ -866,6 +872,8 @@
       b.onclick = () => { mostraPagina(p[0]); const y = $('pagine').getBoundingClientRect().top + window.scrollY - 8; if (window.scrollY > y) window.scrollTo(0, y); };
       barra.appendChild(b);
     });
+    const scelta = barra.querySelector('[aria-selected="true"]'); // sui telefoni stretti la barra scorre: la scheda aperta resta in vista
+    if (scelta) barra.scrollLeft = scelta.offsetLeft - barra.offsetLeft - (barra.clientWidth - scelta.offsetWidth) / 2;
   }
 
   function rivela() {

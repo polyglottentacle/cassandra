@@ -176,7 +176,6 @@
   .pagine button { flex: 1; min-height: 44px; padding: 6px 4px; font-size: 14px; font-weight: 800; background: #fff; color: var(--avorio); border: 1.5px solid var(--bordo); }
   .pagine button[aria-selected="true"] { background: var(--accento); color: #fff; border-color: var(--accento); }
   /* telefoni stretti: le linguette vanno a capo invece di uscire dallo schermo */
-  @media (max-width: 374px) { .pagine { flex-wrap: wrap; } .pagine button { flex: 1 0 auto; } }
   .premium { background: var(--oro); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
   .premium .bottone { text-decoration: none; }
   .premium .perche { font-size: 12.5px; color: var(--velo); }
@@ -208,6 +207,7 @@
   .film .lato:focus-visible, .film .icona:focus-visible { outline-color: #ffd23f; outline-offset: -4px; }
   .film .muro { position: absolute; inset: 0; border-radius: 22px; padding: 24px; background: #2b2fa8; display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: center; font-size: 26px; line-height: 1.2; }
   .film .muro .bottone { background: #ffd23f; color: #10233a; font-size: 17px; text-decoration: none; } .film .muro .piano { font-size: 15px; }
+  .film .muro { overflow-y: auto; justify-content: flex-start; } @media (max-height: 640px) { .film .muro .eroe { display: none; } } .film .muro > * { flex: none; } .film .muro > :first-child { margin-top: auto; } .film .muro > :last-child { margin-bottom: auto; } .film .muro .contiene { align-self: center; margin: 0; text-align: left; font-size: 16px; } .film .muro .contiene li::before { background: #ffd23f; }
   .film .sotto { width: 100%; max-width: 520px; flex: none; text-align: center; } .film .tasti { display: flex; gap: 8px; } .film .tasti button { flex: 1; padding: 8px 10px; } .film .tasti .bottone { background: #ffd23f; color: #10233a; }
   .film button:disabled { opacity: .5; } .film .stato { margin: 8px 0 0; font-size: 14px; font-weight: 700; } .film .stato:empty { display: none; } .film .nota { font-size: 12.5px; margin: 8px 0 0; opacity: .85; }
   #stampa { display: none; }

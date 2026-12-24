@@ -43,6 +43,8 @@
     ['Chi tiene viva la chat', 'Who keeps the chat alive', 'Wie de chat levend houdt', 'Quién mantiene vivo el chat', 'Quem mantém a conversa viva', 'Qui fait vivre la discussion', 'Wer den Chat am Leben hält'],
     ['Come siete cambiati', 'How you have changed', 'Hoe jullie veranderd zijn', 'Cómo habéis cambiado', 'Como vocês mudaram', 'Comment vous avez changé', 'Wie ihr euch verändert habt'],
     ['Da {0} a {1} messaggi al giorno', 'From {0} to {1} messages a day', 'Van {0} naar {1} berichten per dag', 'De {0} a {1} mensajes al día', 'De {0} para {1} mensagens por dia', 'De {0} à {1} messages par jour', 'Von {0} auf {1} Nachrichten pro Tag'],
+    ['Il vostro ritmo', 'Your rhythm', 'Jullie ritme', 'Vuestro ritmo', 'O ritmo de vocês', 'Votre rythme', 'Euer Rhythmus'],
+    ['Sempre {0} messaggi al giorno', 'Still {0} messages a day', 'Nog steeds {0} berichten per dag', 'Siempre {0} mensajes al día', 'Sempre {0} mensagens por dia', 'Toujours {0} messages par jour', 'Immer noch {0} Nachrichten pro Tag'],
     ['giorni di silenzio', 'days of silence', 'dagen stilte', 'días de silencio', 'dias de silêncio', 'jours de silence', 'Tage Stille'],
     ['Poi {0} ha scritto:', 'Then {0} wrote:', 'Toen schreef {0}:', 'Luego {0} escribió:', 'Depois {0} escreveu:', 'Puis {0} a écrit :', 'Dann schrieb {0}:'],
     ['Poi è tornato un messaggio di {0}.', 'Then a message from {0} came back.', 'Toen kwam er weer een bericht van {0}.', 'Luego volvió un mensaje de {0}.', 'Depois voltou uma mensagem de {0}.', 'Puis un message de {0} est revenu.', 'Dann kam wieder eine Nachricht von {0}.'],
@@ -274,9 +276,11 @@
       const y2 = scrivi(g, R.testo ? t('Poi {0} ha scritto:', R.autore) : t('Poi è tornato un messaggio di {0}.', R.autore), 90, yy, 60, C.oro, { massimo: 2, alfa: fase(p, .4, .6) });
       if (R.testo) fumetto(g, R.testo, y2 + 40, true, '#fff', C.notte, fase(p, .5, .75), 3);
     });
-    if (st.mesi.length > 2) metti(t('Come siete cambiati'), C.cielo, '#0b3550', (g, p) => {
-      const y = scrivi(g, t('Come siete cambiati'), 90, 210, 116, '#0b3550', { massimo: 3 });
-      if (d.confronto) scrivi(g, t('Da {0} a {1} messaggi al giorno', num(d.confronto.prima.totale / d.confronto.giorni, 1), num(d.confronto.adesso.totale / d.confronto.giorni, 1)), 90, y + 30, 66, '#0b3550', { massimo: 3, alfa: fase(p, .2, .45) });
+    const K = d.confronto, ritmo = K && [num(K.prima.totale / K.giorni, 1), num(K.adesso.totale / K.giorni, 1)];
+    const cambio = t(ritmo && ritmo[0] !== ritmo[1] ? 'Come siete cambiati' : 'Il vostro ritmo'); // «cambiati» solo se i numeri lo dicono
+    if (st.mesi.length > 2) metti(cambio, C.cielo, '#0b3550', (g, p) => {
+      const y = scrivi(g, cambio, 90, 210, 116, '#0b3550', { massimo: 3 });
+      if (ritmo) scrivi(g, ritmo[0] === ritmo[1] ? t('Sempre {0} messaggi al giorno', ritmo[0]) : t('Da {0} a {1} messaggi al giorno', ritmo[0], ritmo[1]), 90, y + 30, 66, '#0b3550', { massimo: 3, alfa: fase(p, .2, .45) });
       const mesi = st.mesi, mx = Math.max.apply(null, mesi.map((m) => m.totale)), q = fase(p, .1, .75), l = 900 / mesi.length;
       mesi.forEach((m, i) => { const h = 760 * m.totale / mx * fase(q, i / mesi.length * .6, i / mesi.length * .6 + .4); g.fillStyle = m.totale === mx ? C.rosso : '#0b7fab'; g.beginPath(); g.roundRect(90 + i * l + l * .08, 1640 - h, l * .84, Math.max(6, h), [Math.min(22, l * .3), Math.min(22, l * .3), 0, 0]); g.fill(); });
       const nome = (m) => { const x = m.mese.split('-'); return new Date(+x[0], +x[1] - 1, 1).toLocaleDateString(LOCALI[lingua], { month: 'short', year: 'numeric' }); };
