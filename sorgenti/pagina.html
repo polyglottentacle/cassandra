@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cassandra · The truth about your chats</title>
-<meta name="description" content="Bring a WhatsApp chat to the oracle: an angel lawyer and a devil detective give their verdict. Counted on your phone, free, no account.">
+<meta name="description" content="Bring a WhatsApp chat to the oracle: an angel lawyer and a devil detective give their verdict. Counted on your phone, no account. Try it free.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://polyglottentacle.github.io/cassandra-premium/">
 <meta property="og:type" content="website">
@@ -131,7 +131,7 @@
   .chiedi .domanda .bottone { width: auto; margin-top: 0; padding: 0 18px; }
   .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .azioni > * { flex: 1 1 180px; }
-  @media (max-width: 430px) { .pagine { gap: 5px; } .pagine button { padding-left: 7px; padding-right: 7px; font-size: 12.5px; } }
+  @media (max-width: 430px) { .pagine { gap: 5px; overflow-x: auto; scrollbar-width: none; } .pagine button { padding-left: 6px; padding-right: 6px; font-size: 12px; flex: none; } }
   .minori { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 8px; }
   .minori button { min-height: 44px; padding: 8px 4px; border-radius: 8px; background: none; color: var(--velo); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   footer { margin-top: 30px; text-align: center; color: var(--velo); font-size: 12.5px; }
@@ -180,6 +180,38 @@
   .premium { background: var(--oro); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
   .premium .bottone { text-decoration: none; }
   .premium .perche { font-size: 12.5px; color: var(--velo); }
+  .fasciaEsempio { background: var(--oro); border-radius: 18px; padding: 10px 16px; margin: 0 0 14px; font-weight: 700; font-size: 14px; }
+  .locandina .intro { margin: 0 0 14px; }
+  .fila { display: flex; justify-content: center; gap: 10px; min-height: 150px; margin-bottom: 12px; }
+  .fila canvas { width: 30%; max-width: 124px; aspect-ratio: 9/16; border-radius: 14px; box-shadow: 0 10px 24px #10233a55; }
+  .fila canvas:first-child { transform: rotate(-4deg); } .fila canvas:last-child { transform: rotate(4deg); }
+  .contiene { margin: 6px 0 16px; padding: 0; list-style: none; font-weight: 700; }
+  .contiene li { padding: 7px 0 7px 26px; position: relative; line-height: 1.3; }
+  .contiene li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 12px; height: 9px; border-radius: 5px 5px 5px 1px; background: var(--accento); }
+  .offerta .bottone { width: 100%; text-decoration: none; font-size: 17px; }
+  .offerta .gia { margin-top: 10px; padding: 0; background: none; } .offerta .gia .bottone { width: auto; font-size: 15px; }
+  .volta { padding: 12px 0; border-top: 1.5px solid #10233a1f; } .volta:first-of-type { border-top: 0; padding-top: 0; }
+  .volta strong { display: block; font-size: 16px; } .volta .quando { font-size: 13.5px; opacity: .8; } .volta .detto { margin: 8px 0 4px; }
+  .confronto { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .confronto th, .confronto td { padding: 9px 0 9px 10px; border-top: 1.5px solid #10233a1f; text-align: right; vertical-align: top; }
+  .confronto tr:first-child > * { border-top: 0; font-size: 13px; } .confronto th[scope=row] { text-align: left; padding-left: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .confronto td { font-weight: 800; white-space: nowrap; }
+  .carta.ulivo > button { width: 100%; margin-top: 8px; }
+  .film { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)); border: 0; background: #10233a; color: #fff; }
+  .film[open] { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .film .testa { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 520px; flex: none; }
+  .film .barre { flex: 1; display: flex; gap: 4px; } .film .barre i { flex: 1; height: 5px; border-radius: 3px; background: #ffffff40; overflow: hidden; } .film .barre b { display: block; height: 100%; width: 0; background: #fff; }
+  .film .icona { width: 48px; padding: 0; background: none; color: #fff; font-size: 24px; font-weight: 800; } .film .icona + .icona { font-size: 32px; }
+  .film .palco { position: relative; flex: 1 1 0; min-height: 0; aspect-ratio: 9/16; max-width: 100%; }
+  .film canvas { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 22px; }
+  .film .lato { position: absolute; top: 0; bottom: 0; width: 35%; background: none; border-radius: 22px; padding: 0; } .film .lato.sx { left: 0; } .film .lato.dx { right: 0; width: 65%; }
+  .film .lato:focus-visible, .film .icona:focus-visible { outline-color: #ffd23f; outline-offset: -4px; }
+  .film .muro { position: absolute; inset: 0; border-radius: 22px; padding: 24px; background: #2b2fa8; display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: center; font-size: 26px; line-height: 1.2; }
+  .film .muro .bottone { background: #ffd23f; color: #10233a; font-size: 17px; text-decoration: none; } .film .muro .piano { font-size: 15px; }
+  .film .sotto { width: 100%; max-width: 520px; flex: none; text-align: center; } .film .tasti { display: flex; gap: 8px; } .film .tasti button { flex: 1; padding: 8px 10px; } .film .tasti .bottone { background: #ffd23f; color: #10233a; }
+  .film button:disabled { opacity: .5; } .film .stato { margin: 8px 0 0; font-size: 14px; font-weight: 700; } .film .stato:empty { display: none; } .film .nota { font-size: 12.5px; margin: 8px 0 0; opacity: .85; }
+  #stampa { display: none; }
+  @media print { body > *:not(#stampa) { display: none !important; } #stampa { display: block; } #stampa .carta { border: 1px solid #10233a; -webkit-box-decoration-break: clone; box-decoration-break: clone; } #stampa h2, #stampa .confronto tr { break-inside: avoid; } #stampa h2 { break-after: avoid; } #stampa .volta { break-inside: avoid; } body { background: #fff; } }
   .galleria{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   .galleria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
   .mappa{display:grid;grid-template-columns:2.4em repeat(24,1fr);gap:2px;align-items:center;margin-top:10px}
@@ -247,6 +279,7 @@
       <label class="bottone"><span data-t>Scegli il file</span>
         <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip" style="position:absolute;opacity:0;width:1px;height:1px">
       </label>
+      <button class="piano" id="esempio" type="button" style="margin-top:10px" data-t>Prova con una chat d'esempio</button>
     </div>
     <div class="errore" id="errore" role="alert" hidden></div>
     <p class="periodo" id="avvisoCasa" role="status" style="margin-top:10px"></p>
@@ -273,6 +306,7 @@
   <section id="responso" hidden>
     <h2 class="titolo" id="titolo"></h2>
     <p class="periodo" id="periodo"></p>
+    <p class="fasciaEsempio" id="notaEsempio" hidden data-t>Chat inventata: qui vedi il dossier completo, gratis.</p>
     <div class="etichette" id="etichette" role="group"></div>
     <nav class="pagine" id="pagine" role="tablist"></nav>
     <div id="carte"></div>
@@ -297,6 +331,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
 </script>
 <script>/*MOTORE-QUI*/</script>
 <script>/*LINGUE-QUI*/</script>
+<script>/*DOSSIER-QUI*/</script>
 <script>/*APP-QUI*/</script>
 </body>
 </html>

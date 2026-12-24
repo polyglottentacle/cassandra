@@ -7,7 +7,7 @@ const leggi = (...p) => fs.readFileSync(path.join(...p), 'utf8');
 function fermo(testo) { console.error('ERRORE: ' + testo); process.exit(1); }
 
 let pagina = leggi(QUI, 'pagina.html');
-const FILE = { motore: path.join(RADICE, 'pizia.js'), lingue: path.join(QUI, 'lingue.js'), app: path.join(QUI, 'app.js') };
+const FILE = { motore: path.join(RADICE, 'pizia.js'), lingue: path.join(QUI, 'lingue.js'), dossier: path.join(QUI, 'dossier.js'), app: path.join(QUI, 'app.js') };
 for (const nome of Object.keys(FILE)) {
   const segno = '/*' + nome.toUpperCase() + '-QUI*/';
   const parti = pagina.split(segno);

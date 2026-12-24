@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cassandra · The truth about your chats</title>
-<meta name="description" content="Bring a WhatsApp chat to the oracle: an angel lawyer and a devil detective give their verdict. Counted on your phone, free, no account.">
+<meta name="description" content="Bring a WhatsApp chat to the oracle: an angel lawyer and a devil detective give their verdict. Counted on your phone, no account. Try it free.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://polyglottentacle.github.io/cassandra-premium/">
 <meta property="og:type" content="website">
@@ -131,7 +131,7 @@
   .chiedi .domanda .bottone { width: auto; margin-top: 0; padding: 0 18px; }
   .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .azioni > * { flex: 1 1 180px; }
-  @media (max-width: 430px) { .pagine { gap: 5px; } .pagine button { padding-left: 7px; padding-right: 7px; font-size: 12.5px; } }
+  @media (max-width: 430px) { .pagine { gap: 5px; overflow-x: auto; scrollbar-width: none; } .pagine button { padding-left: 6px; padding-right: 6px; font-size: 12px; flex: none; } }
   .minori { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 8px; }
   .minori button { min-height: 44px; padding: 8px 4px; border-radius: 8px; background: none; color: var(--velo); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   footer { margin-top: 30px; text-align: center; color: var(--velo); font-size: 12.5px; }
@@ -180,6 +180,38 @@
   .premium { background: var(--oro); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
   .premium .bottone { text-decoration: none; }
   .premium .perche { font-size: 12.5px; color: var(--velo); }
+  .fasciaEsempio { background: var(--oro); border-radius: 18px; padding: 10px 16px; margin: 0 0 14px; font-weight: 700; font-size: 14px; }
+  .locandina .intro { margin: 0 0 14px; }
+  .fila { display: flex; justify-content: center; gap: 10px; min-height: 150px; margin-bottom: 12px; }
+  .fila canvas { width: 30%; max-width: 124px; aspect-ratio: 9/16; border-radius: 14px; box-shadow: 0 10px 24px #10233a55; }
+  .fila canvas:first-child { transform: rotate(-4deg); } .fila canvas:last-child { transform: rotate(4deg); }
+  .contiene { margin: 6px 0 16px; padding: 0; list-style: none; font-weight: 700; }
+  .contiene li { padding: 7px 0 7px 26px; position: relative; line-height: 1.3; }
+  .contiene li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 12px; height: 9px; border-radius: 5px 5px 5px 1px; background: var(--accento); }
+  .offerta .bottone { width: 100%; text-decoration: none; font-size: 17px; }
+  .offerta .gia { margin-top: 10px; padding: 0; background: none; } .offerta .gia .bottone { width: auto; font-size: 15px; }
+  .volta { padding: 12px 0; border-top: 1.5px solid #10233a1f; } .volta:first-of-type { border-top: 0; padding-top: 0; }
+  .volta strong { display: block; font-size: 16px; } .volta .quando { font-size: 13.5px; opacity: .8; } .volta .detto { margin: 8px 0 4px; }
+  .confronto { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .confronto th, .confronto td { padding: 9px 0 9px 10px; border-top: 1.5px solid #10233a1f; text-align: right; vertical-align: top; }
+  .confronto tr:first-child > * { border-top: 0; font-size: 13px; } .confronto th[scope=row] { text-align: left; padding-left: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .confronto td { font-weight: 800; white-space: nowrap; }
+  .carta.ulivo > button { width: 100%; margin-top: 8px; }
+  .film { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)); border: 0; background: #10233a; color: #fff; }
+  .film[open] { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .film .testa { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 520px; flex: none; }
+  .film .barre { flex: 1; display: flex; gap: 4px; } .film .barre i { flex: 1; height: 5px; border-radius: 3px; background: #ffffff40; overflow: hidden; } .film .barre b { display: block; height: 100%; width: 0; background: #fff; }
+  .film .icona { width: 48px; padding: 0; background: none; color: #fff; font-size: 24px; font-weight: 800; } .film .icona + .icona { font-size: 32px; }
+  .film .palco { position: relative; flex: 1 1 0; min-height: 0; aspect-ratio: 9/16; max-width: 100%; }
+  .film canvas { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 22px; }
+  .film .lato { position: absolute; top: 0; bottom: 0; width: 35%; background: none; border-radius: 22px; padding: 0; } .film .lato.sx { left: 0; } .film .lato.dx { right: 0; width: 65%; }
+  .film .lato:focus-visible, .film .icona:focus-visible { outline-color: #ffd23f; outline-offset: -4px; }
+  .film .muro { position: absolute; inset: 0; border-radius: 22px; padding: 24px; background: #2b2fa8; display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: center; font-size: 26px; line-height: 1.2; }
+  .film .muro .bottone { background: #ffd23f; color: #10233a; font-size: 17px; text-decoration: none; } .film .muro .piano { font-size: 15px; }
+  .film .sotto { width: 100%; max-width: 520px; flex: none; text-align: center; } .film .tasti { display: flex; gap: 8px; } .film .tasti button { flex: 1; padding: 8px 10px; } .film .tasti .bottone { background: #ffd23f; color: #10233a; }
+  .film button:disabled { opacity: .5; } .film .stato { margin: 8px 0 0; font-size: 14px; font-weight: 700; } .film .stato:empty { display: none; } .film .nota { font-size: 12.5px; margin: 8px 0 0; opacity: .85; }
+  #stampa { display: none; }
+  @media print { body > *:not(#stampa) { display: none !important; } #stampa { display: block; } #stampa .carta { border: 1px solid #10233a; -webkit-box-decoration-break: clone; box-decoration-break: clone; } #stampa h2, #stampa .confronto tr { break-inside: avoid; } #stampa h2 { break-after: avoid; } #stampa .volta { break-inside: avoid; } body { background: #fff; } }
   .galleria{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   .galleria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
   .mappa{display:grid;grid-template-columns:2.4em repeat(24,1fr);gap:2px;align-items:center;margin-top:10px}
@@ -247,6 +279,7 @@
       <label class="bottone"><span data-t>Scegli il file</span>
         <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip" style="position:absolute;opacity:0;width:1px;height:1px">
       </label>
+      <button class="piano" id="esempio" type="button" style="margin-top:10px" data-t>Prova con una chat d'esempio</button>
     </div>
     <div class="errore" id="errore" role="alert" hidden></div>
     <p class="periodo" id="avvisoCasa" role="status" style="margin-top:10px"></p>
@@ -273,6 +306,7 @@
   <section id="responso" hidden>
     <h2 class="titolo" id="titolo"></h2>
     <p class="periodo" id="periodo"></p>
+    <p class="fasciaEsempio" id="notaEsempio" hidden data-t>Chat inventata: qui vedi il dossier completo, gratis.</p>
     <div class="etichette" id="etichette" role="group"></div>
     <nav class="pagine" id="pagine" role="tablist"></nav>
     <div id="carte"></div>
@@ -2127,6 +2161,348 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   return { en: en, nl: nl, es: es, pt: pt, fr: fr, de: de };
 });
 /*LINGUE-FINE*/</script>
+<script>/*DOSSIER-INIZIO*/
+/* Cassandra · il dossier: prime volte, ieri e oggi, ritorni, frase di sempre, il film della chat e la chat d'esempio.
+   Gira tutto sul dispositivo. Nel browser è window.Dossier, in Node si usa con require per le prove.
+   Le frasi hanno l'italiano come chiave: [it, en, nl, es, pt, fr, de]. */
+(function (radice, fabbrica) {
+  if (typeof module === 'object' && module.exports) module.exports = fabbrica(require('../pizia.js'));
+  else radice.Dossier = fabbrica(radice.Pizia);
+})(typeof self !== 'undefined' ? self : this, function (Pizia) {
+  'use strict';
+  const LINGUE = ['it', 'en', 'nl', 'es', 'pt', 'fr', 'de'];
+  const LOCALI = { it: 'it-IT', en: 'en-GB', nl: 'nl-NL', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
+  const GIORNO = 86400000;
+  const FRASI = [
+    ['Il film della vostra chat', 'The film of your chat', 'De film van jullie chat', 'La película de vuestro chat', 'O filme da conversa de vocês', 'Le film de votre discussion', 'Der Film eures Chats'],
+    ['Guarda il film', 'Watch the film', 'Bekijk de film', 'Ver la película', 'Ver o filme', 'Regarder le film', 'Film ansehen'],
+    ['La vostra storia in {0} scene. Puoi salvarle come immagini o come video.', 'Your story in {0} scenes. Save them as images or as a video.', 'Jullie verhaal in {0} scènes. Bewaar ze als foto of als video.', 'Vuestra historia en {0} escenas. Puedes guardarlas como imágenes o como vídeo.', 'A história de vocês em {0} cenas. Salve como imagens ou como vídeo.', 'Votre histoire en {0} scènes. À enregistrer en images ou en vidéo.', 'Eure Geschichte in {0} Szenen. Als Bilder oder als Video speichern.'],
+    ['La vostra storia in {0} scene, dalla prima parola al giudizio.', 'Your story in {0} scenes, from the first word to the verdict.', 'Jullie verhaal in {0} scènes, van het eerste woord tot het oordeel.', 'Vuestra historia en {0} escenas, de la primera palabra al veredicto.', 'A história de vocês em {0} cenas, da primeira palavra ao veredito.', 'Votre histoire en {0} scènes, du premier mot au verdict.', 'Eure Geschichte in {0} Szenen, vom ersten Wort bis zum Urteil.'],
+    ['Le prime volte', 'First times', 'De eerste keren', 'Las primeras veces', 'As primeiras vezes', 'Les premières fois', 'Die ersten Male'],
+    ['Le prime parole d\'affetto', 'The first words of love', 'De eerste lieve woorden', 'Las primeras palabras de cariño', 'As primeiras palavras de carinho', 'Les premiers mots d\'amour', 'Die ersten Liebesworte'],
+    ['Il primo «mi manchi»', 'The first “I miss you”', 'De eerste “ik mis je”', 'El primer «te echo de menos»', 'O primeiro “saudade”', 'Le premier « tu me manques »', 'Das erste „du fehlst mir“'],
+    ['Il primo nomignolo', 'The first pet name', 'Het eerste koosnaampje', 'El primer apodo cariñoso', 'O primeiro apelido carinhoso', 'Le premier petit nom', 'Der erste Kosename'],
+    ['Il primo bacio scritto', 'The first written kiss', 'De eerste geschreven kus', 'El primer beso escrito', 'O primeiro beijo escrito', 'Le premier bisou écrit', 'Der erste geschriebene Kuss'],
+    ['La prima promessa', 'The first promise', 'De eerste belofte', 'La primera promesa', 'A primeira promessa', 'La première promesse', 'Das erste Versprechen'],
+    ['La prima scusa', 'The first apology', 'De eerste sorry', 'La primera disculpa', 'O primeiro pedido de desculpa', 'Les premières excuses', 'Die erste Entschuldigung'],
+    ['La prima gelosia', 'The first jealousy', 'De eerste jaloezie', 'Los primeros celos', 'O primeiro ciúme', 'La première jalousie', 'Die erste Eifersucht'],
+    ['{0}, {1}', '{0}, on {1}', '{0}, op {1}', '{0}, el {1}', '{0}, em {1}', '{0}, le {1}', '{0}, am {1}'],
+    ['Cassandra cerca le parole, non il contesto: leggi la frase prima di festeggiare.', 'Cassandra looks for words, not context: read the message before you celebrate.', 'Cassandra zoekt woorden, geen context: lees de zin voor je het viert.', 'Cassandra busca palabras, no el contexto: lee la frase antes de celebrar.', 'Cassandra procura palavras, não o contexto: leia a frase antes de comemorar.', 'Cassandra cherche des mots, pas le contexte : lisez la phrase avant de fêter ça.', 'Cassandra sucht Wörter, nicht den Zusammenhang: Lies den Satz, bevor du feierst.'],
+    ['Ieri e oggi', 'Then and now', 'Toen en nu', 'Ayer y hoy', 'Antes e agora', 'Hier et aujourd\'hui', 'Damals und heute'],
+    ['I primi {0} giorni a confronto con gli ultimi {0}.', 'The first {0} days compared with the last {0}.', 'De eerste {0} dagen vergeleken met de laatste {0}.', 'Los primeros {0} días comparados con los últimos {0}.', 'Os primeiros {0} dias comparados com os últimos {0}.', 'Les {0} premiers jours comparés aux {0} derniers.', 'Die ersten {0} Tage im Vergleich zu den letzten {0}.'],
+    ['Messaggi al giorno', 'Messages a day', 'Berichten per dag', 'Mensajes al día', 'Mensagens por dia', 'Messages par jour', 'Nachrichten pro Tag'],
+    ['{0}: quota dei messaggi', '{0}: share of messages', '{0}: aandeel berichten', '{0}: parte de los mensajes', '{0}: parte das mensagens', '{0} : part des messages', '{0}: Anteil der Nachrichten'],
+    ['{0}: di solito risponde in', '{0}: usually replies in', '{0}: antwoordt meestal in', '{0}: suele responder en', '{0}: costuma responder em', '{0} : répond d\'habitude en', '{0}: antwortet meist in'],
+    ['{0}: parole d\'affetto ogni 100 messaggi', '{0}: loving words per 100 messages', '{0}: lieve woorden per 100 berichten', '{0}: palabras de cariño por cada 100 mensajes', '{0}: palavras de carinho a cada 100 mensagens', '{0} : mots tendres pour 100 messages', '{0}: Liebesworte pro 100 Nachrichten'],
+    ['prima', 'then', 'toen', 'antes', 'antes', 'avant', 'damals'],
+    ['adesso', 'now', 'nu', 'ahora', 'agora', 'maintenant', 'heute'],
+    ['Chi torna dopo il silenzio', 'Who comes back after silence', 'Wie terugkomt na stilte', 'Quién vuelve tras el silencio', 'Quem volta depois do silêncio', 'Qui revient après le silence', 'Wer nach der Stille zurückkommt'],
+    ['{0} giorni di silenzio, poi {1}', '{0} days of silence, then {1}', '{0} dagen stilte, dan {1}', '{0} días de silencio, luego {1}', '{0} dias de silêncio, depois {1}', '{0} jours de silence, puis {1}', '{0} Tage Stille, dann {1}'],
+    ['La frase di sempre', 'The line you always say', 'De vaste zin', 'La frase de siempre', 'A frase de sempre', 'La phrase de toujours', 'Der ewige Satz'],
+    ['{0} · {1} volte', '{0} · {1} times', '{0} · {1} keer', '{0} · {1} veces', '{0} · {1} vezes', '{0} · {1} fois', '{0} · {1}-mal'],
+    ['La vostra maratona', 'Your marathon', 'Jullie marathon', 'Vuestra maratón', 'A maratona de vocês', 'Votre marathon', 'Euer Marathon'],
+    ['messaggi di fila in {0}', 'messages in a row in {0}', 'berichten achter elkaar in {0}', 'mensajes seguidos en {0}', 'mensagens seguidas em {0}', 'messages d\'affilée en {0}', 'Nachrichten am Stück in {0}'],
+    ['messaggi in {0} giorni', 'messages in {0} days', 'berichten in {0} dagen', 'mensajes en {0} días', 'mensagens em {0} dias', 'messages en {0} jours', 'Nachrichten an {0} Tagen'],
+    ['Circa {0} pagine di un libro', 'About {0} pages of a book', 'Ongeveer {0} pagina\'s van een boek', 'Unas {0} páginas de un libro', 'Cerca de {0} páginas de um livro', 'Environ {0} pages d\'un livre', 'Etwa {0} Buchseiten'],
+    ['Chi tiene viva la chat', 'Who keeps the chat alive', 'Wie de chat levend houdt', 'Quién mantiene vivo el chat', 'Quem mantém a conversa viva', 'Qui fait vivre la discussion', 'Wer den Chat am Leben hält'],
+    ['Come siete cambiati', 'How you have changed', 'Hoe jullie veranderd zijn', 'Cómo habéis cambiado', 'Como vocês mudaram', 'Comment vous avez changé', 'Wie ihr euch verändert habt'],
+    ['Da {0} a {1} messaggi al giorno', 'From {0} to {1} messages a day', 'Van {0} naar {1} berichten per dag', 'De {0} a {1} mensajes al día', 'De {0} para {1} mensagens por dia', 'De {0} à {1} messages par jour', 'Von {0} auf {1} Nachrichten pro Tag'],
+    ['giorni di silenzio', 'days of silence', 'dagen stilte', 'días de silencio', 'dias de silêncio', 'jours de silence', 'Tage Stille'],
+    ['Poi {0} ha scritto:', 'Then {0} wrote:', 'Toen schreef {0}:', 'Luego {0} escribió:', 'Depois {0} escreveu:', 'Puis {0} a écrit :', 'Dann schrieb {0}:'],
+    ['Poi è tornato un messaggio di {0}.', 'Then a message from {0} came back.', 'Toen kwam er weer een bericht van {0}.', 'Luego volvió un mensaje de {0}.', 'Depois voltou uma mensagem de {0}.', 'Puis un message de {0} est revenu.', 'Dann kam wieder eine Nachricht von {0}.'],
+    ['Il giudizio', 'The verdict', 'Het oordeel', 'El veredicto', 'O veredito', 'Le verdict', 'Das Urteil'],
+    ['Un gioco, non una sentenza', 'A game, not a ruling', 'Een spel, geen vonnis', 'Un juego, no una sentencia', 'Um jogo, não uma sentença', 'Un jeu, pas une sentence', 'Ein Spiel, kein Richterspruch'],
+    ['{0} e {1}', '{0} and {1}', '{0} en {1}', '{0} y {1}', '{0} e {1}', '{0} et {1}', '{0} und {1}'],
+    ['{0} e altri {1}', '{0} and {1} others', '{0} en {1} anderen', '{0} y {1} más', '{0} e mais {1}', '{0} et {1} autres', '{0} und {1} andere'],
+    ['Dossier', 'Dossier', 'Dossier', 'Dosier', 'Dossiê', 'Dossier', 'Dossier'],
+    ['Il dossier completo', 'The full dossier', 'Het volledige dossier', 'El dosier completo', 'O dossiê completo', 'Le dossier complet', 'Das ganze Dossier'],
+    ['In questa chat ho trovato:', 'In this chat I found:', 'In deze chat vond ik:', 'En este chat he encontrado:', 'Nesta conversa encontrei:', 'Dans cette discussion, j\'ai trouvé :', 'In diesem Chat habe ich gefunden:'],
+    ['un film di {0} scene, da salvare', 'a film of {0} scenes to save', 'een film van {0} scènes om te bewaren', 'una película de {0} escenas para guardar', 'um filme de {0} cenas para salvar', 'un film de {0} scènes à enregistrer', 'einen Film mit {0} Szenen zum Speichern'],
+    ['{0} prime volte, con data e frase', '{0} first times, with date and message', '{0} eerste keren, met datum en zin', '{0} primeras veces, con fecha y frase', '{0} primeiras vezes, com data e frase', '{0} premières fois, avec date et phrase', '{0} erste Male, mit Datum und Satz'],
+    ['il confronto tra ieri e oggi', 'the comparison between then and now', 'de vergelijking tussen toen en nu', 'la comparación entre ayer y hoy', 'a comparação entre antes e agora', 'la comparaison entre hier et aujourd\'hui', 'den Vergleich zwischen damals und heute'],
+    ['{0} ritorni dopo il silenzio', '{0} comebacks after silence', '{0} keer terug na stilte', '{0} regresos tras el silencio', '{0} retornos depois do silêncio', '{0} retours après le silence', '{0} Rückkehren nach der Stille'],
+    ['1 prima volta, con data e frase', '1 first time, with date and message', '1 eerste keer, met datum en zin', '1 primera vez, con fecha y frase', '1 primeira vez, com data e frase', '1 première fois, avec date et phrase', '1 erstes Mal, mit Datum und Satz'],
+    ['1 ritorno dopo il silenzio', '1 comeback after silence', '1 keer terug na stilte', '1 regreso tras el silencio', '1 retorno depois do silêncio', '1 retour après le silence', '1 Rückkehr nach der Stille'],
+    ['tutte le frasi di ogni ricerca', 'all the messages of every search', 'alle zinnen van elke zoekopdracht', 'todas las frases de cada búsqueda', 'todas as frases de cada busca', 'toutes les phrases de chaque recherche', 'alle Sätze jeder Suche'],
+    ['il dossier da stampare o salvare in PDF', 'the dossier to print or save as PDF', 'het dossier om te printen of als pdf te bewaren', 'el dosier para imprimir o guardar en PDF', 'o dossiê para imprimir ou salvar em PDF', 'le dossier à imprimer ou enregistrer en PDF', 'das Dossier zum Drucken oder als PDF'],
+    ['Sblocca il dossier · {0}', 'Unlock the dossier · {0}', 'Ontgrendel het dossier · {0}', 'Desbloquea el dosier · {0}', 'Desbloqueie o dossiê · {0}', 'Débloquer le dossier · {0}', 'Dossier freischalten · {0}'],
+    ['Paghi una volta e vale per tutte le tue chat su questo dispositivo. Nessun abbonamento.', 'Pay once, use it for all your chats on this device. No subscription.', 'Eén keer betalen, voor al je chats op dit apparaat. Geen abonnement.', 'Pagas una vez y vale para todos tus chats en este dispositivo. Sin suscripción.', 'Você paga uma vez e vale para todas as suas conversas neste dispositivo. Sem assinatura.', 'Vous payez une fois, pour toutes vos discussions sur cet appareil. Sans abonnement.', 'Einmal zahlen, für alle deine Chats auf diesem Gerät. Kein Abo.'],
+    ['Questa chat è corta: il dossier avrà poco da raccontare. Ti consiglio di provarne una più lunga.', 'This chat is short, so the dossier will have little to tell. Try a longer one first.', 'Deze chat is kort: het dossier heeft weinig te vertellen. Probeer eerst een langere.', 'Este chat es corto: el dosier tendrá poco que contar. Prueba antes con uno más largo.', 'Esta conversa é curta: o dossiê terá pouco a contar. Experimente antes uma mais longa.', 'Cette discussion est courte : le dossier aura peu à raconter. Essayez-en d\'abord une plus longue.', 'Dieser Chat ist kurz: Das Dossier hat wenig zu erzählen. Probier erst einen längeren.'],
+    ['Ho già pagato', 'I already paid', 'Ik heb al betaald', 'Ya he pagado', 'Já paguei', 'J\'ai déjà payé', 'Ich habe schon bezahlt'],
+    ['Incolla il link del tuo acquisto', 'Paste your purchase link', 'Plak je aankooplink', 'Pega el enlace de tu compra', 'Cole o link da sua compra', 'Collez le lien de votre achat', 'Füge deinen Kauf-Link ein'],
+    ['Attiva', 'Activate', 'Activeren', 'Activar', 'Ativar', 'Activer', 'Aktivieren'],
+    ['Copia il link per gli altri tuoi dispositivi', 'Copy the link for your other devices', 'Kopieer de link voor je andere apparaten', 'Copia el enlace para tus otros dispositivos', 'Copie o link para seus outros dispositivos', 'Copier le lien pour vos autres appareils', 'Link für deine anderen Geräte kopieren'],
+    ['Tienilo per te: apre il dossier a chi lo usa.', 'Keep it to yourself: it unlocks the dossier for whoever uses it.', 'Houd hem voor jezelf: wie hem gebruikt, opent het dossier.', 'Guárdalo para ti: abre el dosier a quien lo use.', 'Guarde só para você: ele abre o dossiê para quem usar.', 'Gardez-le pour vous : il ouvre le dossier à qui l\'utilise.', 'Behalte ihn für dich: Er öffnet das Dossier für jeden, der ihn nutzt.'],
+    ['I pagamenti non sono ancora attivi. Intanto guarda la chat d\'esempio.', 'Payments are not active yet. Meanwhile, look at the example chat.', 'Betalen kan nog niet. Bekijk intussen de voorbeeldchat.', 'Los pagos aún no están activos. Mientras tanto, mira el chat de ejemplo.', 'Os pagamentos ainda não estão ativos. Enquanto isso, veja a conversa de exemplo.', 'Les paiements ne sont pas encore actifs. En attendant, regardez la discussion d\'exemple.', 'Zahlungen sind noch nicht aktiv. Sieh dir solange den Beispielchat an.'],
+    ['Stampa o salva in PDF', 'Print or save as PDF', 'Print of bewaar als pdf', 'Imprimir o guardar en PDF', 'Imprimir ou salvar em PDF', 'Imprimer ou enregistrer en PDF', 'Drucken oder als PDF speichern'],
+    ['Per il dossier ricarica il file: Cassandra non conserva i messaggi.', 'Load the file again for the dossier: Cassandra does not keep messages.', 'Laad het bestand opnieuw voor het dossier: Cassandra bewaart geen berichten.', 'Para el dosier vuelve a cargar el archivo: Cassandra no guarda los mensajes.', 'Para o dossiê, carregue o arquivo de novo: Cassandra não guarda as mensagens.', 'Pour le dossier, rechargez le fichier : Cassandra ne garde pas les messages.', 'Lade die Datei für das Dossier neu: Cassandra speichert keine Nachrichten.'],
+    ['Prova con una chat d\'esempio', 'Try an example chat', 'Probeer een voorbeeldchat', 'Prueba con un chat de ejemplo', 'Teste com uma conversa de exemplo', 'Essayer avec une discussion d\'exemple', 'Mit einem Beispielchat testen'],
+    ['Chat inventata: qui vedi il dossier completo, gratis.', 'Made-up chat: here you see the full dossier for free.', 'Verzonnen chat: hier zie je gratis het volledige dossier.', 'Chat inventado: aquí ves gratis el dosier completo.', 'Conversa inventada: aqui você vê o dossiê completo de graça.', 'Discussion inventée : vous voyez ici le dossier complet, gratuitement.', 'Erfundener Chat: Hier siehst du das ganze Dossier kostenlos.'],
+    ['Salva la scena', 'Save this scene', 'Bewaar deze scène', 'Guardar la escena', 'Salvar a cena', 'Enregistrer la scène', 'Szene speichern'],
+    ['Salva il video', 'Save the video', 'Bewaar de video', 'Guardar el vídeo', 'Salvar o vídeo', 'Enregistrer la vidéo', 'Video speichern'],
+    ['Preparo il video: {0}%. Tieni aperta questa pagina.', 'Making the video: {0}%. Keep this page open.', 'Video maken: {0}%. Houd deze pagina open.', 'Preparando el vídeo: {0}%. Deja esta página abierta.', 'Preparando o vídeo: {0}%. Mantenha esta página aberta.', 'Préparation de la vidéo : {0} %. Gardez cette page ouverte.', 'Video wird erstellt: {0} %. Lass diese Seite offen.'],
+    ['Il video è pronto', 'The video is ready', 'De video is klaar', 'El vídeo está listo', 'O vídeo está pronto', 'La vidéo est prête', 'Das Video ist fertig'],
+    ['Il video non è riuscito. Puoi salvare le scene una per una.', 'The video did not work. You can save the scenes one by one.', 'De video is niet gelukt. Je kunt de scènes één voor één bewaren.', 'El vídeo no ha salido. Puedes guardar las escenas una a una.', 'O vídeo não deu certo. Você pode salvar as cenas uma a uma.', 'La vidéo a échoué. Vous pouvez enregistrer les scènes une par une.', 'Das Video hat nicht geklappt. Du kannst die Szenen einzeln speichern.'],
+    ['Chiudi il film', 'Close the film', 'Sluit de film', 'Cerrar la película', 'Fechar o filme', 'Fermer le film', 'Film schließen'],
+    ['Scena precedente', 'Previous scene', 'Vorige scène', 'Escena anterior', 'Cena anterior', 'Scène précédente', 'Vorherige Szene'],
+    ['Scena successiva', 'Next scene', 'Volgende scène', 'Escena siguiente', 'Próxima cena', 'Scène suivante', 'Nächste Szene'],
+    ['Pausa', 'Pause', 'Pauze', 'Pausa', 'Pausa', 'Pause', 'Pause'],
+    ['Riprendi', 'Resume', 'Verder', 'Reanudar', 'Continuar', 'Reprendre', 'Weiter'],
+    ['Scena {0} di {1}: {2}', 'Scene {0} of {1}: {2}', 'Scène {0} van {1}: {2}', 'Escena {0} de {1}: {2}', 'Cena {0} de {1}: {2}', 'Scène {0} sur {1} : {2}', 'Szene {0} von {1}: {2}'],
+    ['Le scene contengono nomi e frasi della chat: chiedi il permesso prima di pubblicarle.', 'Scenes contain names and messages from the chat: ask permission before you post them.', 'De scènes bevatten namen en zinnen uit de chat: vraag toestemming voor je ze plaatst.', 'Las escenas contienen nombres y frases del chat: pide permiso antes de publicarlas.', 'As cenas contêm nomes e frases da conversa: peça permissão antes de publicar.', 'Les scènes contiennent des noms et des phrases de la discussion : demandez l\'accord avant de les publier.', 'Die Szenen enthalten Namen und Sätze aus dem Chat: Bitte um Erlaubnis, bevor du sie postest.'],
+    ['Altre {0} scene ti aspettano', '{0} more scenes are waiting', 'Er wachten nog {0} scènes', 'Te esperan {0} escenas más', 'Mais {0} cenas esperam por você', '{0} autres scènes vous attendent', '{0} weitere Szenen warten'],
+    ['Vedi cosa contiene', 'See what\'s inside', 'Bekijk wat erin zit', 'Mira qué contiene', 'Veja o que tem dentro', 'Voir ce qu\'il contient', 'Sieh, was drin ist'],
+    ['Nel dossier completo', 'In the full dossier', 'In het volledige dossier', 'En el dosier completo', 'No dossiê completo', 'Dans le dossier complet', 'Im ganzen Dossier']
+  ];
+  const DIZ = {};
+  LINGUE.forEach((l, i) => { DIZ[l] = {}; FRASI.forEach((f) => { DIZ[l][f[0]] = f[i]; }); });
+  let lingua = 'it';
+  function t(chiave) {
+    let s = DIZ[lingua][chiave];
+    if (s == null) return Pizia.t.apply(null, arguments);
+    for (let i = 1; i < arguments.length; i++) s = s.split('{' + (i - 1) + '}').join(String(arguments[i]));
+    return s;
+  }
+  const num = (n, d) => new Intl.NumberFormat(LOCALI[lingua], { maximumFractionDigits: d || 0, minimumFractionDigits: 0 }).format(n);
+  const data = (ms) => new Date(ms).toLocaleDateString(LOCALI[lingua], { day: 'numeric', month: 'long', year: 'numeric' });
+
+  // ---- i calcoli ----
+  const PRIME = [['amore', 'Le prime parole d\'affetto'], ['manchi', 'Il primo «mi manchi»'], ['nomignoli', 'Il primo nomignolo'], ['baci', 'Il primo bacio scritto'], ['promesse', 'La prima promessa'], ['scuse', 'La prima scusa'], ['gelosia', 'La prima gelosia']];
+  function maratona(m) {
+    let meglio = null, da = 0;
+    for (let i = 0; i <= m.length; i++) {
+      if (i && (i === m.length || m[i].timestamp - m[i - 1].timestamp > 1800000)) {
+        if (!meglio || i - da > meglio.messaggi) meglio = { messaggi: i - da, inizio: m[da].timestamp.getTime(), ms: m[i - 1].timestamp - m[da].timestamp };
+        da = i;
+      }
+    }
+    return meglio && meglio.messaggi >= 20 && meglio.ms >= 60000 ? meglio : null;
+  }
+  function ritorni(m) {
+    const r = [];
+    for (let i = 1; i < m.length; i++) {
+      const ms = m[i].timestamp - m[i - 1].timestamp;
+      if (ms > 3 * GIORNO) r.push({ giorni: Math.round(ms / GIORNO), quando: m[i].timestamp.getTime(), autore: m[i].autore, testo: m[i].tipo === 'testo' ? m[i].testo : '' });
+    }
+    return r.sort((a, b) => b.giorni - a.giorni);
+  }
+  function fraseFissa(m, autore) {
+    const conti = new Map();
+    m.forEach((x) => {
+      if (x.autore !== autore || x.tipo !== 'testo' || x.testo.length > 60 || /https?:/.test(x.testo)) return;
+      const k = x.testo.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, ' ').replace(/\s+/g, ' ').trim(), p = k.split(' ').length;
+      if (p < 2 || p > 6) return;
+      const c = conti.get(k) || { testo: x.testo.trim(), volte: 0 };
+      c.volte++; conti.set(k, c);
+    });
+    let meglio = null;
+    conti.forEach((c) => { if (c.volte >= 3 && (!meglio || c.volte > meglio.volte)) meglio = c; });
+    return meglio && { autore: autore, testo: meglio.testo, volte: meglio.volte };
+  }
+  function confronto(m) {
+    if (m.length < 100) return null;
+    const a = m[0].timestamp.getTime(), z = m[m.length - 1].timestamp.getTime(), tutti = (z - a) / GIORNO;
+    if (tutti < 60) return null;
+    const giorni = Math.min(90, Math.floor(tutti / 2)), span = giorni * GIORNO;
+    const prima = Pizia.statistiche({ messaggi: m.filter((x) => x.timestamp.getTime() < a + span) });
+    const adesso = Pizia.statistiche({ messaggi: m.filter((x) => x.timestamp.getTime() > z - span) });
+    if (prima.totale < 20 || adesso.totale < 20) return null;
+    return { giorni: giorni, prima: prima, adesso: adesso };
+  }
+  /** Il dossier di una chat. Tutto in memoria: chi lo chiama non deve salvarlo. */
+  function calcola(lettura, st) {
+    const m = lettura.messaggi.filter((x) => x.tipo !== 'sistema' && x.autore);
+    const prime = PRIME.map((p) => { const f = Pizia.cerca(lettura, { tema: p[0] })[0]; return f && { id: p[0], titolo: p[1], quando: f.quando, autore: f.autore, testo: f.testo }; }).filter(Boolean).sort((a, b) => a.quando - b.quando);
+    return {
+      prime: prime, ritorni: ritorni(m), maratona: maratona(m), confronto: confronto(m),
+      frasi: st.autori.slice(0, 2).map((a) => fraseFissa(m, a.nome)).filter(Boolean),
+      pagine: Math.round(st.autori.reduce((s, a) => s + a.parole, 0) / 250),
+      corta: st.totale < 100
+    };
+  }
+  /** Le righe di «Ieri e oggi»: [etichetta, prima, adesso] già pronte da leggere. */
+  function righeConfronto(c) {
+    const righe = [[t('Messaggi al giorno'), num(c.prima.totale / c.giorni, 1), num(c.adesso.totale / c.giorni, 1)]];
+    c.adesso.autori.slice(0, 2).forEach((b) => {
+      const a = c.prima.autori.find((x) => x.nome === b.nome);
+      if (!a) return;
+      righe.push([t('{0}: quota dei messaggi', b.nome), Math.round(a.messaggi / c.prima.totale * 100) + '%', Math.round(b.messaggi / c.adesso.totale * 100) + '%']);
+      if (a.rispostaMedianaMs != null && b.rispostaMedianaMs != null) righe.push([t('{0}: di solito risponde in', b.nome), Pizia.durata(a.rispostaMedianaMs), Pizia.durata(b.rispostaMedianaMs)]);
+      if (a.affetto || b.affetto) righe.push([t('{0}: parole d\'affetto ogni 100 messaggi', b.nome), num(a.affetto / a.messaggi * 100, 1), num(b.affetto / b.messaggi * 100, 1)]);
+    });
+    return righe;
+  }
+
+  // ---- il film: ogni scena si disegna da sola su una tela 1080×1920, p va da 0 a 1 ----
+  const W = 1080, H = 1920, FONT = '"Arial Rounded MT Bold", "SF Pro Rounded", ui-rounded, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const C = { notte: '#10233a', carta: '#fafaf6', indaco: '#2b2fa8', viola: '#7b3fe4', menta: '#a8f1d6', oro: '#ffd23f', rosa: '#ffbfd0', lilla: '#d9c7fd', cielo: '#bde6fb', rosso: '#e23b4e' };
+  const frena = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+  const fase = (p, da, a) => frena((p - da) / (a - da));
+  function righeDi(g, s, largo, massimo) {
+    const out = []; let ora = '';
+    String(s).replace(/\s+/g, ' ').trim().split(' ').forEach((parola) => {
+      while (g.measureText(parola).width > largo && parola.length > 1) { // parola più larga della tela: si spezza
+        let n = parola.length; while (n > 1 && g.measureText(parola.slice(0, n)).width > largo) n--;
+        if (ora) { out.push(ora); ora = ''; }
+        out.push(parola.slice(0, n)); parola = parola.slice(n);
+      }
+      const prova = ora ? ora + ' ' + parola : parola;
+      if (g.measureText(prova).width > largo) { out.push(ora); ora = parola; } else ora = prova;
+    });
+    if (ora) out.push(ora);
+    if (out.length > massimo) { out.length = massimo; let u = Array.from(out[massimo - 1]); while (u.length && g.measureText(u.join('') + '…').width > largo) u.pop(); out[massimo - 1] = u.join('').trimEnd() + '…'; }
+    return out;
+  }
+  // scrive e ritorna la y dopo l'ultima riga; rimpicciolisce finché sta in «massimo» righe
+  function scrivi(g, s, x, y, px, colore, o) {
+    o = Object.assign({ largo: 900, massimo: 3, minimo: 40, allinea: 'left', peso: 800, alfa: 1, passo: 1.14 }, o);
+    let righe;
+    for (;;) { g.font = o.peso + ' ' + px + 'px ' + FONT; righe = righeDi(g, s, o.largo, 99); if (righe.length <= o.massimo || px <= o.minimo) break; px -= 4; }
+    righe = righeDi(g, s, o.largo, o.massimo);
+    g.save(); g.globalAlpha *= o.alfa; g.fillStyle = colore; g.textAlign = o.allinea; g.textBaseline = 'alphabetic';
+    righe.forEach((r, i) => g.fillText(r, x, y + px + i * px * o.passo)); g.restore();
+    return y + righe.length * px * o.passo;
+  }
+  function fumetto(g, s, y, sinistra, colore, inchiostro, p, massimo) {
+    g.font = '700 54px ' + FONT;
+    const righe = righeDi(g, s, 720, massimo || 6), largo = Math.max(150, Math.max.apply(null, righe.map((r) => g.measureText(r).width))) + 96, alto = righe.length * 68 + 76, x = sinistra ? 90 : W - 90 - largo;
+    g.save(); g.translate(sinistra ? x : x + largo, y + alto); g.scale(p, p); g.translate(sinistra ? -x : -(x + largo), -(y + alto));
+    g.fillStyle = colore; g.beginPath(); g.roundRect(x, y, largo, alto, sinistra ? [52, 52, 52, 10] : [52, 52, 10, 52]); g.fill();
+    g.fillStyle = inchiostro; g.textAlign = 'left'; righe.forEach((r, i) => g.fillText(r, x + 48, y + 84 + i * 68)); g.restore();
+    return y + alto;
+  }
+  function scene(r, d, verdetto) {
+    const st = r.st, a = st.autori[0], b = st.autori[1], tutte = [];
+    const nomi = st.autori.length === 2 ? t('{0} e {1}', a.nome, b.nome) : st.autori.length > 2 ? t('{0} e altri {1}', a.nome, st.autori.length - 1) : a.nome;
+    const metti = (titolo, sfondo, inchiostro, disegna) => tutte.push({ titolo: titolo, sfondo: sfondo, inchiostro: inchiostro, disegna: disegna });
+    metti(nomi, C.indaco, '#fff', (g, p, f) => {
+      const y = scrivi(g, nomi, 90, 260, 150, '#fff', { massimo: 4, minimo: 84, alfa: fase(p, 0, .25) });
+      scrivi(g, data(st.primo.quando) + ' – ' + data(st.ultimo), 90, y + 30, 46, C.oro, { massimo: 2, alfa: fase(p, .15, .4) });
+      const s = fase(p, .05, .45);
+      if (f) { g.drawImage(f.angelo, 60, 1920 - 760 * s, 560, 672); g.drawImage(f.diavolo, 490, 1960 - 760 * s, 560, 672); }
+    });
+    metti(num(st.totale), C.menta, '#0b3a34', (g, p) => {
+      for (let i = 0; i < 26; i++) { // i messaggi piovono e si ammucchiano
+        const q = fase(p, i * .018, i * .018 + .3), riga = Math.floor(i / 4), x = 90 + (i % 4) * 235 + (riga % 2) * 40 - 20, y = 1650 - riga * 118;
+        g.save(); g.globalAlpha = q; g.fillStyle = i % 3 === 1 ? C.oro : i % 3 ? '#fff' : '#22c9a5'; g.beginPath(); g.roundRect(x, y - (1 - q) * 900, 200, 92, 34); g.fill(); g.restore();
+      }
+      const y = scrivi(g, num(st.totale * fase(p, 0, .5)), 90, 210, 250, '#0b3a34', { massimo: 1, minimo: 120 });
+      const y2 = scrivi(g, t('messaggi in {0} giorni', num(st.giorniAttivi)), 90, y + 10, 72, '#0b3a34', { massimo: 2 });
+      if (d.pagine > 1) scrivi(g, t('Circa {0} pagine di un libro', num(d.pagine)), 90, y2 + 30, 52, '#0b3a34', { alfa: fase(p, .4, .65), massimo: 2 });
+    });
+    if (b) metti(t('Chi tiene viva la chat'), C.carta, C.notte, (g, p) => {
+      scrivi(g, t('Chi tiene viva la chat'), 90, 210, 104, C.notte, { massimo: 3 });
+      const chi = st.autori.slice(0, 3), mx = chi[0].messaggi, l = (900 - (chi.length - 1) * 40) / chi.length;
+      chi.forEach((x, i) => {
+        const h = Math.max(24, 900 * x.messaggi / mx * fase(p, .1 + i * .08, .6 + i * .08)), sx = 90 + i * (l + 40);
+        g.fillStyle = [C.indaco, '#ff5d8f', '#22c9a5'][i]; g.beginPath(); g.roundRect(sx, 1680 - h, l, h, [44, 44, 0, 0]); g.fill();
+        scrivi(g, Math.round(x.messaggi / st.totale * 100) + '%', sx + l / 2, 1680 - h - 118, 92, C.notte, { allinea: 'center', massimo: 1, largo: l + 30 });
+        scrivi(g, x.nome, sx + l / 2, 1694, 54, C.notte, { allinea: 'center', massimo: 1, largo: l + 20, minimo: 38 });
+      });
+    });
+    const M = d.maratona;
+    if (M) metti(t('La vostra maratona'), C.oro, '#4a3500', (g, p) => {
+      scrivi(g, t('La vostra maratona'), 90, 210, 112, '#3a2a00', { massimo: 2 });
+      const q = fase(p, .05, .65), n = Math.min(120, M.messaggi);
+      for (let i = 0; i < n; i++) { // un segno per messaggio, in cerchio come un cronometro
+        const an = -Math.PI / 2 + i / n * Math.PI * 2, su = i / n < q;
+        g.strokeStyle = su ? '#e23b4e' : '#e0b21f'; g.lineWidth = n > 80 ? 11 : 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(540 + Math.cos(an) * 330, 1010 + Math.sin(an) * 330); g.lineTo(540 + Math.cos(an) * 400, 1010 + Math.sin(an) * 400); g.stroke();
+      }
+      scrivi(g, num(M.messaggi * q), 540, 880, 210, '#3a2a00', { allinea: 'center', massimo: 1, largo: 560 });
+      const y = scrivi(g, t('messaggi di fila in {0}', Pizia.durata(M.ms)), 540, 1470, 70, '#3a2a00', { allinea: 'center', massimo: 2 });
+      scrivi(g, data(M.inizio), 540, y + 18, 50, '#3a2a00', { allinea: 'center', massimo: 1, alfa: fase(p, .5, .7) });
+    });
+    const F = d.prime.find((x) => x.id === 'amore') || d.prime[0];
+    if (F) metti(t(F.titolo), C.rosa, '#5e0f2e', (g, p) => {
+      const y = scrivi(g, t(F.titolo), 90, 210, 116, '#5e0f2e', { massimo: 4 });
+      const k = 1 + Math.sin(p * Math.PI * 6) * .03; // un cuore che batte
+      g.save(); g.translate(540, 1500); g.scale(5.6 * k, 5.6 * k); g.fillStyle = C.rosso; g.globalAlpha = fase(p, 0, .3); g.beginPath(); g.moveTo(0, 38); g.bezierCurveTo(-70, -8, -42, -56, 0, -24); g.bezierCurveTo(42, -56, 70, -8, 0, 38); g.fill(); g.restore();
+      fumetto(g, F.testo, Math.max(y + 80, 740), true, '#fff', C.notte, fase(p, .2, .5), 5);
+      scrivi(g, t('{0}, {1}', F.autore, data(F.quando)), 540, 1725, 50, '#5e0f2e', { allinea: 'center', massimo: 1, alfa: fase(p, .45, .7) });
+    });
+    if (d.frasi.length) metti(t('La frase di sempre'), C.lilla, '#2c1763', (g, p) => {
+      let y = scrivi(g, t('La frase di sempre'), 90, 210, 116, '#2c1763', { massimo: 3 }) + 130;
+      d.frasi.forEach((f, i) => {
+        const q = fase(p, .1 + i * .25, .4 + i * .25), sin = !i;
+        y = fumetto(g, f.testo, y, sin, sin ? '#fff' : C.viola, sin ? C.notte : '#fff', q, 3);
+        y = scrivi(g, t('{0} · {1} volte', f.autore, num(f.volte)), sin ? 100 : 980, y + 18, 50, '#2c1763', { allinea: sin ? 'left' : 'right', massimo: 1, alfa: q }) + 110;
+      });
+    });
+    const R = d.ritorni[0];
+    if (R) metti(num(R.giorni) + ' ' + t('giorni di silenzio'), C.notte, '#fff', (g, p) => {
+      const y = scrivi(g, num(R.giorni * fase(p, 0, .45)), 90, 210, 300, '#fff', { massimo: 1 });
+      scrivi(g, t('giorni di silenzio'), 90, y, 88, '#fff', { massimo: 2 });
+      const n = Math.min(R.giorni, 60), col = 10; // un punto per ogni giorno muto
+      for (let i = 0; i < n; i++) { g.fillStyle = i === n - 1 ? C.oro : '#5a6c8c'; g.globalAlpha = p * 1.6 > i / n ? 1 : .15; g.beginPath(); g.arc(120 + (i % col) * 92, 860 + Math.floor(i / col) * 78, i === n - 1 ? 24 : 15, 0, 7); g.fill(); } g.globalAlpha = 1;
+      const yy = 880 + Math.ceil(n / col) * 78 + 50;
+      const y2 = scrivi(g, R.testo ? t('Poi {0} ha scritto:', R.autore) : t('Poi è tornato un messaggio di {0}.', R.autore), 90, yy, 60, C.oro, { massimo: 2, alfa: fase(p, .4, .6) });
+      if (R.testo) fumetto(g, R.testo, y2 + 40, true, '#fff', C.notte, fase(p, .5, .75), 3);
+    });
+    if (st.mesi.length > 2) metti(t('Come siete cambiati'), C.cielo, '#0b3550', (g, p) => {
+      const y = scrivi(g, t('Come siete cambiati'), 90, 210, 116, '#0b3550', { massimo: 3 });
+      if (d.confronto) scrivi(g, t('Da {0} a {1} messaggi al giorno', num(d.confronto.prima.totale / d.confronto.giorni, 1), num(d.confronto.adesso.totale / d.confronto.giorni, 1)), 90, y + 30, 66, '#0b3550', { massimo: 3, alfa: fase(p, .2, .45) });
+      const mesi = st.mesi, mx = Math.max.apply(null, mesi.map((m) => m.totale)), q = fase(p, .1, .75), l = 900 / mesi.length;
+      mesi.forEach((m, i) => { const h = 760 * m.totale / mx * fase(q, i / mesi.length * .6, i / mesi.length * .6 + .4); g.fillStyle = m.totale === mx ? C.rosso : '#0b7fab'; g.beginPath(); g.roundRect(90 + i * l + l * .08, 1640 - h, l * .84, Math.max(6, h), [Math.min(22, l * .3), Math.min(22, l * .3), 0, 0]); g.fill(); });
+      const nome = (m) => { const x = m.mese.split('-'); return new Date(+x[0], +x[1] - 1, 1).toLocaleDateString(LOCALI[lingua], { month: 'short', year: 'numeric' }); };
+      scrivi(g, nome(mesi[0]), 90, 1660, 44, '#0b3550', { massimo: 1 }); scrivi(g, nome(mesi[mesi.length - 1]), 990, 1660, 44, '#0b3550', { massimo: 1, allinea: 'right' });
+    });
+    metti(t('Il giudizio'), C.viola, '#fff', (g, p, f) => {
+      scrivi(g, t('Il giudizio'), 90, 210, 92, C.oro, { massimo: 1 });
+      const q = fase(p, .15, .65), alto = 880, base = 1660;
+      g.fillStyle = C.notte; g.beginPath(); g.roundRect(150, base - alto - 40, 150, alto + 80, 34); g.fill();
+      ['#e23b4e', '#ff7b54', '#ffb23f', '#f2c94c', '#9acd32', '#22c9a5', '#3fb6ff'].forEach((c, i) => { g.fillStyle = c; g.globalAlpha = verdetto.punti * q >= i * 100 / 7 ? 1 : .22; g.fillRect(168, base - (i + 1) * alto / 7 + 6, 114, alto / 7 - 10); }); g.globalAlpha = 1;
+      g.fillStyle = '#fff'; g.beginPath(); g.roundRect(134, base - alto * verdetto.punti / 100 * q - 16, 182, 32, 12); g.fill();
+      scrivi(g, Math.round(verdetto.punti * q) + '', 360, 370, 330, '#fff', { massimo: 1, largo: 640 });
+      scrivi(g, verdetto.titolo, 370, 790, 88, '#fff', { massimo: 5, largo: 620, minimo: 54, alfa: fase(p, .5, .75) });
+      if (f) { g.drawImage(f.angelo, 380, 1330, 290, 348); g.drawImage(f.diavolo, 690, 1330, 290, 348); }
+    });
+    return tutte;
+  }
+  /** Disegna una scena, con il marchio in fondo. */
+  function disegna(g, scena, p, figure) {
+    g.fillStyle = scena.sfondo; g.fillRect(0, 0, W, H);
+    scena.disegna(g, p, figure);
+    if (scena.sfondo === C.indaco) return; // sulla copertina i due personaggi arrivano fino in fondo
+    scrivi(g, 'Cassandra', 90, 1800, 44, scena.inchiostro, { massimo: 1 });
+    scrivi(g, t('Un gioco, non una sentenza'), 990, 1806, 34, scena.inchiostro, { massimo: 1, allinea: 'right', peso: 600, minimo: 26, largo: 620 });
+  }
+
+  // ---- la chat d'esempio: inventata, sempre uguale ----
+  // n: frasi qualunque · f: la frase fissa di ciascuno · a: affetto · m: mi manchi · b: baci · p: promessa · g: gelosia · s: ritorno dopo il silenzio
+  const ESEMPI = {
+    it: { n: ['Com\'è andata oggi?', 'Tutto bene, sono appena uscita', 'Pizza stasera?', 'Ahah sei il solito', 'Arrivo tra dieci minuti', 'Hai visto la foto che ti ho mandato?', 'Domani ho una giornata piena', 'Prendo io il pane', 'Che film guardiamo?', 'Grazie, mi hai salvato', 'Sono stanca ma felice', 'Ti chiamo dopo cena'], f: ['Buongiorno raggio di sole', 'Hai mangiato qualcosa?'], a: 'Ok lo dico io per primo: ti amo', m: 'Questa settimana è lunga, mi manchi', b: 'Notte, un bacio grande', nn: 'Dormi bene tesoro', p: 'Ti prometto che a giugno andiamo al mare', g: 'Un po\' gelosa lo sono, lo ammetto', s: 'Scusa. Ho sbagliato e questi giorni senza di te sono stati lunghissimi' },
+    en: { n: ['How was your day?', 'All good, just left work', 'Pizza tonight?', 'Haha you never change', 'There in ten minutes', 'Did you see the photo I sent?', 'Tomorrow is a busy one', 'I\'ll get the bread', 'What are we watching?', 'Thanks, you saved me', 'Tired but happy', 'I\'ll call you after dinner'], f: ['Good morning sunshine', 'Did you eat something?'], a: 'Ok I\'ll say it first: I love you', m: 'This week is so long, I miss you', b: 'Night, big kiss', nn: 'Sleep well honey', p: 'I promise we go to the sea in June', g: 'I\'m a little jealous, I admit it', s: 'Sorry. I was wrong, and these days without you were endless' },
+    nl: { n: ['Hoe was je dag?', 'Goed, ik ben net klaar', 'Pizza vanavond?', 'Haha je bent ook altijd hetzelfde', 'Ben er over tien minuten', 'Heb je de foto gezien?', 'Morgen heb ik een drukke dag', 'Ik haal het brood', 'Welke film kijken we?', 'Bedankt, je hebt me gered', 'Moe maar blij', 'Ik bel je na het eten'], f: ['Goedemorgen zonnetje van me', 'Heb je al gegeten?'], a: 'Oké ik zeg het als eerste: ik hou van je', m: 'Deze week duurt lang, ik mis je', b: 'Slaap lekker, dikke kus', nn: 'Welterusten schatje', p: 'Ik beloof dat we in juni naar zee gaan', g: 'Een beetje jaloers ben ik wel', s: 'Sorry. Ik zat fout en deze dagen zonder jou duurden eindeloos' },
+    es: { n: ['¿Qué tal el día?', 'Todo bien, acabo de salir', '¿Pizza esta noche?', 'Jaja no cambias', 'Llego en diez minutos', '¿Has visto la foto que te mandé?', 'Mañana tengo un día lleno', 'Compro yo el pan', '¿Qué película vemos?', 'Gracias, me has salvado', 'Cansada pero feliz', 'Te llamo después de cenar'], f: ['Buenos días rayo de sol', '¿Has comido algo?'], a: 'Vale, lo digo yo primero: te quiero', m: 'Qué semana más larga, te echo de menos', b: 'Buenas noches, un beso enorme', nn: 'Que duermas bien cariño', p: 'Te prometo que en junio vamos al mar', g: 'Un poco celosa sí estoy, lo admito', s: 'Lo siento. Me equivoqué y estos días sin ti han sido eternos' },
+    pt: { n: ['Como foi seu dia?', 'Tudo bem, acabei de sair', 'Pizza hoje à noite?', 'Haha você não muda', 'Chego em dez minutos', 'Viu a foto que eu mandei?', 'Amanhã meu dia está cheio', 'Eu compro o pão', 'Que filme vamos ver?', 'Obrigada, você me salvou', 'Cansada mas feliz', 'Te ligo depois do jantar'], f: ['Bom dia raio de sol', 'Já comeu alguma coisa?'], a: 'Tá bom, eu falo primeiro: te amo', m: 'Que semana longa, saudade de você', b: 'Boa noite, um beijo enorme', nn: 'Dorme bem meu amor', p: 'Eu prometo que em junho vamos à praia', g: 'Um pouco de ciúme eu tenho, admito', s: 'Me desculpa. Eu errei e esses dias sem você foram eternos' },
+    fr: { n: ['Comment s\'est passée ta journée ?', 'Tout va bien, je viens de sortir', 'Pizza ce soir ?', 'Haha tu ne changes pas', 'J\'arrive dans dix minutes', 'Tu as vu la photo que je t\'ai envoyée ?', 'Demain j\'ai une grosse journée', 'Je prends le pain', 'On regarde quel film ?', 'Merci, tu m\'as sauvée', 'Fatiguée mais heureuse', 'Je t\'appelle après le dîner'], f: ['Bonjour rayon de soleil', 'Tu as mangé quelque chose ?'], a: 'Bon, je le dis en premier : je t\'aime', m: 'Quelle longue semaine, tu me manques', b: 'Bonne nuit, gros bisous', nn: 'Dors bien mon amour', p: 'Je te promets qu\'en juin on va à la mer', g: 'Un peu jalouse, je l\'avoue', s: 'Désolé. J\'ai eu tort et ces jours sans toi ont été interminables' },
+    de: { n: ['Wie war dein Tag?', 'Alles gut, ich bin gerade raus', 'Pizza heute Abend?', 'Haha du änderst dich nie', 'Bin in zehn Minuten da', 'Hast du das Foto gesehen?', 'Morgen wird ein voller Tag', 'Ich hole das Brot', 'Welchen Film schauen wir?', 'Danke dir, du hast mich gerettet', 'Müde aber glücklich', 'Ich rufe dich nach dem Essen an'], f: ['Guten Morgen mein Sonnenschein', 'Hast du etwas gegessen?'], a: 'Okay, ich sage es zuerst: ich liebe dich', m: 'Diese Woche ist so lang, ich vermisse dich', b: 'Gute Nacht, dicker Kuss', nn: 'Schlaf gut Schatz', p: 'Ich verspreche dir, im Juni fahren wir ans Meer', g: 'Ein bisschen eifersüchtig bin ich schon', s: 'Entschuldige. Ich lag falsch und diese Tage ohne dich waren endlos' }
+  };
+  function esempio(l) {
+    const E = ESEMPI[l] || ESEMPI.en, A = 'Sofia', B = 'Leo', righe = [];
+    let seme = 7; const caso = (n) => { seme = (seme * 1103515245 + 12345) % 2147483648; return Math.floor(seme / 2147483648 * n); };
+    const due = (n) => String(n).padStart(2, '0');
+    const dico = (d, chi, testo) => righe.push(due(d.getDate()) + '/' + due(d.getMonth() + 1) + '/' + d.getFullYear() + ', ' + due(d.getHours()) + ':' + due(d.getMinutes()) + ' - ' + chi + ': ' + testo);
+    const SPECIALI = { 9: [B, E.nn], 16: [A, E.b], 24: [B, E.a], 25: [A, E.a.split(': ').pop()], 41: [A, E.m], 63: [B, E.p], 88: [A, E.g], 121: [B, E.s], 150: [B, E.m], 190: [A, E.a.split(': ').pop()], 210: [B, E.a.split(': ').pop()] };
+    for (let g = 0; g < 240; g++) {
+      if (g > 111 && g < 121) continue; // nove giorni di silenzio, poi torna Leo
+      const quanti = g === 176 ? 94 : g < 60 ? 5 + caso(5) : g < 111 ? 3 + caso(3) : 6 + caso(6);
+      const d = new Date(2026, 0, 10 + g, g === 176 ? 21 : 8, 5 + caso(40));
+      if (SPECIALI[g] && g === 121) dico(d, B, E.s);
+      else if (g !== 176) dico(d, caso(10) < 7 ? A : B, '');
+      if (righe[righe.length - 1].endsWith(': ')) { const chiA = righe[righe.length - 1].includes(' - ' + A); righe[righe.length - 1] += chiA ? E.f[0] : E.f[1]; }
+      for (let i = 0; i < quanti; i++) {
+        d.setMinutes(d.getMinutes() + (g === 176 ? 1 + caso(3) : 9 + caso(120)));
+        dico(d, (i + caso(5)) % 5 < 3 ? A : B, E.n[caso(E.n.length)]);
+      }
+      if (SPECIALI[g] && g !== 121) { d.setMinutes(d.getMinutes() + 7); dico(d, SPECIALI[g][0], SPECIALI[g][1]); }
+    }
+    return righe.join('\n');
+  }
+
+  return { t: t, lingua: (l) => { lingua = DIZ[l] ? l : 'en'; }, calcola: calcola, righeConfronto: righeConfronto, scene: scene, disegna: disegna, esempio: esempio, data: data, num: num, FRASI: FRASI, LARGO: W, ALTO: H };
+});
+/*DOSSIER-FINE*/</script>
 <script>/*APP-INIZIO*/
 /* Cassandra · la pagina: disegna il responso, le pagine, le lingue.
    Le frasi sono scritte in italiano dentro t(): lingue.js le traduce in inglese e olandese.
@@ -2135,37 +2511,69 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   'use strict';
   const $ = (id) => document.getElementById(id);
   const t = Pizia.t;
+  const dt = Dossier.t; // le frasi del dossier stanno in dossier.js
+  Object.keys(PiziaLingue).forEach((l) => { const i = ['it', 'en', 'nl', 'es', 'pt', 'fr', 'de'].indexOf(l); if (i > 0) Dossier.FRASI.forEach((f) => { PiziaLingue[l][f[0]] = PiziaLingue[l][f[0]] || f[i]; }); });
   const K = (it) => it; // frase tradotta più tardi con t(variabile)
-  const CHIAVE = 'cassandraPremium.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'cassandraPremium.pagato';
+  const CHIAVE = 'cassandraPremium.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'cassandraPremium.pagato', CHIAVE_ACQUISTO = 'cassandraPremium.acquisto';
   const ETICHETTE = [K('Coppia'), K('Crush'), K('Famiglia'), K('Amicizia'), K('Lavoro')]; // in memoria restano in italiano
-  const PAGINE = [['giudizio', K('Giudizio')], ['frasi', K('Frasi')], ['numeri', K('Numeri')], ['tempo', K('Tempo')], ['chiedi', K('Chiedi')]];
+  const PAGINE = [['giudizio', K('Giudizio')], ['frasi', K('Frasi')], ['numeri', K('Numeri')], ['tempo', K('Tempo')], ['chiedi', K('Chiedi')], ['dossier', K('Dossier')]];
   const LINGUE = { it: 'it-IT', en: 'en-GB', nl: 'nl-NL', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
   const MAX_NOMI = 6;
   // Versione a pagamento. link = Payment Link di Stripe; verifica = indirizzo del servizio che conferma il pagamento.
   // Finché link è '#premium' il blocco si vede ma non si può ancora pagare: non pubblicare.
   const PREMIUM = { link: '#premium', verifica: 'https://itnueqnmnbaphckdonjn.supabase.co/functions/v1/verifica-pagamento', prezzo: '2,99 €', gratis: 3 };
 
-  // Contatore anonimo: aggiunge 1 a un totale del giorno (aperture, usi, ritorni, condivisioni, errori). Mai la chat, i nomi o un codice.
+  // Contatore anonimo: aggiunge 1 ai totali del giorno (aperture, chat lette, usi, ritorni, condivisioni, errori), divisi per Paese,
+  // lingua, tipo di dispositivo, provenienza e ora. Ogni divisione è un totale a parte: non si ricollegano. Mai la chat, i nomi o un codice.
   // Sul dispositivo restano solo le cose già contate, per non contarle due volte. Si spegne da privacy.html o con Global Privacy Control.
   const CONTA = { indirizzo: 'https://itnueqnmnbaphckdonjn.supabase.co', chiave: 'sb_publishable_a9N78fLjSYED6aUbjL-uQQ_TOCGWq-l' };
+  // Il Paese si ricava qui dal fuso orario del dispositivo: parte solo la sigla, mai la posizione né l'indirizzo IP.
+  const FUSI = 'AD:Europe/Andorra AE:Asia/Dubai AF:Asia/Kabul AG:America/Antigua AI:America/Anguilla AL:Europe/Tirane AM:Asia/Yerevan AO:Africa/Luanda AQ:Antarctica/Casey,Antarctica/Davis,Antarctica/DumontDUrville,Antarctica/Mawson,Antarctica/McMurdo,Antarctica/Palmer,Antarctica/Rothera,Antarctica/South_Pole,Antarctica/Syowa,Antarctica/Troll,Antarctica/Vostok AR:America/Argentina/Buenos_Aires,America/Argentina/Catamarca,America/Argentina/ComodRivadavia,America/Argentina/Cordoba,America/Argentina/Jujuy,America/Argentina/La_Rioja,America/Argentina/Mendoza,America/Argentina/Rio_Gallegos,America/Argentina/Salta,America/Argentina/San_Juan,America/Argentina/San_Luis,America/Argentina/Tucuman,America/Argentina/Ushuaia,America/Buenos_Aires,America/Catamarca,America/Cordoba,America/Jujuy,America/Mendoza,America/Rosario AS:Pacific/Pago_Pago,Pacific/Samoa,US/Samoa AT:Europe/Vienna AU:Antarctica/Macquarie,Australia/ACT,Australia/Adelaide,Australia/Brisbane,Australia/Broken_Hill,Australia/Canberra,Australia/Currie,Australia/Darwin,Australia/Eucla,Australia/Hobart,Australia/LHI,Australia/Lindeman,Australia/Lord_Howe,Australia/Melbourne,Australia/NSW,Australia/North,Australia/Perth,Australia/Queensland,Australia/South,Australia/Sydney,Australia/Tasmania,Australia/Victoria,Australia/West,Australia/Yancowinna AW:America/Aruba AX:Europe/Mariehamn AZ:Asia/Baku BA:Europe/Sarajevo BB:America/Barbados BD:Asia/Dacca,Asia/Dhaka BE:Europe/Brussels BF:Africa/Ouagadougou BG:Europe/Sofia BH:Asia/Bahrain BI:Africa/Bujumbura BJ:Africa/Porto-Novo BL:America/St_Barthelemy BM:Atlantic/Bermuda BN:Asia/Brunei BO:America/La_Paz BQ:America/Kralendijk BR:America/Araguaina,America/Bahia,America/Belem,America/Boa_Vista,America/Campo_Grande,America/Cuiaba,America/Eirunepe,America/Fortaleza,America/Maceio,America/Manaus,America/Noronha,America/Porto_Acre,America/Porto_Velho,America/Recife,America/Rio_Branco,America/Santarem,America/Sao_Paulo,Brazil/Acre,Brazil/DeNoronha,Brazil/East,Brazil/West BS:America/Nassau BT:Asia/Thimbu,Asia/Thimphu BW:Africa/Gaborone BY:Europe/Minsk BZ:America/Belize CA:America/Atikokan,America/Blanc-Sablon,America/Cambridge_Bay,America/Coral_Harbour,America/Creston,America/Dawson,America/Dawson_Creek,America/Edmonton,America/Fort_Nelson,America/Glace_Bay,America/Goose_Bay,America/Halifax,America/Inuvik,America/Iqaluit,America/Moncton,America/Montreal,America/Nipigon,America/Pangnirtung,America/Rainy_River,America/Rankin_Inlet,America/Regina,America/Resolute,America/St_Johns,America/Swift_Current,America/Thunder_Bay,America/Toronto,America/Vancouver,America/Whitehorse,America/Winnipeg,America/Yellowknife,Canada/Atlantic,Canada/Central,Canada/Eastern,Canada/Mountain,Canada/Newfoundland,Canada/Pacific,Canada/Saskatchewan,Canada/Yukon CC:Indian/Cocos CD:Africa/Kinshasa,Africa/Lubumbashi CF:Africa/Bangui CG:Africa/Brazzaville CH:Europe/Zurich CI:Africa/Abidjan CK:Pacific/Rarotonga CL:America/Coyhaique,America/Punta_Arenas,America/Santiago,Chile/Continental,Chile/EasterIsland,Pacific/Easter CM:Africa/Douala CN:Asia/Chongqing,Asia/Chungking,Asia/Harbin,Asia/Kashgar,Asia/Shanghai,Asia/Urumqi CO:America/Bogota CR:America/Costa_Rica CU:America/Havana CV:Atlantic/Cape_Verde CW:America/Curacao CX:Indian/Christmas CY:Asia/Famagusta,Asia/Nicosia,Europe/Nicosia CZ:Europe/Prague DE:Europe/Berlin,Europe/Busingen DJ:Africa/Djibouti DK:Europe/Copenhagen DM:America/Dominica DO:America/Santo_Domingo DZ:Africa/Algiers EC:America/Guayaquil,Pacific/Galapagos EE:Europe/Tallinn EG:Africa/Cairo EH:Africa/El_Aaiun ER:Africa/Asmara,Africa/Asmera ES:Africa/Ceuta,Atlantic/Canary,Europe/Madrid ET:Africa/Addis_Ababa FI:Europe/Helsinki FJ:Pacific/Fiji FK:Atlantic/Stanley FM:Pacific/Chuuk,Pacific/Kosrae,Pacific/Pohnpei,Pacific/Ponape,Pacific/Truk,Pacific/Yap FO:Atlantic/Faeroe,Atlantic/Faroe FR:Europe/Paris GA:Africa/Libreville GB:Europe/Belfast,Europe/London GD:America/Grenada GE:Asia/Tbilisi GF:America/Cayenne GG:Europe/Guernsey GH:Africa/Accra GI:Europe/Gibraltar GL:America/Danmarkshavn,America/Godthab,America/Nuuk,America/Scoresbysund,America/Thule GM:Africa/Banjul GN:Africa/Conakry GP:America/Guadeloupe GQ:Africa/Malabo GR:Europe/Athens GS:Atlantic/South_Georgia GT:America/Guatemala GU:Pacific/Guam GW:Africa/Bissau GY:America/Guyana HK:Asia/Hong_Kong HN:America/Tegucigalpa HR:Europe/Zagreb HT:America/Port-au-Prince HU:Europe/Budapest ID:Asia/Jakarta,Asia/Jayapura,Asia/Makassar,Asia/Pontianak,Asia/Ujung_Pandang IE:Europe/Dublin IL:Asia/Jerusalem,Asia/Tel_Aviv IM:Europe/Isle_of_Man IN:Asia/Calcutta,Asia/Kolkata IO:Indian/Chagos IQ:Asia/Baghdad IR:Asia/Tehran IS:Atlantic/Reykjavik IT:Europe/Rome JE:Europe/Jersey JM:America/Jamaica JO:Asia/Amman JP:Asia/Tokyo KE:Africa/Nairobi KG:Asia/Bishkek KH:Asia/Phnom_Penh KI:Pacific/Enderbury,Pacific/Kanton,Pacific/Kiritimati,Pacific/Tarawa KM:Indian/Comoro KN:America/St_Kitts KP:Asia/Pyongyang KR:Asia/Seoul KW:Asia/Kuwait KY:America/Cayman KZ:Asia/Almaty,Asia/Aqtau,Asia/Aqtobe,Asia/Atyrau,Asia/Oral,Asia/Qostanay,Asia/Qyzylorda LA:Asia/Vientiane LB:Asia/Beirut LC:America/St_Lucia LI:Europe/Vaduz LK:Asia/Colombo LR:Africa/Monrovia LS:Africa/Maseru LT:Europe/Vilnius LU:Europe/Luxembourg LV:Europe/Riga LY:Africa/Tripoli MA:Africa/Casablanca MC:Europe/Monaco MD:Europe/Chisinau,Europe/Tiraspol ME:Europe/Podgorica MF:America/Marigot MG:Indian/Antananarivo MH:Pacific/Kwajalein,Pacific/Majuro MK:Europe/Skopje ML:Africa/Bamako,Africa/Timbuktu MM:Asia/Rangoon,Asia/Yangon MN:Asia/Choibalsan,Asia/Hovd,Asia/Ulaanbaatar,Asia/Ulan_Bator MO:Asia/Macao,Asia/Macau MP:Pacific/Saipan MQ:America/Martinique MR:Africa/Nouakchott MS:America/Montserrat MT:Europe/Malta MU:Indian/Mauritius MV:Indian/Maldives MW:Africa/Blantyre MX:America/Bahia_Banderas,America/Cancun,America/Chihuahua,America/Ciudad_Juarez,America/Ensenada,America/Hermosillo,America/Matamoros,America/Mazatlan,America/Merida,America/Mexico_City,America/Monterrey,America/Ojinaga,America/Santa_Isabel,America/Tijuana,Mexico/BajaNorte,Mexico/BajaSur,Mexico/General MY:Asia/Kuala_Lumpur,Asia/Kuching MZ:Africa/Maputo NA:Africa/Windhoek NC:Pacific/Noumea NE:Africa/Niamey NF:Pacific/Norfolk NG:Africa/Lagos NI:America/Managua NL:Europe/Amsterdam NO:Europe/Oslo NP:Asia/Kathmandu,Asia/Katmandu NR:Pacific/Nauru NU:Pacific/Niue NZ:Pacific/Auckland,Pacific/Chatham OM:Asia/Muscat PA:America/Panama PE:America/Lima PF:Pacific/Gambier,Pacific/Marquesas,Pacific/Tahiti PG:Pacific/Bougainville,Pacific/Port_Moresby PH:Asia/Manila PK:Asia/Karachi PL:Europe/Warsaw PM:America/Miquelon PN:Pacific/Pitcairn PR:America/Puerto_Rico PS:Asia/Gaza,Asia/Hebron PT:Atlantic/Azores,Atlantic/Madeira,Europe/Lisbon PW:Pacific/Palau PY:America/Asuncion QA:Asia/Qatar RE:Indian/Reunion RO:Europe/Bucharest RS:Europe/Belgrade RU:Asia/Anadyr,Asia/Barnaul,Asia/Chita,Asia/Irkutsk,Asia/Kamchatka,Asia/Khandyga,Asia/Krasnoyarsk,Asia/Magadan,Asia/Novokuznetsk,Asia/Novosibirsk,Asia/Omsk,Asia/Sakhalin,Asia/Srednekolymsk,Asia/Tomsk,Asia/Ust-Nera,Asia/Vladivostok,Asia/Yakutsk,Asia/Yekaterinburg,Europe/Astrakhan,Europe/Kaliningrad,Europe/Kirov,Europe/Moscow,Europe/Samara,Europe/Saratov,Europe/Ulyanovsk,Europe/Volgograd RW:Africa/Kigali SA:Asia/Riyadh SB:Pacific/Guadalcanal SC:Indian/Mahe SD:Africa/Khartoum SE:Europe/Stockholm SG:Asia/Singapore SH:Atlantic/St_Helena SI:Europe/Ljubljana SJ:Arctic/Longyearbyen,Atlantic/Jan_Mayen SK:Europe/Bratislava SL:Africa/Freetown SM:Europe/San_Marino SN:Africa/Dakar SO:Africa/Mogadishu SR:America/Paramaribo SS:Africa/Juba ST:Africa/Sao_Tome SV:America/El_Salvador SX:America/Lower_Princes SY:Asia/Damascus SZ:Africa/Mbabane TC:America/Grand_Turk TD:Africa/Ndjamena TF:Indian/Kerguelen TG:Africa/Lome TH:Asia/Bangkok TJ:Asia/Dushanbe TK:Pacific/Fakaofo TL:Asia/Dili TM:Asia/Ashgabat,Asia/Ashkhabad TN:Africa/Tunis TO:Pacific/Tongatapu TR:Asia/Istanbul,Europe/Istanbul TT:America/Port_of_Spain TV:Pacific/Funafuti TW:Asia/Taipei TZ:Africa/Dar_es_Salaam UA:Europe/Kiev,Europe/Kyiv,Europe/Simferopol,Europe/Uzhgorod,Europe/Zaporozhye UG:Africa/Kampala UM:Pacific/Johnston,Pacific/Midway,Pacific/Wake US:America/Adak,America/Anchorage,America/Atka,America/Boise,America/Chicago,America/Denver,America/Detroit,America/Fort_Wayne,America/Indiana/Indianapolis,America/Indiana/Knox,America/Indiana/Marengo,America/Indiana/Petersburg,America/Indiana/Tell_City,America/Indiana/Vevay,America/Indiana/Vincennes,America/Indiana/Winamac,America/Indianapolis,America/Juneau,America/Kentucky/Louisville,America/Kentucky/Monticello,America/Knox_IN,America/Los_Angeles,America/Louisville,America/Menominee,America/Metlakatla,America/New_York,America/Nome,America/North_Dakota/Beulah,America/North_Dakota/Center,America/North_Dakota/New_Salem,America/Phoenix,America/Shiprock,America/Sitka,America/Yakutat,Pacific/Honolulu,US/Alaska,US/Aleutian,US/Arizona,US/Central,US/East-Indiana,US/Eastern,US/Hawaii,US/Indiana-Starke,US/Michigan,US/Mountain,US/Pacific UY:America/Montevideo UZ:Asia/Samarkand,Asia/Tashkent VA:Europe/Vatican VC:America/St_Vincent VE:America/Caracas VG:America/Tortola VI:America/St_Thomas,America/Virgin VN:Asia/Ho_Chi_Minh,Asia/Saigon VU:Pacific/Efate WF:Pacific/Wallis WS:Pacific/Apia YE:Asia/Aden YT:Indian/Mayotte ZA:Africa/Johannesburg ZM:Africa/Lusaka ZW:Africa/Harare';
+  function paese() {
+    try {
+      const f = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const riga = FUSI.split(' ').find((r) => r.slice(3).split(',').includes(f));
+      return riga ? riga.slice(0, 2) : null;
+    } catch (e) { return null; }
+  }
+  function dispositivo() {
+    const u = navigator.userAgent;
+    if (/android/i.test(u)) return 'android';
+    if (/iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1)) return 'iphone';
+    return /windows|macintosh|linux|cros/i.test(u) ? 'computer' : 'altro';
+  }
+  // Da dove arriva: il segno ?da= dei nostri link, oppure il nome del sito di partenza. Mai l'indirizzo completo.
+  const FONTE = (() => {
+    const q = new URLSearchParams(location.search), da = q.get('da');
+    if (da && /^[a-z0-9-]{1,30}$/.test(da)) return da;
+    const siti = [['facebook', /(^|\.)(facebook\.com|fb\.me|messenger\.com)$/], ['instagram', /(^|\.)instagram\.com$/], ['whatsapp', /(^|\.)(whatsapp\.com|wa\.me)$/], ['tiktok', /(^|\.)tiktok\.com$/], ['youtube', /(^|\.)(youtube\.com|youtu\.be)$/], ['google', /(^|\.)google\.[a-z.]+$/], ['linkedin', /(^|\.)(linkedin\.com|lnkd\.in)$/], ['x', /(^|\.)(twitter\.com|x\.com|t\.co)$/], ['reddit', /(^|\.)reddit\.com$/], ['telegram', /(^|\.)(telegram\.org|t\.me)$/]];
+    let casa = '';
+    try { casa = new URL(document.referrer).hostname; } catch (e) { /* nessun sito di partenza */ }
+    const trovato = siti.find((s) => s[1].test(casa));
+    if (trovato) return trovato[0];
+    if (/instagram/i.test(navigator.userAgent)) return 'instagram';
+    if (q.has('fbclid') || /FBAN|FBAV/.test(navigator.userAgent)) return 'facebook';
+    if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) return 'app';
+    return !casa || casa === location.hostname ? 'diretto' : 'altro';
+  })();
   const CHIAVE_CONTA = 'cassandraPremium.conta', CHIAVE_NON_CONTARE = 'pizia.nonContare';
   function conta(evento) {
     try {
       if (location.hostname !== 'polyglottentacle.github.io' || navigator.globalPrivacyControl || localStorage.getItem(CHIAVE_NON_CONTARE)) return;
       const d = new Date(), oggi = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
       const gia = JSON.parse(localStorage.getItem(CHIAVE_CONTA)) || {};
-      const unaVolta = evento === 'uso' || evento === 'ritorno' || evento === 'condiviso';
+      const unaVolta = evento === 'file' || evento === 'uso' || evento === 'ritorno' || evento === 'condiviso';
       if (gia[evento] && (unaVolta || gia[evento] === oggi)) return; // aperture ed errori: al massimo uno al giorno
       if (evento === 'ritorno' && (!gia.uso || gia.uso === oggi)) return; // torna chi l'ha già usata in un altro giorno
       gia[evento] = oggi;
       localStorage.setItem(CHIAVE_CONTA, JSON.stringify(gia));
-      fetch(CONTA.indirizzo + '/rest/v1/rpc/conta', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: CONTA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_progetto: 'cassandra-premium', p_evento: evento }) }).catch(() => {});
+      fetch(CONTA.indirizzo + '/rest/v1/rpc/conta_tutto', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: CONTA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_progetto: 'cassandra-premium', p_evento: evento, p_paese: paese(), p_lingua: lingua, p_dispositivo: dispositivo(), p_fonte: FONTE, p_ora: d.getHours() }) }).catch(() => {});
     } catch (e) { /* senza memoria non si conta: l'app funziona lo stesso */ }
   }
 
   // Prova con gli amici: per chi apre Cassandra normalmente non parte niente della sua chat.
   // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
-  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'premium-1' };
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'premium-2' };
   const CHIAVE_PROVA = 'pizia.prova';
   const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
   let codiceProva = null, battito = null;
@@ -2223,6 +2631,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   function mettiLingua(l) {
     lingua = l;
     Pizia.lingua(l === 'it' ? null : PiziaLingue[l]);
+    Dossier.lingua(l);
     nf = new Intl.NumberFormat(LINGUE[l]);
     document.documentElement.lang = l;
     document.title = t('Cassandra · dice la verità sulle tue chat');
@@ -2318,22 +2727,283 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
 
   // ---- premium ----
   function sbloccato() {
-    if (!PREMIUM.link) return true;
+    if (!PREMIUM.link || (aperto && aperto.esempio)) return true; // la chat d'esempio si vede tutta
     try { return localStorage.getItem(CHIAVE_PREMIUM) === '1'; } catch (e) { return false; }
+  }
+  const prezzo = () => (lingua === 'en' ? '€2.99' : PREMIUM.prezzo);
+  // chiede al servizio se questo acquisto è pagato: parte solo il codice dell'acquisto
+  async function verificaAcquisto(codice) {
+    if (!PREMIUM.verifica || !/^cs_[\w-]{10,200}$/.test(codice || '')) return false;
+    try {
+      const risposta = await fetch(PREMIUM.verifica + '?s=' + encodeURIComponent(codice));
+      if ((await risposta.json()).ok !== true) return false;
+      localStorage.setItem(CHIAVE_ACQUISTO, codice); localStorage.setItem(CHIAVE_PREMIUM, '1'); // in quest'ordine: l'altra scheda si sveglia sul secondo
+      return true;
+    } catch (e) { return false; }
   }
   async function controllaPagamento() {
     const m = /[?&]pagato=([\w-]{10,200})/.exec(location.search);
     if (!m || !PREMIUM.verifica) return;
-    let ok = false;
-    try {
-      const risposta = await fetch(PREMIUM.verifica + '?s=' + encodeURIComponent(m[1]));
-      ok = (await risposta.json()).ok === true;
-      if (ok) localStorage.setItem(CHIAVE_PREMIUM, '1');
-    } catch (e) { ok = false; }
+    const ok = await verificaAcquisto(m[1]);
     $('avvisoCasa').textContent = ok ? t('Premium attivo su questo dispositivo. Grazie!') : t('Non riesco a confermare il pagamento. Riapri il link che hai ricevuto dopo aver pagato.');
     if (!ok) return; // chi ha pagato ma è senza rete può ricaricare la stessa pagina
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* resta l'indirizzo com'è */ }
   }
+  // Il pagamento si apre in un'altra scheda: quando è confermato lì, questa si sblocca da sola e la chat resta caricata.
+  window.addEventListener('storage', (e) => { if (e.key === CHIAVE_PREMIUM && e.newValue === '1' && aperto) mostra(aperto, true); });
+
+  function bottone(classe, testo, fai) { const b = el('button', classe, testo); b.type = 'button'; b.onclick = fai; return b; }
+  function bottonePaga(testo) {
+    const a = el('a', 'bottone', testo);
+    a.href = PREMIUM.link; a.target = '_blank'; a.rel = 'noopener';
+    if (!/^https:/.test(PREMIUM.link)) a.onclick = (e) => { e.preventDefault(); avvisa(dt('I pagamenti non sono ancora attivi. Intanto guarda la chat d\'esempio.')); $('avviso').scrollIntoView({ block: 'center' }); };
+    return a;
+  }
+
+  // ---- il dossier ----
+  function dossierDi(r) {
+    if (!letturaAperta || letturaAperta.id !== r.id) return null;
+    if (!letturaAperta.dossier) letturaAperta.dossier = Dossier.calcola(letturaAperta.lettura, r.st);
+    return letturaAperta.dossier;
+  }
+  const sceneDi = (r) => Dossier.scene(r, dossierDi(r), Pizia.verdetto(r.st, r.etichetta));
+
+  let figure = null; // angelo e diavolo, pronti per la tela
+  function caricaFigure() {
+    if (figure) return figure;
+    const una = (id) => new Promise((ok, no) => {
+      const im = new Image(); im.onload = () => ok(im); im.onerror = no;
+      im.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="720" viewBox="0 0 100 120">' + $(id).innerHTML + '</svg>');
+    });
+    figure = Promise.all([una('angelo'), una('diavolo')]).then((x) => ({ angelo: x[0], diavolo: x[1] })).catch(() => null);
+    return figure;
+  }
+
+  async function consegnaFile(blob, nome) {
+    const file = new File([blob], nome, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = nome;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  }
+
+  async function apriFilm(r) {
+    const tutte = sceneDi(r), libero = sbloccato(), scene = libero ? tutte : tutte.slice(0, PREMIUM.gratis);
+    const fig = await caricaFigure();
+    const fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tornaA = document.activeElement;
+    const film = document.createElement('dialog');
+    film.className = 'film'; film.setAttribute('aria-label', dt('Il film della vostra chat'));
+    const barre = el('div', 'barre'), palco = el('div', 'palco'), tela = document.createElement('canvas'), sotto = el('div', 'sotto');
+    tela.width = 720; tela.height = 1280; tela.setAttribute('role', 'img');
+    const g = tela.getContext('2d'); g.scale(720 / Dossier.LARGO, 720 / Dossier.LARGO);
+    const segni = scene.concat(libero ? [] : [null]).map(() => { const i = el('i'), d = el('b'); i.appendChild(d); barre.appendChild(i); return d; });
+    const DURA = 5200, ARRIVO = 2600; // ogni scena si compone in 2,6 s e resta ferma il resto
+    let ora = 0, inizio = 0, passato = 0, pausa = fermo, vivo = true, registra = false;
+    const muro = el('div', 'muro'); muro.hidden = true;
+    if (!libero) {
+      muro.appendChild(el('strong', 'serif', dt('Altre {0} scene ti aspettano', tutte.length - scene.length)));
+      muro.appendChild(bottonePaga(dt('Sblocca il dossier · {0}', prezzo())));
+      muro.appendChild(bottone('piano', dt('Vedi cosa contiene'), () => { film.close(); mostraPagina('dossier'); $('pagine').scrollIntoView(); }));
+    }
+    const chiudi = bottone('icona', '×', () => film.close()); chiudi.setAttribute('aria-label', dt('Chiudi il film'));
+    const ferma = bottone('icona', fermo ? '▶' : 'II', () => { pausa = !pausa; aggiornaPausa(); }); ferma.hidden = fermo;
+    function aggiornaPausa() { ferma.textContent = pausa ? '▶' : 'II'; ferma.setAttribute('aria-label', dt(pausa ? 'Riprendi' : 'Pausa')); inizio = performance.now() - passato; }
+    const indietro = bottone('lato sx', '', () => vai(ora - 1)), avanti = bottone('lato dx', '', () => vai(ora + 1));
+    indietro.setAttribute('aria-label', dt('Scena precedente')); avanti.setAttribute('aria-label', dt('Scena successiva'));
+    const salvaScena = bottone('piano', dt('Salva la scena'), () => {
+      const grande = document.createElement('canvas'); grande.width = Dossier.LARGO; grande.height = Dossier.ALTO;
+      Dossier.disegna(grande.getContext('2d'), scene[ora], 1, fig);
+      grande.toBlob((b) => { if (b) consegnaFile(b, 'cassandra-' + (ora + 1) + '.png'); }, 'image/png');
+    });
+    const formato = libero && window.MediaRecorder && tela.captureStream && ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((x) => MediaRecorder.isTypeSupported(x));
+    const stato = el('p', 'stato'); stato.setAttribute('role', 'status');
+    let pronto = null;
+    const salvaVideo = bottone('bottone', dt('Salva il video'), async () => {
+      if (pronto) return consegnaFile(pronto, 'cassandra.' + (/mp4/.test(pronto.type) ? 'mp4' : 'webm'));
+      registra = true; salvaVideo.disabled = salvaScena.disabled = true; muro.hidden = true;
+      try { pronto = await registraFilm(scene, fig, formato, tela, g, (x) => { stato.textContent = dt('Preparo il video: {0}%. Tieni aperta questa pagina.', Math.round(x * 100)); }, () => vivo); stato.textContent = pronto ? dt('Il video è pronto') : ''; }
+      catch (e) { stato.textContent = dt('Il video non è riuscito. Puoi salvare le scene una per una.'); }
+      registra = false; salvaVideo.disabled = salvaScena.disabled = false;
+      if (vivo) vai(0);
+    });
+    salvaVideo.hidden = !formato;
+    function vai(n) {
+      if (registra) return;
+      if (n >= segni.length) { if (libero) { pausa = true; aggiornaPausa(); return; } n = segni.length - 1; }
+      ora = Math.max(0, n); passato = 0; inizio = performance.now();
+      const s = scene[ora];
+      muro.hidden = !!s; salvaScena.hidden = !s;
+      if (s) tela.setAttribute('aria-label', dt('Scena {0} di {1}: {2}', ora + 1, tutte.length, s.titolo));
+      segni.forEach((b, i) => { b.style.width = i < ora ? '100%' : '0'; });
+      disegnaOra();
+    }
+    function disegnaOra() { const s = scene[ora]; if (s) Dossier.disegna(g, s, fermo ? 1 : Math.min(1, passato / ARRIVO), fig); if (segni[ora]) segni[ora].style.width = Math.min(100, fermo || !s ? 100 : passato / DURA * 100) + '%'; }
+    function giro() {
+      if (!vivo) return;
+      if (!registra && !pausa && scene[ora]) {
+        passato = performance.now() - inizio;
+        disegnaOra();
+        if (passato >= DURA) { if (ora === segni.length - 1) { pausa = true; aggiornaPausa(); } else vai(ora + 1); }
+      }
+      requestAnimationFrame(giro);
+    }
+    film.onkeydown = (e) => { if (e.key === 'ArrowRight') vai(ora + 1); else if (e.key === 'ArrowLeft') vai(ora - 1); };
+    film.onclose = () => { vivo = false; film.remove(); if (tornaA && tornaA.focus) tornaA.focus(); };
+    palco.append(tela, indietro, avanti, muro);
+    const testa = el('div', 'testa'); testa.append(barre, ferma, chiudi);
+    const tasti = el('div', 'tasti'); tasti.append(salvaScena, salvaVideo);
+    sotto.append(tasti, stato, el('p', 'nota', dt('Le scene contengono nomi e frasi della chat: chiedi il permesso prima di pubblicarle.')));
+    film.append(testa, palco, sotto);
+    document.body.appendChild(film);
+    aggiornaPausa(); film.showModal(); vai(0); giro();
+  }
+  // Il film diventa un video in tempo reale, sul dispositivo: 3,4 secondi a scena.
+  function registraFilm(scene, fig, formato, tela, g, avanza, vivo) {
+    return new Promise((ok, no) => {
+      const flusso = tela.captureStream(30), pezzi = [], reg = new MediaRecorder(flusso, { mimeType: formato, videoBitsPerSecond: 5000000 });
+      const PASSO = 3400, tutto = PASSO * scene.length;
+      let annullato = false;
+      reg.ondataavailable = (e) => { if (e.data.size) pezzi.push(e.data); };
+      reg.onerror = (e) => no(e.error || e);
+      reg.onstop = () => { flusso.getTracks().forEach((x) => x.stop()); if (annullato) ok(null); else if (!pezzi.length) no(new Error('vuoto')); else ok(new Blob(pezzi, { type: formato.split(';')[0] })); };
+      Dossier.disegna(g, scene[0], 0, fig);
+      reg.start(1000);
+      // il tempo avanza al massimo di 100 ms a fotogramma: se la pagina va in secondo piano il video aspetta invece di saltare
+      let fatto = 0, prima = performance.now();
+      (function quadro() {
+        if (!vivo()) { annullato = true; reg.stop(); return; }
+        const adesso = performance.now(); fatto += Math.min(100, adesso - prima); prima = adesso;
+        if (fatto >= tutto) { avanza(1); setTimeout(() => reg.stop(), 200); return; }
+        const n = Math.floor(fatto / PASSO);
+        Dossier.disegna(g, scene[n], Math.min(1, (fatto - n * PASSO) / 2300), fig);
+        avanza(fatto / tutto);
+        requestAnimationFrame(quadro);
+      })();
+    });
+  }
+
+  function cartaFilm(r, d) {
+    const c = carta('giostra locandina', dt('Il film della vostra chat'));
+    const n = sceneDi(r).length;
+    c.appendChild(el('p', 'intro', sbloccato() ? dt('La vostra storia in {0} scene. Puoi salvarle come immagini o come video.', n) : dt('La vostra storia in {0} scene, dalla prima parola al giudizio.', n)));
+    const fila = el('div', 'fila'); fila.setAttribute('aria-hidden', 'true');
+    caricaFigure().then((fig) => sceneDi(r).slice(0, 3).forEach((s) => { const q = document.createElement('canvas'); q.width = 270; q.height = 480; const g = q.getContext('2d'); g.scale(.25, .25); Dossier.disegna(g, s, 1, fig); fila.appendChild(q); }));
+    c.appendChild(fila);
+    c.appendChild(bottone('bottone guardaFilm', dt('Guarda il film'), () => apriFilm(r)));
+    return c;
+  }
+  function primaVolta(x) {
+    const box = el('div', 'volta');
+    box.appendChild(el('strong', null, dt(x.titolo)));
+    box.appendChild(el('span', 'quando', dt('{0}, {1}', x.autore, Dossier.data(x.quando))));
+    box.appendChild(el('p', 'detto', x.testo.length > 240 ? x.testo.slice(0, 240) + '…' : x.testo));
+    return box;
+  }
+  function elencoDossier(r, d) {
+    const u = el('ul', 'contiene');
+    [dt('un film di {0} scene, da salvare', sceneDi(r).length),
+      d.prime.length === 1 ? dt('1 prima volta, con data e frase') : d.prime.length && dt('{0} prime volte, con data e frase', d.prime.length),
+      d.confronto && dt('il confronto tra ieri e oggi'),
+      d.ritorni.length === 1 ? dt('1 ritorno dopo il silenzio') : d.ritorni.length && dt('{0} ritorni dopo il silenzio', d.ritorni.length),
+      dt('tutte le frasi di ogni ricerca'), dt('il dossier da stampare o salvare in PDF')].filter(Boolean).forEach((x) => u.appendChild(el('li', null, x)));
+    return u;
+  }
+  function muroDossier(r, d) {
+    const c = carta('oro offerta', dt('Il dossier completo'));
+    if (d.corta) c.appendChild(el('p', 'fatto', dt('Questa chat è corta: il dossier avrà poco da raccontare. Ti consiglio di provarne una più lunga.')));
+    c.appendChild(el('p', 'nota', dt('In questa chat ho trovato:')));
+    c.appendChild(elencoDossier(r, d));
+    c.appendChild(bottonePaga(dt('Sblocca il dossier · {0}', prezzo())));
+    c.appendChild(el('p', 'nota', dt('Paghi una volta e vale per tutte le tue chat su questo dispositivo. Nessun abbonamento.') + ' ' + t('Si paga una volta sola. La chat resta sul tuo dispositivo: chi incassa non riceve nessun messaggio.').split('. ').slice(1).join('. ')));
+    const gia = el('details', 'gia'), s = el('summary', null, dt('Ho già pagato')), modulo = el('form', 'cercaRiga'), campo = el('input'), esito = el('p', 'nota');
+    campo.type = 'text'; campo.placeholder = dt('Incolla il link del tuo acquisto'); campo.setAttribute('aria-label', campo.placeholder); campo.autocomplete = 'off';
+    const vai = el('button', 'bottone', dt('Attiva')); vai.type = 'submit'; esito.setAttribute('role', 'status');
+    modulo.append(campo, vai); gia.append(s, modulo, esito); c.appendChild(gia);
+    modulo.onsubmit = async (e) => {
+      e.preventDefault(); vai.disabled = true;
+      const m = /cs_[\w-]{10,200}/.exec(campo.value), ok = m && await verificaAcquisto(m[0]);
+      vai.disabled = false;
+      if (ok) mostra(r, true); else esito.textContent = t('Non riesco a confermare il pagamento. Riapri il link che hai ricevuto dopo aver pagato.');
+    };
+  }
+  function tabellaConfronto(d) {
+    const tab = el('table', 'confronto'), testa = el('tr');
+    ['', dt('prima'), dt('adesso')].forEach((x) => { const h = el(x ? 'th' : 'td', null, x); if (x) h.scope = 'col'; testa.appendChild(h); });
+    tab.appendChild(testa);
+    Dossier.righeConfronto(d.confronto).forEach((x) => { const tr = el('tr'), h = el('th', null, x[0]); h.scope = 'row'; tr.append(h, el('td', null, x[1]), el('td', null, x[2])); tab.appendChild(tr); });
+    return tab;
+  }
+  function paginaDossier(r) {
+    pagina = 'dossier';
+    const d = dossierDi(r);
+    if (!d) { carta('marmo', dt('Il dossier completo')).appendChild(el('p', 'fatto', dt('Per il dossier ricarica il file: Cassandra non conserva i messaggi.'))); return; }
+    const libero = sbloccato();
+    cartaFilm(r, d);
+    let c;
+    if (d.prime.length) {
+      c = carta('terracotta', dt('Le prime volte'));
+      (libero ? d.prime : d.prime.slice(0, 1)).forEach((x) => c.appendChild(primaVolta(x)));
+      if (!libero && d.prime.length > 1) { const u = el('ul', 'contiene'); d.prime.slice(1).forEach((x) => u.appendChild(el('li', null, dt(x.titolo)))); c.appendChild(el('p', 'chi2', dt('Nel dossier completo'))); c.appendChild(u); }
+      c.appendChild(el('p', 'nota', dt('Cassandra cerca le parole, non il contesto: leggi la frase prima di festeggiare.')));
+    }
+    if (!libero) { muroDossier(r, d); return; }
+    if (d.confronto) {
+      c = carta('egeo', dt('Ieri e oggi'));
+      c.appendChild(el('p', 'nota', dt('I primi {0} giorni a confronto con gli ultimi {0}.', d.confronto.giorni)));
+      c.appendChild(tabellaConfronto(d));
+    }
+    if (d.ritorni.length) {
+      c = carta('marmo', dt('Chi torna dopo il silenzio'));
+      d.ritorni.slice(0, 5).forEach((x) => {
+        const box = el('div', 'volta');
+        box.appendChild(el('strong', null, dt('{0} giorni di silenzio, poi {1}', x.giorni, x.autore)));
+        box.appendChild(el('span', 'quando', Dossier.data(x.quando)));
+        if (x.testo) box.appendChild(el('p', 'detto', x.testo.length > 240 ? x.testo.slice(0, 240) + '…' : x.testo));
+        c.appendChild(box);
+      });
+    }
+    if (d.frasi.length) {
+      c = carta('porpora', dt('La frase di sempre'));
+      d.frasi.forEach((f) => { const box = el('div', 'volta'); box.appendChild(el('p', 'detto', f.testo)); box.appendChild(el('span', 'quando', dt('{0} · {1} volte', f.autore, Dossier.num(f.volte)))); c.appendChild(box); });
+    }
+    if (d.maratona) {
+      c = carta('oro', dt('La vostra maratona'));
+      c.appendChild(el('p', 'grande', nf.format(d.maratona.messaggi)));
+      c.appendChild(el('p', 'nota', dt('messaggi di fila in {0}', Pizia.durata(d.maratona.ms)) + ' · ' + Dossier.data(d.maratona.inizio)));
+    }
+    c = carta('ulivo', dt('Il dossier completo'));
+    c.appendChild(bottone('bottone', dt('Stampa o salva in PDF'), () => stampa(r)));
+    let acquisto = null; try { acquisto = localStorage.getItem(CHIAVE_ACQUISTO); } catch (e) { /* senza memoria */ }
+    if (acquisto) {
+      const link = 'https://polyglottentacle.github.io/cassandra-premium/?pagato=' + acquisto, esito = el('p', 'nota', dt('Tienilo per te: apre il dossier a chi lo usa.'));
+      c.appendChild(bottone('piano', dt('Copia il link per gli altri tuoi dispositivi'), async () => { try { await navigator.clipboard.writeText(link); esito.textContent = t('Link copiato: incollalo in un messaggio.').split(':')[0] + '. ' + dt('Tienilo per te: apre il dossier a chi lo usa.'); } catch (e) { window.prompt('Link:', link); } }));
+      c.appendChild(esito);
+    }
+  }
+  // La stampa: copertina, giudizio e tutte le carte del dossier, una sotto l'altra.
+  function stampa(r) {
+    const vecchio = $('stampa'); if (vecchio) vecchio.remove();
+    const foglio = el('div'); foglio.id = 'stampa';
+    const v = Pizia.verdetto(r.st, r.etichetta);
+    foglio.appendChild(el('p', null, 'Cassandra · ' + dt('Dossier')));
+    foglio.appendChild(el('h1', 'serif', $('titolo').textContent));
+    foglio.appendChild(el('p', null, $('periodo').textContent));
+    foglio.appendChild(el('p', 'grande', v.punti + '/100 · ' + v.titolo));
+    Array.from($('carte').children).filter((c) => c.dataset.pagina === 'dossier' && !c.classList.contains('locandina') && !c.querySelector('button')).forEach((c) => { const q = c.cloneNode(true); q.hidden = false; foglio.appendChild(q); });
+    foglio.appendChild(el('p', null, dt('Un gioco, non una sentenza')));
+    document.body.appendChild(foglio);
+    window.print();
+  }
+  $('esempio').onclick = () => {
+    const lettura = Pizia.leggi(Dossier.esempio(lingua));
+    const r = { id: 'esempio', etichetta: 'Coppia', salvato: Date.now(), st: Pizia.statistiche(lettura), esempio: true };
+    letturaAperta = { id: r.id, lettura: lettura, md: null };
+    mostra(r);
+  };
 
   // La giostra del martello: le chat finiscono nella macchina, il peso sale fino al giudizio.
   function scena() {
@@ -2386,7 +3056,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
       bottone.disabled = false;
       bottone.textContent = t('Rifai la martellata');
       if (!rivelato) { rivelato = true; rivela(); }
-      conta('uso');
+      if (!r.esempio) conta('uso'); // la chat d'esempio non è un uso vero
     }
     bottone.onclick = async () => {
       bottone.disabled = true;
@@ -2496,8 +3166,8 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
       if (libero) { const b = el('button', 'piano', t('Mostra altre {0}', Math.min(60, trovate.length - viste))); b.type = 'button'; b.onclick = altre; frasi.appendChild(b); return; }
       const box = el('div', 'premium');
       box.appendChild(el('strong', null, t('Hai letto {0} frasi su {1}.', viste, nf.format(trovate.length))));
-      const paga = el('a', 'bottone', t('Sblocca tutte le frasi · {0}', lingua === 'en' ? '€2.99' : PREMIUM.prezzo));
-      paga.href = PREMIUM.link; paga.id = 'sblocca';
+      const paga = bottonePaga(dt('Sblocca il dossier · {0}', prezzo()));
+      paga.id = 'sblocca';
       box.appendChild(paga);
       box.appendChild(el('span', 'perche', t('Si paga una volta sola. La chat resta sul tuo dispositivo: chi incassa non riceve nessun messaggio.')));
       frasi.appendChild(box);
@@ -2717,6 +3387,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     const st = r.st;
     const autori = st.autori.slice(0, MAX_NOMI);
     $('carte').textContent = '';
+    $('avviso').textContent = '';
 
     const tit = $('titolo');
     tit.textContent = '';
@@ -2737,11 +3408,14 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
       et.appendChild(b);
     });
 
+    $('notaEsempio').hidden = !r.esempio;
+
     // pagina 1 · il giudizio
     pagina = 'giudizio';
     giostra(r);
     lente(r, autori);
     let c;
+    if (dossierDi(r)) cartaFilm(r);
     const segni = Pizia.segnali(st);
     if (segni.length) {
       c = carta('marmo', t('Segnali'));
@@ -2907,6 +3581,9 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     pagina = 'chiedi';
     chiedi(r);
 
+    // pagina 6 · il dossier
+    paginaDossier(r);
+
     $('casa').hidden = true;
     $('responso').hidden = false;
     mostraPagina(nuova ? 'giudizio' : paginaVista);
@@ -2914,6 +3591,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   }
 
   function salva(r) {
+    if (r.esempio) return; // l'esempio non finisce tra i responsi
     const st = Object.assign({}, r.st);
     if (st.primo) st.primo = { quando: st.primo.quando, autore: st.primo.autore, testo: '', tipo: st.primo.tipo }; // il testo non si conserva
     st.autori = st.autori.map((a) => Object.assign({}, a, { paroleTop: [] })); // nemmeno le parole più usate
@@ -2969,6 +3647,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
       const st = Pizia.statistiche(lettura);
       if (!st.totale) throw new Error(t('Qui dentro non trovo messaggi di WhatsApp. Serve il file creato con «Esporta chat».'));
       const r = { id: Date.now().toString(36), etichetta: null, salvato: Date.now(), st: st };
+      conta('file');
       letturaAperta = { id: r.id, lettura: lettura, md: null }; // solo in memoria, finché la pagina resta aperta
       salva(r);
       mostra(r);
@@ -3055,9 +3734,9 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   // manda l'indirizzo dell'app a qualcuno: parte solo il link, mai la chat
   $('manda').onclick = async () => {
     conta('condiviso');
-    const indirizzo = 'https://polyglottentacle.github.io/cassandra-premium/';
+    const indirizzo = 'https://polyglottentacle.github.io/cassandra-premium/?da=amico';
     if (navigator.share) {
-      try { await navigator.share({ title: 'Cassandra', text: t('Analizza le tue chat di WhatsApp: gratis, e la chat resta sul tuo telefono.'), url: indirizzo }); return; }
+      try { await navigator.share({ title: 'Cassandra', text: t('Dice la verità sulle tue chat'), url: indirizzo }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(indirizzo); $('avvisoCasa').textContent = t('Link copiato: incollalo in un messaggio.'); }

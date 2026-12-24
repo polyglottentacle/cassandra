@@ -1,8 +1,10 @@
 # Cassandra a pagamento
 
-Copia separata della versione gratuita 24, con in più il blocco a 2,99 €. La versione gratuita resta su `main` e non si tocca.
+Copia separata della versione gratuita 25, con in più il blocco a 2,99 €. La versione gratuita resta su `main` e non si tocca.
 
-- Gratis: il giudizio e le prime 3 frasi di ogni ricerca. Con 2,99 € una volta sola: tutte le frasi.
+- Gratis: il giudizio, le prime 3 frasi di ogni ricerca, le prime 3 scene del film, una prima volta e il dossier intero della chat d'esempio.
+- Con 2,99 € una volta sola, il dossier: film completo da salvare (immagini e video), prime volte, ieri e oggi, ritorni, frase di sempre, tutte le frasi, stampa in PDF.
+- Prove: `node sorgenti/prova-motore.cjs` e `node sorgenti/prova-dossier.cjs`.
 - Memoria, contatore (`cassandra-premium`) e indirizzo sono separati da quelli della gratuita.
 
 ## Per accenderla

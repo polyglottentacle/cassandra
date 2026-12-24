@@ -5,37 +5,69 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const t = Pizia.t;
+  const dt = Dossier.t; // le frasi del dossier stanno in dossier.js
+  Object.keys(PiziaLingue).forEach((l) => { const i = ['it', 'en', 'nl', 'es', 'pt', 'fr', 'de'].indexOf(l); if (i > 0) Dossier.FRASI.forEach((f) => { PiziaLingue[l][f[0]] = PiziaLingue[l][f[0]] || f[i]; }); });
   const K = (it) => it; // frase tradotta più tardi con t(variabile)
-  const CHIAVE = 'cassandraPremium.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'cassandraPremium.pagato';
+  const CHIAVE = 'cassandraPremium.responsi', CHIAVE_LINGUA = 'pizia.lingua', CHIAVE_PREMIUM = 'cassandraPremium.pagato', CHIAVE_ACQUISTO = 'cassandraPremium.acquisto';
   const ETICHETTE = [K('Coppia'), K('Crush'), K('Famiglia'), K('Amicizia'), K('Lavoro')]; // in memoria restano in italiano
-  const PAGINE = [['giudizio', K('Giudizio')], ['frasi', K('Frasi')], ['numeri', K('Numeri')], ['tempo', K('Tempo')], ['chiedi', K('Chiedi')]];
+  const PAGINE = [['giudizio', K('Giudizio')], ['frasi', K('Frasi')], ['numeri', K('Numeri')], ['tempo', K('Tempo')], ['chiedi', K('Chiedi')], ['dossier', K('Dossier')]];
   const LINGUE = { it: 'it-IT', en: 'en-GB', nl: 'nl-NL', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
   const MAX_NOMI = 6;
   // Versione a pagamento. link = Payment Link di Stripe; verifica = indirizzo del servizio che conferma il pagamento.
   // Finché link è '#premium' il blocco si vede ma non si può ancora pagare: non pubblicare.
   const PREMIUM = { link: '#premium', verifica: 'https://itnueqnmnbaphckdonjn.supabase.co/functions/v1/verifica-pagamento', prezzo: '2,99 €', gratis: 3 };
 
-  // Contatore anonimo: aggiunge 1 a un totale del giorno (aperture, usi, ritorni, condivisioni, errori). Mai la chat, i nomi o un codice.
+  // Contatore anonimo: aggiunge 1 ai totali del giorno (aperture, chat lette, usi, ritorni, condivisioni, errori), divisi per Paese,
+  // lingua, tipo di dispositivo, provenienza e ora. Ogni divisione è un totale a parte: non si ricollegano. Mai la chat, i nomi o un codice.
   // Sul dispositivo restano solo le cose già contate, per non contarle due volte. Si spegne da privacy.html o con Global Privacy Control.
   const CONTA = { indirizzo: 'https://itnueqnmnbaphckdonjn.supabase.co', chiave: 'sb_publishable_a9N78fLjSYED6aUbjL-uQQ_TOCGWq-l' };
+  // Il Paese si ricava qui dal fuso orario del dispositivo: parte solo la sigla, mai la posizione né l'indirizzo IP.
+  const FUSI = 'AD:Europe/Andorra AE:Asia/Dubai AF:Asia/Kabul AG:America/Antigua AI:America/Anguilla AL:Europe/Tirane AM:Asia/Yerevan AO:Africa/Luanda AQ:Antarctica/Casey,Antarctica/Davis,Antarctica/DumontDUrville,Antarctica/Mawson,Antarctica/McMurdo,Antarctica/Palmer,Antarctica/Rothera,Antarctica/South_Pole,Antarctica/Syowa,Antarctica/Troll,Antarctica/Vostok AR:America/Argentina/Buenos_Aires,America/Argentina/Catamarca,America/Argentina/ComodRivadavia,America/Argentina/Cordoba,America/Argentina/Jujuy,America/Argentina/La_Rioja,America/Argentina/Mendoza,America/Argentina/Rio_Gallegos,America/Argentina/Salta,America/Argentina/San_Juan,America/Argentina/San_Luis,America/Argentina/Tucuman,America/Argentina/Ushuaia,America/Buenos_Aires,America/Catamarca,America/Cordoba,America/Jujuy,America/Mendoza,America/Rosario AS:Pacific/Pago_Pago,Pacific/Samoa,US/Samoa AT:Europe/Vienna AU:Antarctica/Macquarie,Australia/ACT,Australia/Adelaide,Australia/Brisbane,Australia/Broken_Hill,Australia/Canberra,Australia/Currie,Australia/Darwin,Australia/Eucla,Australia/Hobart,Australia/LHI,Australia/Lindeman,Australia/Lord_Howe,Australia/Melbourne,Australia/NSW,Australia/North,Australia/Perth,Australia/Queensland,Australia/South,Australia/Sydney,Australia/Tasmania,Australia/Victoria,Australia/West,Australia/Yancowinna AW:America/Aruba AX:Europe/Mariehamn AZ:Asia/Baku BA:Europe/Sarajevo BB:America/Barbados BD:Asia/Dacca,Asia/Dhaka BE:Europe/Brussels BF:Africa/Ouagadougou BG:Europe/Sofia BH:Asia/Bahrain BI:Africa/Bujumbura BJ:Africa/Porto-Novo BL:America/St_Barthelemy BM:Atlantic/Bermuda BN:Asia/Brunei BO:America/La_Paz BQ:America/Kralendijk BR:America/Araguaina,America/Bahia,America/Belem,America/Boa_Vista,America/Campo_Grande,America/Cuiaba,America/Eirunepe,America/Fortaleza,America/Maceio,America/Manaus,America/Noronha,America/Porto_Acre,America/Porto_Velho,America/Recife,America/Rio_Branco,America/Santarem,America/Sao_Paulo,Brazil/Acre,Brazil/DeNoronha,Brazil/East,Brazil/West BS:America/Nassau BT:Asia/Thimbu,Asia/Thimphu BW:Africa/Gaborone BY:Europe/Minsk BZ:America/Belize CA:America/Atikokan,America/Blanc-Sablon,America/Cambridge_Bay,America/Coral_Harbour,America/Creston,America/Dawson,America/Dawson_Creek,America/Edmonton,America/Fort_Nelson,America/Glace_Bay,America/Goose_Bay,America/Halifax,America/Inuvik,America/Iqaluit,America/Moncton,America/Montreal,America/Nipigon,America/Pangnirtung,America/Rainy_River,America/Rankin_Inlet,America/Regina,America/Resolute,America/St_Johns,America/Swift_Current,America/Thunder_Bay,America/Toronto,America/Vancouver,America/Whitehorse,America/Winnipeg,America/Yellowknife,Canada/Atlantic,Canada/Central,Canada/Eastern,Canada/Mountain,Canada/Newfoundland,Canada/Pacific,Canada/Saskatchewan,Canada/Yukon CC:Indian/Cocos CD:Africa/Kinshasa,Africa/Lubumbashi CF:Africa/Bangui CG:Africa/Brazzaville CH:Europe/Zurich CI:Africa/Abidjan CK:Pacific/Rarotonga CL:America/Coyhaique,America/Punta_Arenas,America/Santiago,Chile/Continental,Chile/EasterIsland,Pacific/Easter CM:Africa/Douala CN:Asia/Chongqing,Asia/Chungking,Asia/Harbin,Asia/Kashgar,Asia/Shanghai,Asia/Urumqi CO:America/Bogota CR:America/Costa_Rica CU:America/Havana CV:Atlantic/Cape_Verde CW:America/Curacao CX:Indian/Christmas CY:Asia/Famagusta,Asia/Nicosia,Europe/Nicosia CZ:Europe/Prague DE:Europe/Berlin,Europe/Busingen DJ:Africa/Djibouti DK:Europe/Copenhagen DM:America/Dominica DO:America/Santo_Domingo DZ:Africa/Algiers EC:America/Guayaquil,Pacific/Galapagos EE:Europe/Tallinn EG:Africa/Cairo EH:Africa/El_Aaiun ER:Africa/Asmara,Africa/Asmera ES:Africa/Ceuta,Atlantic/Canary,Europe/Madrid ET:Africa/Addis_Ababa FI:Europe/Helsinki FJ:Pacific/Fiji FK:Atlantic/Stanley FM:Pacific/Chuuk,Pacific/Kosrae,Pacific/Pohnpei,Pacific/Ponape,Pacific/Truk,Pacific/Yap FO:Atlantic/Faeroe,Atlantic/Faroe FR:Europe/Paris GA:Africa/Libreville GB:Europe/Belfast,Europe/London GD:America/Grenada GE:Asia/Tbilisi GF:America/Cayenne GG:Europe/Guernsey GH:Africa/Accra GI:Europe/Gibraltar GL:America/Danmarkshavn,America/Godthab,America/Nuuk,America/Scoresbysund,America/Thule GM:Africa/Banjul GN:Africa/Conakry GP:America/Guadeloupe GQ:Africa/Malabo GR:Europe/Athens GS:Atlantic/South_Georgia GT:America/Guatemala GU:Pacific/Guam GW:Africa/Bissau GY:America/Guyana HK:Asia/Hong_Kong HN:America/Tegucigalpa HR:Europe/Zagreb HT:America/Port-au-Prince HU:Europe/Budapest ID:Asia/Jakarta,Asia/Jayapura,Asia/Makassar,Asia/Pontianak,Asia/Ujung_Pandang IE:Europe/Dublin IL:Asia/Jerusalem,Asia/Tel_Aviv IM:Europe/Isle_of_Man IN:Asia/Calcutta,Asia/Kolkata IO:Indian/Chagos IQ:Asia/Baghdad IR:Asia/Tehran IS:Atlantic/Reykjavik IT:Europe/Rome JE:Europe/Jersey JM:America/Jamaica JO:Asia/Amman JP:Asia/Tokyo KE:Africa/Nairobi KG:Asia/Bishkek KH:Asia/Phnom_Penh KI:Pacific/Enderbury,Pacific/Kanton,Pacific/Kiritimati,Pacific/Tarawa KM:Indian/Comoro KN:America/St_Kitts KP:Asia/Pyongyang KR:Asia/Seoul KW:Asia/Kuwait KY:America/Cayman KZ:Asia/Almaty,Asia/Aqtau,Asia/Aqtobe,Asia/Atyrau,Asia/Oral,Asia/Qostanay,Asia/Qyzylorda LA:Asia/Vientiane LB:Asia/Beirut LC:America/St_Lucia LI:Europe/Vaduz LK:Asia/Colombo LR:Africa/Monrovia LS:Africa/Maseru LT:Europe/Vilnius LU:Europe/Luxembourg LV:Europe/Riga LY:Africa/Tripoli MA:Africa/Casablanca MC:Europe/Monaco MD:Europe/Chisinau,Europe/Tiraspol ME:Europe/Podgorica MF:America/Marigot MG:Indian/Antananarivo MH:Pacific/Kwajalein,Pacific/Majuro MK:Europe/Skopje ML:Africa/Bamako,Africa/Timbuktu MM:Asia/Rangoon,Asia/Yangon MN:Asia/Choibalsan,Asia/Hovd,Asia/Ulaanbaatar,Asia/Ulan_Bator MO:Asia/Macao,Asia/Macau MP:Pacific/Saipan MQ:America/Martinique MR:Africa/Nouakchott MS:America/Montserrat MT:Europe/Malta MU:Indian/Mauritius MV:Indian/Maldives MW:Africa/Blantyre MX:America/Bahia_Banderas,America/Cancun,America/Chihuahua,America/Ciudad_Juarez,America/Ensenada,America/Hermosillo,America/Matamoros,America/Mazatlan,America/Merida,America/Mexico_City,America/Monterrey,America/Ojinaga,America/Santa_Isabel,America/Tijuana,Mexico/BajaNorte,Mexico/BajaSur,Mexico/General MY:Asia/Kuala_Lumpur,Asia/Kuching MZ:Africa/Maputo NA:Africa/Windhoek NC:Pacific/Noumea NE:Africa/Niamey NF:Pacific/Norfolk NG:Africa/Lagos NI:America/Managua NL:Europe/Amsterdam NO:Europe/Oslo NP:Asia/Kathmandu,Asia/Katmandu NR:Pacific/Nauru NU:Pacific/Niue NZ:Pacific/Auckland,Pacific/Chatham OM:Asia/Muscat PA:America/Panama PE:America/Lima PF:Pacific/Gambier,Pacific/Marquesas,Pacific/Tahiti PG:Pacific/Bougainville,Pacific/Port_Moresby PH:Asia/Manila PK:Asia/Karachi PL:Europe/Warsaw PM:America/Miquelon PN:Pacific/Pitcairn PR:America/Puerto_Rico PS:Asia/Gaza,Asia/Hebron PT:Atlantic/Azores,Atlantic/Madeira,Europe/Lisbon PW:Pacific/Palau PY:America/Asuncion QA:Asia/Qatar RE:Indian/Reunion RO:Europe/Bucharest RS:Europe/Belgrade RU:Asia/Anadyr,Asia/Barnaul,Asia/Chita,Asia/Irkutsk,Asia/Kamchatka,Asia/Khandyga,Asia/Krasnoyarsk,Asia/Magadan,Asia/Novokuznetsk,Asia/Novosibirsk,Asia/Omsk,Asia/Sakhalin,Asia/Srednekolymsk,Asia/Tomsk,Asia/Ust-Nera,Asia/Vladivostok,Asia/Yakutsk,Asia/Yekaterinburg,Europe/Astrakhan,Europe/Kaliningrad,Europe/Kirov,Europe/Moscow,Europe/Samara,Europe/Saratov,Europe/Ulyanovsk,Europe/Volgograd RW:Africa/Kigali SA:Asia/Riyadh SB:Pacific/Guadalcanal SC:Indian/Mahe SD:Africa/Khartoum SE:Europe/Stockholm SG:Asia/Singapore SH:Atlantic/St_Helena SI:Europe/Ljubljana SJ:Arctic/Longyearbyen,Atlantic/Jan_Mayen SK:Europe/Bratislava SL:Africa/Freetown SM:Europe/San_Marino SN:Africa/Dakar SO:Africa/Mogadishu SR:America/Paramaribo SS:Africa/Juba ST:Africa/Sao_Tome SV:America/El_Salvador SX:America/Lower_Princes SY:Asia/Damascus SZ:Africa/Mbabane TC:America/Grand_Turk TD:Africa/Ndjamena TF:Indian/Kerguelen TG:Africa/Lome TH:Asia/Bangkok TJ:Asia/Dushanbe TK:Pacific/Fakaofo TL:Asia/Dili TM:Asia/Ashgabat,Asia/Ashkhabad TN:Africa/Tunis TO:Pacific/Tongatapu TR:Asia/Istanbul,Europe/Istanbul TT:America/Port_of_Spain TV:Pacific/Funafuti TW:Asia/Taipei TZ:Africa/Dar_es_Salaam UA:Europe/Kiev,Europe/Kyiv,Europe/Simferopol,Europe/Uzhgorod,Europe/Zaporozhye UG:Africa/Kampala UM:Pacific/Johnston,Pacific/Midway,Pacific/Wake US:America/Adak,America/Anchorage,America/Atka,America/Boise,America/Chicago,America/Denver,America/Detroit,America/Fort_Wayne,America/Indiana/Indianapolis,America/Indiana/Knox,America/Indiana/Marengo,America/Indiana/Petersburg,America/Indiana/Tell_City,America/Indiana/Vevay,America/Indiana/Vincennes,America/Indiana/Winamac,America/Indianapolis,America/Juneau,America/Kentucky/Louisville,America/Kentucky/Monticello,America/Knox_IN,America/Los_Angeles,America/Louisville,America/Menominee,America/Metlakatla,America/New_York,America/Nome,America/North_Dakota/Beulah,America/North_Dakota/Center,America/North_Dakota/New_Salem,America/Phoenix,America/Shiprock,America/Sitka,America/Yakutat,Pacific/Honolulu,US/Alaska,US/Aleutian,US/Arizona,US/Central,US/East-Indiana,US/Eastern,US/Hawaii,US/Indiana-Starke,US/Michigan,US/Mountain,US/Pacific UY:America/Montevideo UZ:Asia/Samarkand,Asia/Tashkent VA:Europe/Vatican VC:America/St_Vincent VE:America/Caracas VG:America/Tortola VI:America/St_Thomas,America/Virgin VN:Asia/Ho_Chi_Minh,Asia/Saigon VU:Pacific/Efate WF:Pacific/Wallis WS:Pacific/Apia YE:Asia/Aden YT:Indian/Mayotte ZA:Africa/Johannesburg ZM:Africa/Lusaka ZW:Africa/Harare';
+  function paese() {
+    try {
+      const f = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const riga = FUSI.split(' ').find((r) => r.slice(3).split(',').includes(f));
+      return riga ? riga.slice(0, 2) : null;
+    } catch (e) { return null; }
+  }
+  function dispositivo() {
+    const u = navigator.userAgent;
+    if (/android/i.test(u)) return 'android';
+    if (/iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1)) return 'iphone';
+    return /windows|macintosh|linux|cros/i.test(u) ? 'computer' : 'altro';
+  }
+  // Da dove arriva: il segno ?da= dei nostri link, oppure il nome del sito di partenza. Mai l'indirizzo completo.
+  const FONTE = (() => {
+    const q = new URLSearchParams(location.search), da = q.get('da');
+    if (da && /^[a-z0-9-]{1,30}$/.test(da)) return da;
+    const siti = [['facebook', /(^|\.)(facebook\.com|fb\.me|messenger\.com)$/], ['instagram', /(^|\.)instagram\.com$/], ['whatsapp', /(^|\.)(whatsapp\.com|wa\.me)$/], ['tiktok', /(^|\.)tiktok\.com$/], ['youtube', /(^|\.)(youtube\.com|youtu\.be)$/], ['google', /(^|\.)google\.[a-z.]+$/], ['linkedin', /(^|\.)(linkedin\.com|lnkd\.in)$/], ['x', /(^|\.)(twitter\.com|x\.com|t\.co)$/], ['reddit', /(^|\.)reddit\.com$/], ['telegram', /(^|\.)(telegram\.org|t\.me)$/]];
+    let casa = '';
+    try { casa = new URL(document.referrer).hostname; } catch (e) { /* nessun sito di partenza */ }
+    const trovato = siti.find((s) => s[1].test(casa));
+    if (trovato) return trovato[0];
+    if (/instagram/i.test(navigator.userAgent)) return 'instagram';
+    if (q.has('fbclid') || /FBAN|FBAV/.test(navigator.userAgent)) return 'facebook';
+    if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) return 'app';
+    return !casa || casa === location.hostname ? 'diretto' : 'altro';
+  })();
   const CHIAVE_CONTA = 'cassandraPremium.conta', CHIAVE_NON_CONTARE = 'pizia.nonContare';
   function conta(evento) {
     try {
       if (location.hostname !== 'polyglottentacle.github.io' || navigator.globalPrivacyControl || localStorage.getItem(CHIAVE_NON_CONTARE)) return;
       const d = new Date(), oggi = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
       const gia = JSON.parse(localStorage.getItem(CHIAVE_CONTA)) || {};
-      const unaVolta = evento === 'uso' || evento === 'ritorno' || evento === 'condiviso';
+      const unaVolta = evento === 'file' || evento === 'uso' || evento === 'ritorno' || evento === 'condiviso';
       if (gia[evento] && (unaVolta || gia[evento] === oggi)) return; // aperture ed errori: al massimo uno al giorno
       if (evento === 'ritorno' && (!gia.uso || gia.uso === oggi)) return; // torna chi l'ha già usata in un altro giorno
       gia[evento] = oggi;
       localStorage.setItem(CHIAVE_CONTA, JSON.stringify(gia));
-      fetch(CONTA.indirizzo + '/rest/v1/rpc/conta', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: CONTA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_progetto: 'cassandra-premium', p_evento: evento }) }).catch(() => {});
+      fetch(CONTA.indirizzo + '/rest/v1/rpc/conta_tutto', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { apikey: CONTA.chiave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_progetto: 'cassandra-premium', p_evento: evento, p_paese: paese(), p_lingua: lingua, p_dispositivo: dispositivo(), p_fonte: FONTE, p_ora: d.getHours() }) }).catch(() => {});
     } catch (e) { /* senza memoria non si conta: l'app funziona lo stesso */ }
   }
 
   // Prova con gli amici: per chi apre Cassandra normalmente non parte niente della sua chat.
   // Solo chi apre il link con ?prova=CODICE e accetta il consenso manda eventi, risultati e chat alla regia.
-  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'premium-1' };
+  const PROVA = { indirizzo: 'https://ebpdmcrovzomixdyliju.supabase.co', chiave: 'sb_publishable_YNWHj_TiscPDI2FpC0ZKrg_Db9oeGii', versione: 'premium-2' };
   const CHIAVE_PROVA = 'pizia.prova';
   const CHIAVE_CONSENSO = 'pizia.consenso', CONSENSO = '2'; // da alzare quando cambia cosa si invia: chi era già dentro deve accettare di nuovo
   let codiceProva = null, battito = null;
@@ -93,6 +125,7 @@
   function mettiLingua(l) {
     lingua = l;
     Pizia.lingua(l === 'it' ? null : PiziaLingue[l]);
+    Dossier.lingua(l);
     nf = new Intl.NumberFormat(LINGUE[l]);
     document.documentElement.lang = l;
     document.title = t('Cassandra · dice la verità sulle tue chat');
@@ -188,22 +221,283 @@
 
   // ---- premium ----
   function sbloccato() {
-    if (!PREMIUM.link) return true;
+    if (!PREMIUM.link || (aperto && aperto.esempio)) return true; // la chat d'esempio si vede tutta
     try { return localStorage.getItem(CHIAVE_PREMIUM) === '1'; } catch (e) { return false; }
+  }
+  const prezzo = () => (lingua === 'en' ? '€2.99' : PREMIUM.prezzo);
+  // chiede al servizio se questo acquisto è pagato: parte solo il codice dell'acquisto
+  async function verificaAcquisto(codice) {
+    if (!PREMIUM.verifica || !/^cs_[\w-]{10,200}$/.test(codice || '')) return false;
+    try {
+      const risposta = await fetch(PREMIUM.verifica + '?s=' + encodeURIComponent(codice));
+      if ((await risposta.json()).ok !== true) return false;
+      localStorage.setItem(CHIAVE_ACQUISTO, codice); localStorage.setItem(CHIAVE_PREMIUM, '1'); // in quest'ordine: l'altra scheda si sveglia sul secondo
+      return true;
+    } catch (e) { return false; }
   }
   async function controllaPagamento() {
     const m = /[?&]pagato=([\w-]{10,200})/.exec(location.search);
     if (!m || !PREMIUM.verifica) return;
-    let ok = false;
-    try {
-      const risposta = await fetch(PREMIUM.verifica + '?s=' + encodeURIComponent(m[1]));
-      ok = (await risposta.json()).ok === true;
-      if (ok) localStorage.setItem(CHIAVE_PREMIUM, '1');
-    } catch (e) { ok = false; }
+    const ok = await verificaAcquisto(m[1]);
     $('avvisoCasa').textContent = ok ? t('Premium attivo su questo dispositivo. Grazie!') : t('Non riesco a confermare il pagamento. Riapri il link che hai ricevuto dopo aver pagato.');
     if (!ok) return; // chi ha pagato ma è senza rete può ricaricare la stessa pagina
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* resta l'indirizzo com'è */ }
   }
+  // Il pagamento si apre in un'altra scheda: quando è confermato lì, questa si sblocca da sola e la chat resta caricata.
+  window.addEventListener('storage', (e) => { if (e.key === CHIAVE_PREMIUM && e.newValue === '1' && aperto) mostra(aperto, true); });
+
+  function bottone(classe, testo, fai) { const b = el('button', classe, testo); b.type = 'button'; b.onclick = fai; return b; }
+  function bottonePaga(testo) {
+    const a = el('a', 'bottone', testo);
+    a.href = PREMIUM.link; a.target = '_blank'; a.rel = 'noopener';
+    if (!/^https:/.test(PREMIUM.link)) a.onclick = (e) => { e.preventDefault(); avvisa(dt('I pagamenti non sono ancora attivi. Intanto guarda la chat d\'esempio.')); $('avviso').scrollIntoView({ block: 'center' }); };
+    return a;
+  }
+
+  // ---- il dossier ----
+  function dossierDi(r) {
+    if (!letturaAperta || letturaAperta.id !== r.id) return null;
+    if (!letturaAperta.dossier) letturaAperta.dossier = Dossier.calcola(letturaAperta.lettura, r.st);
+    return letturaAperta.dossier;
+  }
+  const sceneDi = (r) => Dossier.scene(r, dossierDi(r), Pizia.verdetto(r.st, r.etichetta));
+
+  let figure = null; // angelo e diavolo, pronti per la tela
+  function caricaFigure() {
+    if (figure) return figure;
+    const una = (id) => new Promise((ok, no) => {
+      const im = new Image(); im.onload = () => ok(im); im.onerror = no;
+      im.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="720" viewBox="0 0 100 120">' + $(id).innerHTML + '</svg>');
+    });
+    figure = Promise.all([una('angelo'), una('diavolo')]).then((x) => ({ angelo: x[0], diavolo: x[1] })).catch(() => null);
+    return figure;
+  }
+
+  async function consegnaFile(blob, nome) {
+    const file = new File([blob], nome, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = nome;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  }
+
+  async function apriFilm(r) {
+    const tutte = sceneDi(r), libero = sbloccato(), scene = libero ? tutte : tutte.slice(0, PREMIUM.gratis);
+    const fig = await caricaFigure();
+    const fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tornaA = document.activeElement;
+    const film = document.createElement('dialog');
+    film.className = 'film'; film.setAttribute('aria-label', dt('Il film della vostra chat'));
+    const barre = el('div', 'barre'), palco = el('div', 'palco'), tela = document.createElement('canvas'), sotto = el('div', 'sotto');
+    tela.width = 720; tela.height = 1280; tela.setAttribute('role', 'img');
+    const g = tela.getContext('2d'); g.scale(720 / Dossier.LARGO, 720 / Dossier.LARGO);
+    const segni = scene.concat(libero ? [] : [null]).map(() => { const i = el('i'), d = el('b'); i.appendChild(d); barre.appendChild(i); return d; });
+    const DURA = 5200, ARRIVO = 2600; // ogni scena si compone in 2,6 s e resta ferma il resto
+    let ora = 0, inizio = 0, passato = 0, pausa = fermo, vivo = true, registra = false;
+    const muro = el('div', 'muro'); muro.hidden = true;
+    if (!libero) {
+      muro.appendChild(el('strong', 'serif', dt('Altre {0} scene ti aspettano', tutte.length - scene.length)));
+      muro.appendChild(bottonePaga(dt('Sblocca il dossier · {0}', prezzo())));
+      muro.appendChild(bottone('piano', dt('Vedi cosa contiene'), () => { film.close(); mostraPagina('dossier'); $('pagine').scrollIntoView(); }));
+    }
+    const chiudi = bottone('icona', '×', () => film.close()); chiudi.setAttribute('aria-label', dt('Chiudi il film'));
+    const ferma = bottone('icona', fermo ? '▶' : 'II', () => { pausa = !pausa; aggiornaPausa(); }); ferma.hidden = fermo;
+    function aggiornaPausa() { ferma.textContent = pausa ? '▶' : 'II'; ferma.setAttribute('aria-label', dt(pausa ? 'Riprendi' : 'Pausa')); inizio = performance.now() - passato; }
+    const indietro = bottone('lato sx', '', () => vai(ora - 1)), avanti = bottone('lato dx', '', () => vai(ora + 1));
+    indietro.setAttribute('aria-label', dt('Scena precedente')); avanti.setAttribute('aria-label', dt('Scena successiva'));
+    const salvaScena = bottone('piano', dt('Salva la scena'), () => {
+      const grande = document.createElement('canvas'); grande.width = Dossier.LARGO; grande.height = Dossier.ALTO;
+      Dossier.disegna(grande.getContext('2d'), scene[ora], 1, fig);
+      grande.toBlob((b) => { if (b) consegnaFile(b, 'cassandra-' + (ora + 1) + '.png'); }, 'image/png');
+    });
+    const formato = libero && window.MediaRecorder && tela.captureStream && ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((x) => MediaRecorder.isTypeSupported(x));
+    const stato = el('p', 'stato'); stato.setAttribute('role', 'status');
+    let pronto = null;
+    const salvaVideo = bottone('bottone', dt('Salva il video'), async () => {
+      if (pronto) return consegnaFile(pronto, 'cassandra.' + (/mp4/.test(pronto.type) ? 'mp4' : 'webm'));
+      registra = true; salvaVideo.disabled = salvaScena.disabled = true; muro.hidden = true;
+      try { pronto = await registraFilm(scene, fig, formato, tela, g, (x) => { stato.textContent = dt('Preparo il video: {0}%. Tieni aperta questa pagina.', Math.round(x * 100)); }, () => vivo); stato.textContent = pronto ? dt('Il video è pronto') : ''; }
+      catch (e) { stato.textContent = dt('Il video non è riuscito. Puoi salvare le scene una per una.'); }
+      registra = false; salvaVideo.disabled = salvaScena.disabled = false;
+      if (vivo) vai(0);
+    });
+    salvaVideo.hidden = !formato;
+    function vai(n) {
+      if (registra) return;
+      if (n >= segni.length) { if (libero) { pausa = true; aggiornaPausa(); return; } n = segni.length - 1; }
+      ora = Math.max(0, n); passato = 0; inizio = performance.now();
+      const s = scene[ora];
+      muro.hidden = !!s; salvaScena.hidden = !s;
+      if (s) tela.setAttribute('aria-label', dt('Scena {0} di {1}: {2}', ora + 1, tutte.length, s.titolo));
+      segni.forEach((b, i) => { b.style.width = i < ora ? '100%' : '0'; });
+      disegnaOra();
+    }
+    function disegnaOra() { const s = scene[ora]; if (s) Dossier.disegna(g, s, fermo ? 1 : Math.min(1, passato / ARRIVO), fig); if (segni[ora]) segni[ora].style.width = Math.min(100, fermo || !s ? 100 : passato / DURA * 100) + '%'; }
+    function giro() {
+      if (!vivo) return;
+      if (!registra && !pausa && scene[ora]) {
+        passato = performance.now() - inizio;
+        disegnaOra();
+        if (passato >= DURA) { if (ora === segni.length - 1) { pausa = true; aggiornaPausa(); } else vai(ora + 1); }
+      }
+      requestAnimationFrame(giro);
+    }
+    film.onkeydown = (e) => { if (e.key === 'ArrowRight') vai(ora + 1); else if (e.key === 'ArrowLeft') vai(ora - 1); };
+    film.onclose = () => { vivo = false; film.remove(); if (tornaA && tornaA.focus) tornaA.focus(); };
+    palco.append(tela, indietro, avanti, muro);
+    const testa = el('div', 'testa'); testa.append(barre, ferma, chiudi);
+    const tasti = el('div', 'tasti'); tasti.append(salvaScena, salvaVideo);
+    sotto.append(tasti, stato, el('p', 'nota', dt('Le scene contengono nomi e frasi della chat: chiedi il permesso prima di pubblicarle.')));
+    film.append(testa, palco, sotto);
+    document.body.appendChild(film);
+    aggiornaPausa(); film.showModal(); vai(0); giro();
+  }
+  // Il film diventa un video in tempo reale, sul dispositivo: 3,4 secondi a scena.
+  function registraFilm(scene, fig, formato, tela, g, avanza, vivo) {
+    return new Promise((ok, no) => {
+      const flusso = tela.captureStream(30), pezzi = [], reg = new MediaRecorder(flusso, { mimeType: formato, videoBitsPerSecond: 5000000 });
+      const PASSO = 3400, tutto = PASSO * scene.length;
+      let annullato = false;
+      reg.ondataavailable = (e) => { if (e.data.size) pezzi.push(e.data); };
+      reg.onerror = (e) => no(e.error || e);
+      reg.onstop = () => { flusso.getTracks().forEach((x) => x.stop()); if (annullato) ok(null); else if (!pezzi.length) no(new Error('vuoto')); else ok(new Blob(pezzi, { type: formato.split(';')[0] })); };
+      Dossier.disegna(g, scene[0], 0, fig);
+      reg.start(1000);
+      // il tempo avanza al massimo di 100 ms a fotogramma: se la pagina va in secondo piano il video aspetta invece di saltare
+      let fatto = 0, prima = performance.now();
+      (function quadro() {
+        if (!vivo()) { annullato = true; reg.stop(); return; }
+        const adesso = performance.now(); fatto += Math.min(100, adesso - prima); prima = adesso;
+        if (fatto >= tutto) { avanza(1); setTimeout(() => reg.stop(), 200); return; }
+        const n = Math.floor(fatto / PASSO);
+        Dossier.disegna(g, scene[n], Math.min(1, (fatto - n * PASSO) / 2300), fig);
+        avanza(fatto / tutto);
+        requestAnimationFrame(quadro);
+      })();
+    });
+  }
+
+  function cartaFilm(r, d) {
+    const c = carta('giostra locandina', dt('Il film della vostra chat'));
+    const n = sceneDi(r).length;
+    c.appendChild(el('p', 'intro', sbloccato() ? dt('La vostra storia in {0} scene. Puoi salvarle come immagini o come video.', n) : dt('La vostra storia in {0} scene, dalla prima parola al giudizio.', n)));
+    const fila = el('div', 'fila'); fila.setAttribute('aria-hidden', 'true');
+    caricaFigure().then((fig) => sceneDi(r).slice(0, 3).forEach((s) => { const q = document.createElement('canvas'); q.width = 270; q.height = 480; const g = q.getContext('2d'); g.scale(.25, .25); Dossier.disegna(g, s, 1, fig); fila.appendChild(q); }));
+    c.appendChild(fila);
+    c.appendChild(bottone('bottone guardaFilm', dt('Guarda il film'), () => apriFilm(r)));
+    return c;
+  }
+  function primaVolta(x) {
+    const box = el('div', 'volta');
+    box.appendChild(el('strong', null, dt(x.titolo)));
+    box.appendChild(el('span', 'quando', dt('{0}, {1}', x.autore, Dossier.data(x.quando))));
+    box.appendChild(el('p', 'detto', x.testo.length > 240 ? x.testo.slice(0, 240) + '…' : x.testo));
+    return box;
+  }
+  function elencoDossier(r, d) {
+    const u = el('ul', 'contiene');
+    [dt('un film di {0} scene, da salvare', sceneDi(r).length),
+      d.prime.length === 1 ? dt('1 prima volta, con data e frase') : d.prime.length && dt('{0} prime volte, con data e frase', d.prime.length),
+      d.confronto && dt('il confronto tra ieri e oggi'),
+      d.ritorni.length === 1 ? dt('1 ritorno dopo il silenzio') : d.ritorni.length && dt('{0} ritorni dopo il silenzio', d.ritorni.length),
+      dt('tutte le frasi di ogni ricerca'), dt('il dossier da stampare o salvare in PDF')].filter(Boolean).forEach((x) => u.appendChild(el('li', null, x)));
+    return u;
+  }
+  function muroDossier(r, d) {
+    const c = carta('oro offerta', dt('Il dossier completo'));
+    if (d.corta) c.appendChild(el('p', 'fatto', dt('Questa chat è corta: il dossier avrà poco da raccontare. Ti consiglio di provarne una più lunga.')));
+    c.appendChild(el('p', 'nota', dt('In questa chat ho trovato:')));
+    c.appendChild(elencoDossier(r, d));
+    c.appendChild(bottonePaga(dt('Sblocca il dossier · {0}', prezzo())));
+    c.appendChild(el('p', 'nota', dt('Paghi una volta e vale per tutte le tue chat su questo dispositivo. Nessun abbonamento.') + ' ' + t('Si paga una volta sola. La chat resta sul tuo dispositivo: chi incassa non riceve nessun messaggio.').split('. ').slice(1).join('. ')));
+    const gia = el('details', 'gia'), s = el('summary', null, dt('Ho già pagato')), modulo = el('form', 'cercaRiga'), campo = el('input'), esito = el('p', 'nota');
+    campo.type = 'text'; campo.placeholder = dt('Incolla il link del tuo acquisto'); campo.setAttribute('aria-label', campo.placeholder); campo.autocomplete = 'off';
+    const vai = el('button', 'bottone', dt('Attiva')); vai.type = 'submit'; esito.setAttribute('role', 'status');
+    modulo.append(campo, vai); gia.append(s, modulo, esito); c.appendChild(gia);
+    modulo.onsubmit = async (e) => {
+      e.preventDefault(); vai.disabled = true;
+      const m = /cs_[\w-]{10,200}/.exec(campo.value), ok = m && await verificaAcquisto(m[0]);
+      vai.disabled = false;
+      if (ok) mostra(r, true); else esito.textContent = t('Non riesco a confermare il pagamento. Riapri il link che hai ricevuto dopo aver pagato.');
+    };
+  }
+  function tabellaConfronto(d) {
+    const tab = el('table', 'confronto'), testa = el('tr');
+    ['', dt('prima'), dt('adesso')].forEach((x) => { const h = el(x ? 'th' : 'td', null, x); if (x) h.scope = 'col'; testa.appendChild(h); });
+    tab.appendChild(testa);
+    Dossier.righeConfronto(d.confronto).forEach((x) => { const tr = el('tr'), h = el('th', null, x[0]); h.scope = 'row'; tr.append(h, el('td', null, x[1]), el('td', null, x[2])); tab.appendChild(tr); });
+    return tab;
+  }
+  function paginaDossier(r) {
+    pagina = 'dossier';
+    const d = dossierDi(r);
+    if (!d) { carta('marmo', dt('Il dossier completo')).appendChild(el('p', 'fatto', dt('Per il dossier ricarica il file: Cassandra non conserva i messaggi.'))); return; }
+    const libero = sbloccato();
+    cartaFilm(r, d);
+    let c;
+    if (d.prime.length) {
+      c = carta('terracotta', dt('Le prime volte'));
+      (libero ? d.prime : d.prime.slice(0, 1)).forEach((x) => c.appendChild(primaVolta(x)));
+      if (!libero && d.prime.length > 1) { const u = el('ul', 'contiene'); d.prime.slice(1).forEach((x) => u.appendChild(el('li', null, dt(x.titolo)))); c.appendChild(el('p', 'chi2', dt('Nel dossier completo'))); c.appendChild(u); }
+      c.appendChild(el('p', 'nota', dt('Cassandra cerca le parole, non il contesto: leggi la frase prima di festeggiare.')));
+    }
+    if (!libero) { muroDossier(r, d); return; }
+    if (d.confronto) {
+      c = carta('egeo', dt('Ieri e oggi'));
+      c.appendChild(el('p', 'nota', dt('I primi {0} giorni a confronto con gli ultimi {0}.', d.confronto.giorni)));
+      c.appendChild(tabellaConfronto(d));
+    }
+    if (d.ritorni.length) {
+      c = carta('marmo', dt('Chi torna dopo il silenzio'));
+      d.ritorni.slice(0, 5).forEach((x) => {
+        const box = el('div', 'volta');
+        box.appendChild(el('strong', null, dt('{0} giorni di silenzio, poi {1}', x.giorni, x.autore)));
+        box.appendChild(el('span', 'quando', Dossier.data(x.quando)));
+        if (x.testo) box.appendChild(el('p', 'detto', x.testo.length > 240 ? x.testo.slice(0, 240) + '…' : x.testo));
+        c.appendChild(box);
+      });
+    }
+    if (d.frasi.length) {
+      c = carta('porpora', dt('La frase di sempre'));
+      d.frasi.forEach((f) => { const box = el('div', 'volta'); box.appendChild(el('p', 'detto', f.testo)); box.appendChild(el('span', 'quando', dt('{0} · {1} volte', f.autore, Dossier.num(f.volte)))); c.appendChild(box); });
+    }
+    if (d.maratona) {
+      c = carta('oro', dt('La vostra maratona'));
+      c.appendChild(el('p', 'grande', nf.format(d.maratona.messaggi)));
+      c.appendChild(el('p', 'nota', dt('messaggi di fila in {0}', Pizia.durata(d.maratona.ms)) + ' · ' + Dossier.data(d.maratona.inizio)));
+    }
+    c = carta('ulivo', dt('Il dossier completo'));
+    c.appendChild(bottone('bottone', dt('Stampa o salva in PDF'), () => stampa(r)));
+    let acquisto = null; try { acquisto = localStorage.getItem(CHIAVE_ACQUISTO); } catch (e) { /* senza memoria */ }
+    if (acquisto) {
+      const link = 'https://polyglottentacle.github.io/cassandra-premium/?pagato=' + acquisto, esito = el('p', 'nota', dt('Tienilo per te: apre il dossier a chi lo usa.'));
+      c.appendChild(bottone('piano', dt('Copia il link per gli altri tuoi dispositivi'), async () => { try { await navigator.clipboard.writeText(link); esito.textContent = t('Link copiato: incollalo in un messaggio.').split(':')[0] + '. ' + dt('Tienilo per te: apre il dossier a chi lo usa.'); } catch (e) { window.prompt('Link:', link); } }));
+      c.appendChild(esito);
+    }
+  }
+  // La stampa: copertina, giudizio e tutte le carte del dossier, una sotto l'altra.
+  function stampa(r) {
+    const vecchio = $('stampa'); if (vecchio) vecchio.remove();
+    const foglio = el('div'); foglio.id = 'stampa';
+    const v = Pizia.verdetto(r.st, r.etichetta);
+    foglio.appendChild(el('p', null, 'Cassandra · ' + dt('Dossier')));
+    foglio.appendChild(el('h1', 'serif', $('titolo').textContent));
+    foglio.appendChild(el('p', null, $('periodo').textContent));
+    foglio.appendChild(el('p', 'grande', v.punti + '/100 · ' + v.titolo));
+    Array.from($('carte').children).filter((c) => c.dataset.pagina === 'dossier' && !c.classList.contains('locandina') && !c.querySelector('button')).forEach((c) => { const q = c.cloneNode(true); q.hidden = false; foglio.appendChild(q); });
+    foglio.appendChild(el('p', null, dt('Un gioco, non una sentenza')));
+    document.body.appendChild(foglio);
+    window.print();
+  }
+  $('esempio').onclick = () => {
+    const lettura = Pizia.leggi(Dossier.esempio(lingua));
+    const r = { id: 'esempio', etichetta: 'Coppia', salvato: Date.now(), st: Pizia.statistiche(lettura), esempio: true };
+    letturaAperta = { id: r.id, lettura: lettura, md: null };
+    mostra(r);
+  };
 
   // La giostra del martello: le chat finiscono nella macchina, il peso sale fino al giudizio.
   function scena() {
@@ -256,7 +550,7 @@
       bottone.disabled = false;
       bottone.textContent = t('Rifai la martellata');
       if (!rivelato) { rivelato = true; rivela(); }
-      conta('uso');
+      if (!r.esempio) conta('uso'); // la chat d'esempio non è un uso vero
     }
     bottone.onclick = async () => {
       bottone.disabled = true;
@@ -366,8 +660,8 @@
       if (libero) { const b = el('button', 'piano', t('Mostra altre {0}', Math.min(60, trovate.length - viste))); b.type = 'button'; b.onclick = altre; frasi.appendChild(b); return; }
       const box = el('div', 'premium');
       box.appendChild(el('strong', null, t('Hai letto {0} frasi su {1}.', viste, nf.format(trovate.length))));
-      const paga = el('a', 'bottone', t('Sblocca tutte le frasi · {0}', lingua === 'en' ? '€2.99' : PREMIUM.prezzo));
-      paga.href = PREMIUM.link; paga.id = 'sblocca';
+      const paga = bottonePaga(dt('Sblocca il dossier · {0}', prezzo()));
+      paga.id = 'sblocca';
       box.appendChild(paga);
       box.appendChild(el('span', 'perche', t('Si paga una volta sola. La chat resta sul tuo dispositivo: chi incassa non riceve nessun messaggio.')));
       frasi.appendChild(box);
@@ -587,6 +881,7 @@
     const st = r.st;
     const autori = st.autori.slice(0, MAX_NOMI);
     $('carte').textContent = '';
+    $('avviso').textContent = '';
 
     const tit = $('titolo');
     tit.textContent = '';
@@ -607,11 +902,14 @@
       et.appendChild(b);
     });
 
+    $('notaEsempio').hidden = !r.esempio;
+
     // pagina 1 · il giudizio
     pagina = 'giudizio';
     giostra(r);
     lente(r, autori);
     let c;
+    if (dossierDi(r)) cartaFilm(r);
     const segni = Pizia.segnali(st);
     if (segni.length) {
       c = carta('marmo', t('Segnali'));
@@ -777,6 +1075,9 @@
     pagina = 'chiedi';
     chiedi(r);
 
+    // pagina 6 · il dossier
+    paginaDossier(r);
+
     $('casa').hidden = true;
     $('responso').hidden = false;
     mostraPagina(nuova ? 'giudizio' : paginaVista);
@@ -784,6 +1085,7 @@
   }
 
   function salva(r) {
+    if (r.esempio) return; // l'esempio non finisce tra i responsi
     const st = Object.assign({}, r.st);
     if (st.primo) st.primo = { quando: st.primo.quando, autore: st.primo.autore, testo: '', tipo: st.primo.tipo }; // il testo non si conserva
     st.autori = st.autori.map((a) => Object.assign({}, a, { paroleTop: [] })); // nemmeno le parole più usate
@@ -839,6 +1141,7 @@
       const st = Pizia.statistiche(lettura);
       if (!st.totale) throw new Error(t('Qui dentro non trovo messaggi di WhatsApp. Serve il file creato con «Esporta chat».'));
       const r = { id: Date.now().toString(36), etichetta: null, salvato: Date.now(), st: st };
+      conta('file');
       letturaAperta = { id: r.id, lettura: lettura, md: null }; // solo in memoria, finché la pagina resta aperta
       salva(r);
       mostra(r);
@@ -925,9 +1228,9 @@
   // manda l'indirizzo dell'app a qualcuno: parte solo il link, mai la chat
   $('manda').onclick = async () => {
     conta('condiviso');
-    const indirizzo = 'https://polyglottentacle.github.io/cassandra-premium/';
+    const indirizzo = 'https://polyglottentacle.github.io/cassandra-premium/?da=amico';
     if (navigator.share) {
-      try { await navigator.share({ title: 'Cassandra', text: t('Analizza le tue chat di WhatsApp: gratis, e la chat resta sul tuo telefono.'), url: indirizzo }); return; }
+      try { await navigator.share({ title: 'Cassandra', text: t('Dice la verità sulle tue chat'), url: indirizzo }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(indirizzo); $('avvisoCasa').textContent = t('Link copiato: incollalo in un messaggio.'); }

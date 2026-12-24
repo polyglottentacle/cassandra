@@ -1,6 +1,6 @@
 /* Pizia · tiene l'app in memoria così funziona anche senza rete.
    Serve solo i file dell'app: nessuna richiesta verso l'esterno. */
-const VERSIONE = 'premium-1';
+const VERSIONE = 'premium-2';
 const FILE = ['./', 'index.html', 'pizia.js', 'manifest.webmanifest', 'icona.svg', 'icona-180.png', 'icona-512.png', 'privacy.html', 'terms.html'];
 
 self.addEventListener('install', (e) => {
