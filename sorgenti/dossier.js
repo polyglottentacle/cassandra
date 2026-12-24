@@ -55,7 +55,10 @@
     ['Dossier', 'Dossier', 'Dossier', 'Dosier', 'Dossiê', 'Dossier', 'Dossier'],
     ['Il dossier completo', 'The full dossier', 'Het volledige dossier', 'El dosier completo', 'O dossiê completo', 'Le dossier complet', 'Das ganze Dossier'],
     ['In questa chat ho trovato:', 'In this chat I found:', 'In deze chat vond ik:', 'En este chat he encontrado:', 'Nesta conversa encontrei:', 'Dans cette discussion, j\'ai trouvé :', 'In diesem Chat habe ich gefunden:'],
-    ['un film di {0} scene, da salvare', 'a film of {0} scenes to save', 'een film van {0} scènes om te bewaren', 'una película de {0} escenas para guardar', 'um filme de {0} cenas para salvar', 'un film de {0} scènes à enregistrer', 'einen Film mit {0} Szenen zum Speichern'],
+    ['un film di {0} scene con la vostra musica, da salvare', 'a film of {0} scenes with your own music, to save', 'een film van {0} scènes met jullie eigen muziek, om te bewaren', 'una película de {0} escenas con vuestra música, para guardar', 'um filme de {0} cenas com a música de vocês, para salvar', 'un film de {0} scènes avec votre musique, à enregistrer', 'einen Film mit {0} Szenen und eurer Musik, zum Speichern'],
+    ['La musica nasce dalla vostra chat: ogni nota della melodia è un messaggio. Chi scrive sceglie lo strumento, la lunghezza sceglie la nota.', 'The music comes from your chat: every note of the melody is a message. The writer picks the instrument, the length picks the note.', 'De muziek komt uit jullie chat: elke noot van de melodie is een bericht. Wie schrijft kiest het instrument, de lengte kiest de noot.', 'La música nace de vuestro chat: cada nota de la melodía es un mensaje. Quien escribe elige el instrumento, la longitud elige la nota.', 'A música nasce da conversa de vocês: cada nota da melodia é uma mensagem. Quem escreve escolhe o instrumento, o tamanho escolhe a nota.', 'La musique naît de votre discussion : chaque note de la mélodie est un message. Qui écrit choisit l\'instrument, la longueur choisit la note.', 'Die Musik entsteht aus eurem Chat: Jede Note der Melodie ist eine Nachricht. Wer schreibt, wählt das Instrument, die Länge wählt den Ton.'],
+    ['Spegni la musica', 'Turn music off', 'Muziek uit', 'Apagar la música', 'Desligar a música', 'Couper la musique', 'Musik aus'],
+    ['Accendi la musica', 'Turn music on', 'Muziek aan', 'Encender la música', 'Ligar a música', 'Activer la musique', 'Musik an'],
     ['{0} prime volte, con data e frase', '{0} first times, with date and message', '{0} eerste keren, met datum en zin', '{0} primeras veces, con fecha y frase', '{0} primeiras vezes, com data e frase', '{0} premières fois, avec date et phrase', '{0} erste Male, mit Datum und Satz'],
     ['il confronto tra ieri e oggi', 'the comparison between then and now', 'de vergelijking tussen toen en nu', 'la comparación entre ayer y hoy', 'a comparação entre antes e agora', 'la comparaison entre hier et aujourd\'hui', 'den Vergleich zwischen damals und heute'],
     ['{0} ritorni dopo il silenzio', '{0} comebacks after silence', '{0} keer terug na stilte', '{0} regresos tras el silencio', '{0} retornos depois do silêncio', '{0} retours après le silence', '{0} Rückkehren nach der Stille'],
@@ -147,6 +150,46 @@
     if (prima.totale < 20 || adesso.totale < 20) return null;
     return { giorni: giorni, prima: prima, adesso: adesso };
   }
+  // ---- la musica: 64 messaggi presi lungo tutta la chat diventano 64 note ----
+  function noteDi(m, st) {
+    const scritti = m.filter((x) => x.tipo === 'testo'), da = scritti.length ? scritti : m, primo = st.autori[0] && st.autori[0].nome, note = [];
+    for (let i = 0; i < 64 && da.length; i++) {
+      const x = da[Math.floor(i * da.length / 64)], n = (x.testo || '').length;
+      note.push([x.autore === primo ? 0 : 1, n % 8]); // il numero di lettere sceglie la nota della scala
+    }
+    return note;
+  }
+  const BATTUTA = 1.7; // secondi: nel video una scena dura 2 battute, nel film sullo schermo 3
+  /** Compone il sottofondo: 16 battute che si ripetono senza stacco. Ritorna i campioni, da -1 a 1. */
+  function musica(d, punti, hz) {
+    const N = Math.round(16 * BATTUTA * hz), out = new Float32Array(N), PI2 = Math.PI * 2;
+    const somma = d.note.reduce((s, x, i) => (s * 31 + x[0] * 8 + x[1] + i) % 9973, 7), base = 48 + somma % 7; // ogni chat ha la sua tonalità
+    const lieta = punti >= 45, scala = lieta ? [0, 2, 4, 7, 9] : [0, 3, 5, 7, 10];
+    const giro = (punti >= 70 ? [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]] : lieta ? [[9, 12, 16], [5, 9, 12], [0, 4, 7], [7, 11, 14]] : [[0, 3, 7], [8, 12, 15], [3, 7, 10], [10, 14, 17]]);
+    const f = (n) => 440 * Math.pow(2, (n - 69) / 12);
+    // le code che superano la fine rientrano dall'inizio: così il giro non si sente
+    const suona = (t, dura, forza, onda) => { const i0 = Math.round(t * hz), k = Math.round(dura * hz); for (let i = 0; i < k; i++) out[(i0 + i) % N] += onda(i / hz, i / k) * forza; };
+    for (let b = 0; b < 16; b++) {
+      const t = b * BATTUTA, acc = giro[b % 4];
+      acc.forEach((n, j) => { const w = f(base + 12 + n) * PI2, w2 = w * 1.004; suona(t, BATTUTA * 1.35, .055, (x, q) => (Math.sin(w * x) + Math.sin(w2 * x) + .25 * Math.sin(2 * w * x)) * Math.sin(Math.PI * Math.min(1, q)) * (j ? 1 : .8)); });
+      const wb = f(base - 12 + acc[0] % 12) * PI2;
+      [0, .5].forEach((q) => suona(t + q * BATTUTA, BATTUTA * .48, .2, (x) => (Math.sin(wb * x) + .3 * Math.sin(2 * wb * x)) * Math.min(1, x / .012) * Math.exp(-3.2 * x)));
+      if (b >= 4) { // il battito arriva dopo la prima frase
+        [0, .5].forEach((q) => suona(t + q * BATTUTA, .22, .3, (x) => Math.sin(PI2 * (48 * x + 3 * (1 - Math.exp(-30 * x)))) * Math.exp(-16 * x) * Math.min(1, x / .003)));
+        let r = 1 + b; [.25, .75].forEach((q) => suona(t + q * BATTUTA, .07, .035, (x) => { r = (r * 16807) % 2147483647; return (r / 1073741823 - 1) * Math.exp(-60 * x); }));
+      }
+      [0, .375, .5, .75].forEach((q, j) => { // quattro messaggi per battuta
+        const x0 = d.note[(b * 4 + j) % (d.note.length || 1)]; if (!x0) return;
+        const acuto = !x0[0], grado = x0[1], nota = base + (acuto ? 24 : 12) + scala[grado % 5] + 12 * Math.floor(grado / 5), w = f(nota) * PI2;
+        suona(t + q * BATTUTA, 1.3, acuto ? .13 : .16, acuto
+          ? (x) => (Math.sin(w * x) + .35 * Math.sin(3 * w * x) * Math.exp(-9 * x)) * Math.min(1, x / .004) * Math.exp(-3.6 * x) // carillon
+          : (x) => (Math.sin(w * x) + .5 * Math.sin(2 * w * x) * Math.exp(-5 * x) + .2 * Math.sin(4 * w * x) * Math.exp(-12 * x)) * Math.min(1, x / .006) * Math.exp(-4.2 * x)); // corda pizzicata
+      });
+    }
+    let picco = 0; for (let i = 0; i < N; i++) { out[i] = Math.tanh(out[i] * 1.2); picco = Math.max(picco, Math.abs(out[i])); }
+    if (picco) for (let i = 0; i < N; i++) out[i] *= .8 / picco;
+    return out;
+  }
   /** Il dossier di una chat. Tutto in memoria: chi lo chiama non deve salvarlo. */
   function calcola(lettura, st) {
     const m = lettura.messaggi.filter((x) => x.tipo !== 'sistema' && x.autore);
@@ -154,6 +197,7 @@
     return {
       prime: prime, ritorni: ritorni(m), maratona: maratona(m), confronto: confronto(m),
       frasi: st.autori.slice(0, 2).map((a) => fraseFissa(m, a.nome)).filter(Boolean),
+      note: noteDi(m, st),
       pagine: Math.round(st.autori.reduce((s, a) => s + a.parole, 0) / 250),
       corta: st.totale < 100
     };
@@ -340,5 +384,5 @@
     return righe.join('\n');
   }
 
-  return { t: t, lingua: (l) => { lingua = DIZ[l] ? l : 'en'; }, calcola: calcola, righeConfronto: righeConfronto, scene: scene, disegna: disegna, esempio: esempio, data: data, num: num, FRASI: FRASI, LARGO: W, ALTO: H };
+  return { t: t, lingua: (l) => { lingua = DIZ[l] ? l : 'en'; }, calcola: calcola, musica: musica, BATTUTA: BATTUTA, righeConfronto: righeConfronto, scene: scene, disegna: disegna, esempio: esempio, data: data, num: num, FRASI: FRASI, LARGO: W, ALTO: H };
 });

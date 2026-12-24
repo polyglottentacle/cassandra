@@ -180,7 +180,7 @@
   .premium .bottone { text-decoration: none; }
   .premium .perche { font-size: 12.5px; color: var(--velo); }
   .fasciaEsempio { background: var(--oro); border-radius: 18px; padding: 10px 16px; margin: 0 0 14px; font-weight: 700; font-size: 14px; }
-  .locandina .intro { margin: 0 0 14px; }
+  .locandina .intro { margin: 0 0 14px; } .locandina .nota { color: #fff; margin: 0 0 14px; }
   .fila { display: flex; justify-content: center; gap: 10px; min-height: 150px; margin-bottom: 12px; }
   .fila canvas { width: 30%; max-width: 124px; aspect-ratio: 9/16; border-radius: 14px; box-shadow: 0 10px 24px #10233a55; }
   .fila canvas:first-child { transform: rotate(-4deg); } .fila canvas:last-child { transform: rotate(4deg); }
@@ -200,7 +200,7 @@
   .film[open] { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .film .testa { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 520px; flex: none; }
   .film .barre { flex: 1; display: flex; gap: 4px; } .film .barre i { flex: 1; height: 5px; border-radius: 3px; background: #ffffff40; overflow: hidden; } .film .barre b { display: block; height: 100%; width: 0; background: #fff; }
-  .film .icona { width: 48px; padding: 0; background: none; color: #fff; font-size: 24px; font-weight: 800; } .film .icona + .icona { font-size: 32px; }
+  .film .icona { width: 48px; padding: 0; background: none; color: #fff; font-size: 24px; font-weight: 800; } .film .icona:last-child { font-size: 32px; } .film .nota-musica { display: grid; place-items: center; width: 44px; } .film .nota-musica[hidden] { display: none; } .nota-musica .muta, .nota-musica.spenta .onde { display: none; } .nota-musica.spenta .muta { display: inline; }
   .film .palco { position: relative; flex: 1 1 0; min-height: 0; aspect-ratio: 9/16; max-width: 100%; }
   .film canvas { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 22px; }
   .film .lato { position: absolute; top: 0; bottom: 0; width: 35%; background: none; border-radius: 22px; padding: 0; } .film .lato.sx { left: 0; } .film .lato.dx { right: 0; width: 65%; }
@@ -2219,7 +2219,10 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     ['Dossier', 'Dossier', 'Dossier', 'Dosier', 'Dossiê', 'Dossier', 'Dossier'],
     ['Il dossier completo', 'The full dossier', 'Het volledige dossier', 'El dosier completo', 'O dossiê completo', 'Le dossier complet', 'Das ganze Dossier'],
     ['In questa chat ho trovato:', 'In this chat I found:', 'In deze chat vond ik:', 'En este chat he encontrado:', 'Nesta conversa encontrei:', 'Dans cette discussion, j\'ai trouvé :', 'In diesem Chat habe ich gefunden:'],
-    ['un film di {0} scene, da salvare', 'a film of {0} scenes to save', 'een film van {0} scènes om te bewaren', 'una película de {0} escenas para guardar', 'um filme de {0} cenas para salvar', 'un film de {0} scènes à enregistrer', 'einen Film mit {0} Szenen zum Speichern'],
+    ['un film di {0} scene con la vostra musica, da salvare', 'a film of {0} scenes with your own music, to save', 'een film van {0} scènes met jullie eigen muziek, om te bewaren', 'una película de {0} escenas con vuestra música, para guardar', 'um filme de {0} cenas com a música de vocês, para salvar', 'un film de {0} scènes avec votre musique, à enregistrer', 'einen Film mit {0} Szenen und eurer Musik, zum Speichern'],
+    ['La musica nasce dalla vostra chat: ogni nota della melodia è un messaggio. Chi scrive sceglie lo strumento, la lunghezza sceglie la nota.', 'The music comes from your chat: every note of the melody is a message. The writer picks the instrument, the length picks the note.', 'De muziek komt uit jullie chat: elke noot van de melodie is een bericht. Wie schrijft kiest het instrument, de lengte kiest de noot.', 'La música nace de vuestro chat: cada nota de la melodía es un mensaje. Quien escribe elige el instrumento, la longitud elige la nota.', 'A música nasce da conversa de vocês: cada nota da melodia é uma mensagem. Quem escreve escolhe o instrumento, o tamanho escolhe a nota.', 'La musique naît de votre discussion : chaque note de la mélodie est un message. Qui écrit choisit l\'instrument, la longueur choisit la note.', 'Die Musik entsteht aus eurem Chat: Jede Note der Melodie ist eine Nachricht. Wer schreibt, wählt das Instrument, die Länge wählt den Ton.'],
+    ['Spegni la musica', 'Turn music off', 'Muziek uit', 'Apagar la música', 'Desligar a música', 'Couper la musique', 'Musik aus'],
+    ['Accendi la musica', 'Turn music on', 'Muziek aan', 'Encender la música', 'Ligar a música', 'Activer la musique', 'Musik an'],
     ['{0} prime volte, con data e frase', '{0} first times, with date and message', '{0} eerste keren, met datum en zin', '{0} primeras veces, con fecha y frase', '{0} primeiras vezes, com data e frase', '{0} premières fois, avec date et phrase', '{0} erste Male, mit Datum und Satz'],
     ['il confronto tra ieri e oggi', 'the comparison between then and now', 'de vergelijking tussen toen en nu', 'la comparación entre ayer y hoy', 'a comparação entre antes e agora', 'la comparaison entre hier et aujourd\'hui', 'den Vergleich zwischen damals und heute'],
     ['{0} ritorni dopo il silenzio', '{0} comebacks after silence', '{0} keer terug na stilte', '{0} regresos tras el silencio', '{0} retornos depois do silêncio', '{0} retours après le silence', '{0} Rückkehren nach der Stille'],
@@ -2311,6 +2314,46 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     if (prima.totale < 20 || adesso.totale < 20) return null;
     return { giorni: giorni, prima: prima, adesso: adesso };
   }
+  // ---- la musica: 64 messaggi presi lungo tutta la chat diventano 64 note ----
+  function noteDi(m, st) {
+    const scritti = m.filter((x) => x.tipo === 'testo'), da = scritti.length ? scritti : m, primo = st.autori[0] && st.autori[0].nome, note = [];
+    for (let i = 0; i < 64 && da.length; i++) {
+      const x = da[Math.floor(i * da.length / 64)], n = (x.testo || '').length;
+      note.push([x.autore === primo ? 0 : 1, n % 8]); // il numero di lettere sceglie la nota della scala
+    }
+    return note;
+  }
+  const BATTUTA = 1.7; // secondi: nel video una scena dura 2 battute, nel film sullo schermo 3
+  /** Compone il sottofondo: 16 battute che si ripetono senza stacco. Ritorna i campioni, da -1 a 1. */
+  function musica(d, punti, hz) {
+    const N = Math.round(16 * BATTUTA * hz), out = new Float32Array(N), PI2 = Math.PI * 2;
+    const somma = d.note.reduce((s, x, i) => (s * 31 + x[0] * 8 + x[1] + i) % 9973, 7), base = 48 + somma % 7; // ogni chat ha la sua tonalità
+    const lieta = punti >= 45, scala = lieta ? [0, 2, 4, 7, 9] : [0, 3, 5, 7, 10];
+    const giro = (punti >= 70 ? [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]] : lieta ? [[9, 12, 16], [5, 9, 12], [0, 4, 7], [7, 11, 14]] : [[0, 3, 7], [8, 12, 15], [3, 7, 10], [10, 14, 17]]);
+    const f = (n) => 440 * Math.pow(2, (n - 69) / 12);
+    // le code che superano la fine rientrano dall'inizio: così il giro non si sente
+    const suona = (t, dura, forza, onda) => { const i0 = Math.round(t * hz), k = Math.round(dura * hz); for (let i = 0; i < k; i++) out[(i0 + i) % N] += onda(i / hz, i / k) * forza; };
+    for (let b = 0; b < 16; b++) {
+      const t = b * BATTUTA, acc = giro[b % 4];
+      acc.forEach((n, j) => { const w = f(base + 12 + n) * PI2, w2 = w * 1.004; suona(t, BATTUTA * 1.35, .055, (x, q) => (Math.sin(w * x) + Math.sin(w2 * x) + .25 * Math.sin(2 * w * x)) * Math.sin(Math.PI * Math.min(1, q)) * (j ? 1 : .8)); });
+      const wb = f(base - 12 + acc[0] % 12) * PI2;
+      [0, .5].forEach((q) => suona(t + q * BATTUTA, BATTUTA * .48, .2, (x) => (Math.sin(wb * x) + .3 * Math.sin(2 * wb * x)) * Math.min(1, x / .012) * Math.exp(-3.2 * x)));
+      if (b >= 4) { // il battito arriva dopo la prima frase
+        [0, .5].forEach((q) => suona(t + q * BATTUTA, .22, .3, (x) => Math.sin(PI2 * (48 * x + 3 * (1 - Math.exp(-30 * x)))) * Math.exp(-16 * x) * Math.min(1, x / .003)));
+        let r = 1 + b; [.25, .75].forEach((q) => suona(t + q * BATTUTA, .07, .035, (x) => { r = (r * 16807) % 2147483647; return (r / 1073741823 - 1) * Math.exp(-60 * x); }));
+      }
+      [0, .375, .5, .75].forEach((q, j) => { // quattro messaggi per battuta
+        const x0 = d.note[(b * 4 + j) % (d.note.length || 1)]; if (!x0) return;
+        const acuto = !x0[0], grado = x0[1], nota = base + (acuto ? 24 : 12) + scala[grado % 5] + 12 * Math.floor(grado / 5), w = f(nota) * PI2;
+        suona(t + q * BATTUTA, 1.3, acuto ? .13 : .16, acuto
+          ? (x) => (Math.sin(w * x) + .35 * Math.sin(3 * w * x) * Math.exp(-9 * x)) * Math.min(1, x / .004) * Math.exp(-3.6 * x) // carillon
+          : (x) => (Math.sin(w * x) + .5 * Math.sin(2 * w * x) * Math.exp(-5 * x) + .2 * Math.sin(4 * w * x) * Math.exp(-12 * x)) * Math.min(1, x / .006) * Math.exp(-4.2 * x)); // corda pizzicata
+      });
+    }
+    let picco = 0; for (let i = 0; i < N; i++) { out[i] = Math.tanh(out[i] * 1.2); picco = Math.max(picco, Math.abs(out[i])); }
+    if (picco) for (let i = 0; i < N; i++) out[i] *= .8 / picco;
+    return out;
+  }
   /** Il dossier di una chat. Tutto in memoria: chi lo chiama non deve salvarlo. */
   function calcola(lettura, st) {
     const m = lettura.messaggi.filter((x) => x.tipo !== 'sistema' && x.autore);
@@ -2318,6 +2361,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     return {
       prime: prime, ritorni: ritorni(m), maratona: maratona(m), confronto: confronto(m),
       frasi: st.autori.slice(0, 2).map((a) => fraseFissa(m, a.nome)).filter(Boolean),
+      note: noteDi(m, st),
       pagine: Math.round(st.autori.reduce((s, a) => s + a.parole, 0) / 250),
       corta: st.totale < 100
     };
@@ -2504,7 +2548,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     return righe.join('\n');
   }
 
-  return { t: t, lingua: (l) => { lingua = DIZ[l] ? l : 'en'; }, calcola: calcola, righeConfronto: righeConfronto, scene: scene, disegna: disegna, esempio: esempio, data: data, num: num, FRASI: FRASI, LARGO: W, ALTO: H };
+  return { t: t, lingua: (l) => { lingua = DIZ[l] ? l : 'en'; }, calcola: calcola, musica: musica, BATTUTA: BATTUTA, righeConfronto: righeConfronto, scene: scene, disegna: disegna, esempio: esempio, data: data, num: num, FRASI: FRASI, LARGO: W, ALTO: H };
 });
 /*DOSSIER-FINE*/</script>
 <script>/*APP-INIZIO*/
@@ -2794,7 +2838,24 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   }
 
+  // ---- la musica del film ----
+  let audio = null, musicaSpenta = false;
+  function accendiAudio() { // va chiamata dentro il tocco, altrimenti il telefono la blocca
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return null;
+    try { if (!audio) audio = new A(); audio.resume(); return audio; } catch (e) { return null; }
+  }
+  function sottofondo(r, uscita) {
+    const d = dossierDi(r), hz = 32000;
+    if (!d.suono) { const x = Dossier.musica(d, Pizia.verdetto(r.st, r.etichetta).punti, hz); d.suono = audio.createBuffer(1, x.length, hz); d.suono.getChannelData(0).set(x); }
+    const fonte = audio.createBufferSource(), volume = audio.createGain();
+    fonte.buffer = d.suono; fonte.loop = true; volume.gain.value = 0;
+    fonte.connect(volume); volume.connect(uscita); fonte.start();
+    return { volume: (v, tempo) => { const g = volume.gain, ora = audio.currentTime; g.cancelScheduledValues(ora); g.setValueAtTime(g.value, ora); g.linearRampToValueAtTime(v, ora + tempo); }, ferma: () => { try { fonte.stop(); } catch (e) { /* già ferma */ } volume.disconnect(); } };
+  }
+
   async function apriFilm(r) {
+    accendiAudio();
     const tutte = sceneDi(r), libero = sbloccato(), scene = libero ? tutte : tutte.slice(0, PREMIUM.gratis);
     const fig = await caricaFigure();
     const fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2805,7 +2866,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     tela.width = 720; tela.height = 1280; tela.setAttribute('role', 'img');
     const g = tela.getContext('2d'); g.scale(720 / Dossier.LARGO, 720 / Dossier.LARGO);
     const segni = scene.concat(libero ? [] : [null]).map(() => { const i = el('i'), d = el('b'); i.appendChild(d); barre.appendChild(i); return d; });
-    const DURA = 5200, ARRIVO = 2600; // ogni scena si compone in 2,6 s e resta ferma il resto
+    const DURA = Dossier.BATTUTA * 3000, ARRIVO = 2600; // ogni scena si compone in 2,6 s e resta ferma il resto
     let ora = 0, inizio = 0, passato = 0, pausa = fermo, vivo = true, registra = false;
     const muro = el('div', 'muro'); muro.hidden = true;
     if (!libero) {
@@ -2821,7 +2882,18 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     }
     const chiudi = bottone('icona', '×', () => film.close()); chiudi.setAttribute('aria-label', dt('Chiudi il film'));
     const ferma = bottone('icona', fermo ? '▶' : 'II', () => { pausa = !pausa; aggiornaPausa(); }); ferma.hidden = fermo;
-    function aggiornaPausa() { ferma.textContent = pausa ? '▶' : 'II'; ferma.setAttribute('aria-label', dt(pausa ? 'Riprendi' : 'Pausa')); inizio = performance.now() - passato; }
+    let musica = null; try { if (audio) musica = sottofondo(r, audio.destination); } catch (e) { /* il film va anche muto */ }
+    const nota = el('button', 'icona nota-musica'); nota.type = 'button'; nota.hidden = !musica;
+    nota.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muta" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>';
+    function aggiornaMusica() {
+      const suona = musica && !musicaSpenta && !registra && (!pausa || fermo);
+      if (musica) musica.volume(suona ? .55 : 0, .35);
+      nota.classList.toggle('spenta', musicaSpenta); nota.setAttribute('aria-label', dt(musicaSpenta ? 'Accendi la musica' : 'Spegni la musica'));
+    }
+    nota.onclick = () => { musicaSpenta = !musicaSpenta; accendiAudio(); aggiornaMusica(); };
+    const nascosta = () => { if (!audio) return; if (document.hidden) audio.suspend(); else audio.resume(); };
+    document.addEventListener('visibilitychange', nascosta);
+    function aggiornaPausa() { aggiornaMusica(); ferma.textContent = pausa ? '▶' : 'II'; ferma.setAttribute('aria-label', dt(pausa ? 'Riprendi' : 'Pausa')); inizio = performance.now() - passato; }
     const indietro = bottone('lato sx', '', () => vai(ora - 1)), avanti = bottone('lato dx', '', () => vai(ora + 1));
     indietro.setAttribute('aria-label', dt('Scena precedente')); avanti.setAttribute('aria-label', dt('Scena successiva'));
     const salvaScena = bottone('piano', dt('Salva la scena'), () => {
@@ -2829,16 +2901,16 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
       Dossier.disegna(grande.getContext('2d'), scene[ora], 1, fig);
       grande.toBlob((b) => { if (b) consegnaFile(b, 'cassandra-' + (ora + 1) + '.png'); }, 'image/png');
     });
-    const formato = libero && window.MediaRecorder && tela.captureStream && ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((x) => MediaRecorder.isTypeSupported(x));
+    const formato = libero && window.MediaRecorder && tela.captureStream && ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1.42E01F,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9', 'video/webm'].find((x) => MediaRecorder.isTypeSupported(x));
     const stato = el('p', 'stato'); stato.setAttribute('role', 'status');
     let pronto = null;
     const salvaVideo = bottone('bottone', dt('Salva il video'), async () => {
       if (pronto) return consegnaFile(pronto, 'cassandra.' + (/mp4/.test(pronto.type) ? 'mp4' : 'webm'));
-      registra = true; salvaVideo.disabled = salvaScena.disabled = true; muro.hidden = true;
-      try { pronto = await registraFilm(scene, fig, formato, tela, g, (x) => { stato.textContent = dt('Preparo il video: {0}%. Tieni aperta questa pagina.', Math.round(x * 100)); }, () => vivo); stato.textContent = pronto ? dt('Il video è pronto') : ''; }
+      accendiAudio(); registra = true; aggiornaMusica(); salvaVideo.disabled = salvaScena.disabled = true; muro.hidden = true;
+      try { pronto = await registraFilm(r, scene, fig, formato, tela, g, (x) => { stato.textContent = dt('Preparo il video: {0}%. Tieni aperta questa pagina.', Math.round(x * 100)); }, () => vivo); stato.textContent = pronto ? dt('Il video è pronto') : ''; }
       catch (e) { stato.textContent = dt('Il video non è riuscito. Puoi salvare le scene una per una.'); }
       registra = false; salvaVideo.disabled = salvaScena.disabled = false;
-      if (vivo) vai(0);
+      if (vivo) { vai(0); aggiornaPausa(); }
     });
     salvaVideo.hidden = !formato;
     function vai(n) {
@@ -2862,9 +2934,9 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
       requestAnimationFrame(giro);
     }
     film.onkeydown = (e) => { if (e.key === 'ArrowRight') vai(ora + 1); else if (e.key === 'ArrowLeft') vai(ora - 1); };
-    film.onclose = () => { vivo = false; film.remove(); if (tornaA && tornaA.focus) tornaA.focus(); };
+    film.onclose = () => { vivo = false; document.removeEventListener('visibilitychange', nascosta); if (musica) { musica.volume(0, .25); setTimeout(musica.ferma, 300); } film.remove(); if (tornaA && tornaA.focus) tornaA.focus(); };
     palco.append(tela, indietro, avanti, muro);
-    const testa = el('div', 'testa'); testa.append(barre, ferma, chiudi);
+    const testa = el('div', 'testa'); testa.append(barre, nota, ferma, chiudi);
     const tasti = el('div', 'tasti'); tasti.append(salvaScena, salvaVideo);
     sotto.append(tasti, stato, el('p', 'nota', dt('Le scene contengono nomi e frasi della chat: chiedi il permesso prima di pubblicarle.')));
     film.append(testa, palco, sotto);
@@ -2872,22 +2944,30 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     aggiornaPausa(); film.showModal(); vai(0); giro();
   }
   // Il film diventa un video in tempo reale, sul dispositivo: 3,4 secondi a scena.
-  function registraFilm(scene, fig, formato, tela, g, avanza, vivo) {
+  function registraFilm(r, scene, fig, formato, tela, g, avanza, vivo) {
     return new Promise((ok, no) => {
-      const flusso = tela.captureStream(30), pezzi = [], reg = new MediaRecorder(flusso, { mimeType: formato, videoBitsPerSecond: 5000000 });
-      const PASSO = 3400, tutto = PASSO * scene.length;
+      const flusso = tela.captureStream(30);
+      let presa = null, musica = null;
+      try { if (audio) { presa = audio.createMediaStreamDestination(); musica = sottofondo(r, presa); presa.stream.getAudioTracks().forEach((x) => flusso.addTrack(x)); } } catch (e) { /* video senza musica */ }
+      const attesa = () => { if (reg.state === 'recording' && document.hidden) reg.pause(); else if (reg.state === 'paused' && !document.hidden) reg.resume(); };
+      document.addEventListener('visibilitychange', attesa);
+      const pezzi = [], reg = new MediaRecorder(flusso, { mimeType: formato, videoBitsPerSecond: 5000000 });
+      const PASSO = Dossier.BATTUTA * 2000, tutto = PASSO * scene.length;
       let annullato = false;
       reg.ondataavailable = (e) => { if (e.data.size) pezzi.push(e.data); };
       reg.onerror = (e) => no(e.error || e);
-      reg.onstop = () => { flusso.getTracks().forEach((x) => x.stop()); if (annullato) ok(null); else if (!pezzi.length) no(new Error('vuoto')); else ok(new Blob(pezzi, { type: formato.split(';')[0] })); };
+      reg.onstop = () => { document.removeEventListener('visibilitychange', attesa); if (musica) musica.ferma(); flusso.getTracks().forEach((x) => x.stop()); if (annullato) ok(null); else if (!pezzi.length) no(new Error('vuoto')); else ok(new Blob(pezzi, { type: formato.split(';')[0] })); };
       Dossier.disegna(g, scene[0], 0, fig);
       reg.start(1000);
+      if (musica) musica.volume(.9, .3);
+      let sfuma = false;
       // il tempo avanza al massimo di 100 ms a fotogramma: se la pagina va in secondo piano il video aspetta invece di saltare
       let fatto = 0, prima = performance.now();
       (function quadro() {
         if (!vivo()) { annullato = true; reg.stop(); return; }
         const adesso = performance.now(); fatto += Math.min(100, adesso - prima); prima = adesso;
         if (fatto >= tutto) { avanza(1); setTimeout(() => reg.stop(), 200); return; }
+        if (musica && !sfuma && fatto > tutto - 1600) { sfuma = true; musica.volume(0, 1.5); }
         const n = Math.floor(fatto / PASSO);
         Dossier.disegna(g, scene[n], Math.min(1, (fatto - n * PASSO) / 2300), fig);
         avanza(fatto / tutto);
@@ -2903,6 +2983,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
     const fila = el('div', 'fila'); fila.setAttribute('aria-hidden', 'true');
     caricaFigure().then((fig) => sceneDi(r).slice(0, 3).forEach((s) => { const q = document.createElement('canvas'); q.width = 270; q.height = 480; const g = q.getContext('2d'); g.scale(.25, .25); Dossier.disegna(g, s, 1, fig); fila.appendChild(q); }));
     c.appendChild(fila);
+    c.appendChild(el('p', 'nota', dt('La musica nasce dalla vostra chat: ogni nota della melodia è un messaggio. Chi scrive sceglie lo strumento, la lunghezza sceglie la nota.')));
     c.appendChild(bottone('bottone guardaFilm', dt('Guarda il film'), () => apriFilm(r)));
     return c;
   }
@@ -2915,7 +2996,7 @@ window.addEventListener('unhandledrejection', function (e) { var n = document.ge
   }
   function elencoDossier(r, d) {
     const u = el('ul', 'contiene');
-    [dt('un film di {0} scene, da salvare', sceneDi(r).length),
+    [dt('un film di {0} scene con la vostra musica, da salvare', sceneDi(r).length),
       d.prime.length === 1 ? dt('1 prima volta, con data e frase') : d.prime.length && dt('{0} prime volte, con data e frase', d.prime.length),
       d.confronto && dt('il confronto tra ieri e oggi'),
       d.ritorni.length === 1 ? dt('1 ritorno dopo il silenzio') : d.ritorni.length && dt('{0} ritorni dopo il silenzio', d.ritorni.length),

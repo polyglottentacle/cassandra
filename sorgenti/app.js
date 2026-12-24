@@ -284,7 +284,24 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   }
 
+  // ---- la musica del film ----
+  let audio = null, musicaSpenta = false;
+  function accendiAudio() { // va chiamata dentro il tocco, altrimenti il telefono la blocca
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return null;
+    try { if (!audio) audio = new A(); audio.resume(); return audio; } catch (e) { return null; }
+  }
+  function sottofondo(r, uscita) {
+    const d = dossierDi(r), hz = 32000;
+    if (!d.suono) { const x = Dossier.musica(d, Pizia.verdetto(r.st, r.etichetta).punti, hz); d.suono = audio.createBuffer(1, x.length, hz); d.suono.getChannelData(0).set(x); }
+    const fonte = audio.createBufferSource(), volume = audio.createGain();
+    fonte.buffer = d.suono; fonte.loop = true; volume.gain.value = 0;
+    fonte.connect(volume); volume.connect(uscita); fonte.start();
+    return { volume: (v, tempo) => { const g = volume.gain, ora = audio.currentTime; g.cancelScheduledValues(ora); g.setValueAtTime(g.value, ora); g.linearRampToValueAtTime(v, ora + tempo); }, ferma: () => { try { fonte.stop(); } catch (e) { /* già ferma */ } volume.disconnect(); } };
+  }
+
   async function apriFilm(r) {
+    accendiAudio();
     const tutte = sceneDi(r), libero = sbloccato(), scene = libero ? tutte : tutte.slice(0, PREMIUM.gratis);
     const fig = await caricaFigure();
     const fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -295,7 +312,7 @@
     tela.width = 720; tela.height = 1280; tela.setAttribute('role', 'img');
     const g = tela.getContext('2d'); g.scale(720 / Dossier.LARGO, 720 / Dossier.LARGO);
     const segni = scene.concat(libero ? [] : [null]).map(() => { const i = el('i'), d = el('b'); i.appendChild(d); barre.appendChild(i); return d; });
-    const DURA = 5200, ARRIVO = 2600; // ogni scena si compone in 2,6 s e resta ferma il resto
+    const DURA = Dossier.BATTUTA * 3000, ARRIVO = 2600; // ogni scena si compone in 2,6 s e resta ferma il resto
     let ora = 0, inizio = 0, passato = 0, pausa = fermo, vivo = true, registra = false;
     const muro = el('div', 'muro'); muro.hidden = true;
     if (!libero) {
@@ -311,7 +328,18 @@
     }
     const chiudi = bottone('icona', '×', () => film.close()); chiudi.setAttribute('aria-label', dt('Chiudi il film'));
     const ferma = bottone('icona', fermo ? '▶' : 'II', () => { pausa = !pausa; aggiornaPausa(); }); ferma.hidden = fermo;
-    function aggiornaPausa() { ferma.textContent = pausa ? '▶' : 'II'; ferma.setAttribute('aria-label', dt(pausa ? 'Riprendi' : 'Pausa')); inizio = performance.now() - passato; }
+    let musica = null; try { if (audio) musica = sottofondo(r, audio.destination); } catch (e) { /* il film va anche muto */ }
+    const nota = el('button', 'icona nota-musica'); nota.type = 'button'; nota.hidden = !musica;
+    nota.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muta" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>';
+    function aggiornaMusica() {
+      const suona = musica && !musicaSpenta && !registra && (!pausa || fermo);
+      if (musica) musica.volume(suona ? .55 : 0, .35);
+      nota.classList.toggle('spenta', musicaSpenta); nota.setAttribute('aria-label', dt(musicaSpenta ? 'Accendi la musica' : 'Spegni la musica'));
+    }
+    nota.onclick = () => { musicaSpenta = !musicaSpenta; accendiAudio(); aggiornaMusica(); };
+    const nascosta = () => { if (!audio) return; if (document.hidden) audio.suspend(); else audio.resume(); };
+    document.addEventListener('visibilitychange', nascosta);
+    function aggiornaPausa() { aggiornaMusica(); ferma.textContent = pausa ? '▶' : 'II'; ferma.setAttribute('aria-label', dt(pausa ? 'Riprendi' : 'Pausa')); inizio = performance.now() - passato; }
     const indietro = bottone('lato sx', '', () => vai(ora - 1)), avanti = bottone('lato dx', '', () => vai(ora + 1));
     indietro.setAttribute('aria-label', dt('Scena precedente')); avanti.setAttribute('aria-label', dt('Scena successiva'));
     const salvaScena = bottone('piano', dt('Salva la scena'), () => {
@@ -319,16 +347,16 @@
       Dossier.disegna(grande.getContext('2d'), scene[ora], 1, fig);
       grande.toBlob((b) => { if (b) consegnaFile(b, 'cassandra-' + (ora + 1) + '.png'); }, 'image/png');
     });
-    const formato = libero && window.MediaRecorder && tela.captureStream && ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((x) => MediaRecorder.isTypeSupported(x));
+    const formato = libero && window.MediaRecorder && tela.captureStream && ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1.42E01F,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9', 'video/webm'].find((x) => MediaRecorder.isTypeSupported(x));
     const stato = el('p', 'stato'); stato.setAttribute('role', 'status');
     let pronto = null;
     const salvaVideo = bottone('bottone', dt('Salva il video'), async () => {
       if (pronto) return consegnaFile(pronto, 'cassandra.' + (/mp4/.test(pronto.type) ? 'mp4' : 'webm'));
-      registra = true; salvaVideo.disabled = salvaScena.disabled = true; muro.hidden = true;
-      try { pronto = await registraFilm(scene, fig, formato, tela, g, (x) => { stato.textContent = dt('Preparo il video: {0}%. Tieni aperta questa pagina.', Math.round(x * 100)); }, () => vivo); stato.textContent = pronto ? dt('Il video è pronto') : ''; }
+      accendiAudio(); registra = true; aggiornaMusica(); salvaVideo.disabled = salvaScena.disabled = true; muro.hidden = true;
+      try { pronto = await registraFilm(r, scene, fig, formato, tela, g, (x) => { stato.textContent = dt('Preparo il video: {0}%. Tieni aperta questa pagina.', Math.round(x * 100)); }, () => vivo); stato.textContent = pronto ? dt('Il video è pronto') : ''; }
       catch (e) { stato.textContent = dt('Il video non è riuscito. Puoi salvare le scene una per una.'); }
       registra = false; salvaVideo.disabled = salvaScena.disabled = false;
-      if (vivo) vai(0);
+      if (vivo) { vai(0); aggiornaPausa(); }
     });
     salvaVideo.hidden = !formato;
     function vai(n) {
@@ -352,9 +380,9 @@
       requestAnimationFrame(giro);
     }
     film.onkeydown = (e) => { if (e.key === 'ArrowRight') vai(ora + 1); else if (e.key === 'ArrowLeft') vai(ora - 1); };
-    film.onclose = () => { vivo = false; film.remove(); if (tornaA && tornaA.focus) tornaA.focus(); };
+    film.onclose = () => { vivo = false; document.removeEventListener('visibilitychange', nascosta); if (musica) { musica.volume(0, .25); setTimeout(musica.ferma, 300); } film.remove(); if (tornaA && tornaA.focus) tornaA.focus(); };
     palco.append(tela, indietro, avanti, muro);
-    const testa = el('div', 'testa'); testa.append(barre, ferma, chiudi);
+    const testa = el('div', 'testa'); testa.append(barre, nota, ferma, chiudi);
     const tasti = el('div', 'tasti'); tasti.append(salvaScena, salvaVideo);
     sotto.append(tasti, stato, el('p', 'nota', dt('Le scene contengono nomi e frasi della chat: chiedi il permesso prima di pubblicarle.')));
     film.append(testa, palco, sotto);
@@ -362,22 +390,30 @@
     aggiornaPausa(); film.showModal(); vai(0); giro();
   }
   // Il film diventa un video in tempo reale, sul dispositivo: 3,4 secondi a scena.
-  function registraFilm(scene, fig, formato, tela, g, avanza, vivo) {
+  function registraFilm(r, scene, fig, formato, tela, g, avanza, vivo) {
     return new Promise((ok, no) => {
-      const flusso = tela.captureStream(30), pezzi = [], reg = new MediaRecorder(flusso, { mimeType: formato, videoBitsPerSecond: 5000000 });
-      const PASSO = 3400, tutto = PASSO * scene.length;
+      const flusso = tela.captureStream(30);
+      let presa = null, musica = null;
+      try { if (audio) { presa = audio.createMediaStreamDestination(); musica = sottofondo(r, presa); presa.stream.getAudioTracks().forEach((x) => flusso.addTrack(x)); } } catch (e) { /* video senza musica */ }
+      const attesa = () => { if (reg.state === 'recording' && document.hidden) reg.pause(); else if (reg.state === 'paused' && !document.hidden) reg.resume(); };
+      document.addEventListener('visibilitychange', attesa);
+      const pezzi = [], reg = new MediaRecorder(flusso, { mimeType: formato, videoBitsPerSecond: 5000000 });
+      const PASSO = Dossier.BATTUTA * 2000, tutto = PASSO * scene.length;
       let annullato = false;
       reg.ondataavailable = (e) => { if (e.data.size) pezzi.push(e.data); };
       reg.onerror = (e) => no(e.error || e);
-      reg.onstop = () => { flusso.getTracks().forEach((x) => x.stop()); if (annullato) ok(null); else if (!pezzi.length) no(new Error('vuoto')); else ok(new Blob(pezzi, { type: formato.split(';')[0] })); };
+      reg.onstop = () => { document.removeEventListener('visibilitychange', attesa); if (musica) musica.ferma(); flusso.getTracks().forEach((x) => x.stop()); if (annullato) ok(null); else if (!pezzi.length) no(new Error('vuoto')); else ok(new Blob(pezzi, { type: formato.split(';')[0] })); };
       Dossier.disegna(g, scene[0], 0, fig);
       reg.start(1000);
+      if (musica) musica.volume(.9, .3);
+      let sfuma = false;
       // il tempo avanza al massimo di 100 ms a fotogramma: se la pagina va in secondo piano il video aspetta invece di saltare
       let fatto = 0, prima = performance.now();
       (function quadro() {
         if (!vivo()) { annullato = true; reg.stop(); return; }
         const adesso = performance.now(); fatto += Math.min(100, adesso - prima); prima = adesso;
         if (fatto >= tutto) { avanza(1); setTimeout(() => reg.stop(), 200); return; }
+        if (musica && !sfuma && fatto > tutto - 1600) { sfuma = true; musica.volume(0, 1.5); }
         const n = Math.floor(fatto / PASSO);
         Dossier.disegna(g, scene[n], Math.min(1, (fatto - n * PASSO) / 2300), fig);
         avanza(fatto / tutto);
@@ -393,6 +429,7 @@
     const fila = el('div', 'fila'); fila.setAttribute('aria-hidden', 'true');
     caricaFigure().then((fig) => sceneDi(r).slice(0, 3).forEach((s) => { const q = document.createElement('canvas'); q.width = 270; q.height = 480; const g = q.getContext('2d'); g.scale(.25, .25); Dossier.disegna(g, s, 1, fig); fila.appendChild(q); }));
     c.appendChild(fila);
+    c.appendChild(el('p', 'nota', dt('La musica nasce dalla vostra chat: ogni nota della melodia è un messaggio. Chi scrive sceglie lo strumento, la lunghezza sceglie la nota.')));
     c.appendChild(bottone('bottone guardaFilm', dt('Guarda il film'), () => apriFilm(r)));
     return c;
   }
@@ -405,7 +442,7 @@
   }
   function elencoDossier(r, d) {
     const u = el('ul', 'contiene');
-    [dt('un film di {0} scene, da salvare', sceneDi(r).length),
+    [dt('un film di {0} scene con la vostra musica, da salvare', sceneDi(r).length),
       d.prime.length === 1 ? dt('1 prima volta, con data e frase') : d.prime.length && dt('{0} prime volte, con data e frase', d.prime.length),
       d.confronto && dt('il confronto tra ieri e oggi'),
       d.ritorni.length === 1 ? dt('1 ritorno dopo il silenzio') : d.ritorni.length && dt('{0} ritorni dopo il silenzio', d.ritorni.length),
