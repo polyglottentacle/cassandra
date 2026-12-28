@@ -2444,7 +2444,7 @@ window.LOCALE={
 </script>
 <script>
 // I film dei piatti: lo riscrive strumenti/metti-film.py. «veri» sono quelli partiti dalla foto vera del piatto di questo locale.
-const FILMATI={"piatti":["m1","b5","f5","sa1","d7","des1","des12","m3","s0","s00","s02","s03","s04","s05","m2","m4","m6","m7","s01","s06","s07","s1","s2"],"veri":[]}
+const FILMATI={"piatti":["m1","b5","f5","sa1","d7","des1","des12","m3","s0","s00","s02","s03","s04","s05","m2","m4","m6","m7","s01","s06","s07","s1","s2","m10","m11","m8","b1","b2","b3","b4","b6","m12"],"veri":[]}
 for(const id of FILMATI.piatti){
  const p=LOCALE.piatti.find(p=>p.id===id);if(!p)continue
  mediaURL[id+'.mp4']??='film/'+id+'.mp4';mediaURL[id+'.jpg']??='film/'+id+'.jpg'
@@ -2678,11 +2678,13 @@ function favorite(p){
  b.setAttribute('aria-pressed',String(on))
  return b
 }
+// un film si carica quando il piatto si avvicina e si toglie quando e lontano: tutti insieme pesano sul telefono
+const mettiFilm=v=>{if(!v.src)v.src=v.dataset.film},togliFilm=v=>{if(v.src){v.pause();v.removeAttribute('src');v.load()}}
 function filmStage(p){
  const film=h('video',{poster:cover(p),muted:true,loop:true,playsinline:true,preload:'metadata','aria-hidden':'true'})
- film.muted=true;film.playsInline=true;film.src=videoFile(p)
+ film.muted=true;film.playsInline=true;film.dataset.film=videoFile(p)
  const play=btn('play',()=>{
-  if(film.paused){film.dataset.stopped='';film.play().catch(()=>notice(tr('Video non disponibile','Video niet beschikbaar','Video unavailable')))}
+  if(film.paused){film.dataset.stopped='';mettiFilm(film);film.play().catch(()=>notice(tr('Video non disponibile','Video niet beschikbaar','Video unavailable')))}
   else{film.dataset.stopped='1';film.pause()}
  })
  const swap=()=>{
@@ -2767,7 +2769,7 @@ function favorites(){
   [box('empty',icon('heart'),tr('Tocca il cuore sul piatto per ritrovarlo qui.','Tik op het hartje bij een gerecht om het hier te bewaren.','Tap the heart on any dish to save it here.')),btn('primary',()=>dialog.close(),tr('Guarda il menu','Bekijk de kaart','Browse the menu'))],
   btn('link',profile,tr('I miei dati','Mijn gegevens','My data')))
 }
-let observer,frame=0,lastSection=''
+let observer,vicini,frame=0,lastSection=''
 function refreshPosition(){
  frame=0;motion()
  $('masthead').classList.toggle('solid',scrollY>35||tav.modo==='separati')
@@ -2810,7 +2812,8 @@ function embers(from,n=24){
  requestAnimationFrame(step)
 }
 function observe(){
- observer?.disconnect();lastSection=''
+ observer?.disconnect();vicini?.disconnect();lastSection=''
+ vicini=new IntersectionObserver(e=>{for(const x of e)(x.isIntersecting?mettiFilm:togliFilm)(x.target)},{rootMargin:'100% 0px'})
  const visible=new Map()
  observer=new IntersectionObserver(entries=>{
    for(const e of entries)visible.set(e.target,e.isIntersecting?e.intersectionRatio:0)
@@ -2818,10 +2821,10 @@ function observe(){
    for(const [v,r] of visible)if(r>ratio){best=v;ratio=r}
    for(const [v,r] of visible){
     if(document.hidden||dialog.open||r<.2||(!reduced.matches&&v!==best))v.pause()
-    else if(v===best&&!reduced.matches&&!v.dataset.stopped&&v.paused)v.play().catch(()=>{})
+    else if(v===best&&!reduced.matches&&!v.dataset.stopped&&v.paused){mettiFilm(v);v.play().catch(()=>{})}
    }
  },{threshold:[0,.2,.23,.32,.4,.5,.65,.82]})
- document.querySelectorAll('.stage video').forEach(v=>observer.observe(v));refreshPosition()
+ document.querySelectorAll('.stage video').forEach(v=>{observer.observe(v);vicini.observe(v)});refreshPosition()
 }
 </script>
 <script>
