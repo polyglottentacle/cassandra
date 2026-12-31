@@ -2444,7 +2444,7 @@ window.LOCALE={
 </script>
 <script>
 // I film dei piatti: lo riscrive strumenti/metti-film.py. «veri» sono quelli partiti dalla foto vera del piatto di questo locale.
-const FILMATI={"piatti":["m1","b5","f5","sa1","d7","des1","des12","m3","s0","s00","s02","s03","s04","s05","m2","m4","m6","m7","s01","s06","s07","s1","s2","m10","m11","m8","b1","b2","b3","b4","b6","m12","f6","sa2","sa3"],"veri":[]}
+const FILMATI={"piatti":["m1","b5","f5","sa1","d7","des1","des12","m3","s0","s00","s02","s03","s04","s05","m2","m4","m6","m7","s01","s06","s07","s1","s2","m10","m11","m8","b1","b2","b3","b4","b6","m12","f6","sa2","sa3","des10","des3","des6","des7","des9"],"veri":[]}
 for(const id of FILMATI.piatti){
  const p=LOCALE.piatti.find(p=>p.id===id);if(!p)continue
  mediaURL[id+'.mp4']??='film/'+id+'.mp4';mediaURL[id+'.jpg']??='film/'+id+'.jpg'

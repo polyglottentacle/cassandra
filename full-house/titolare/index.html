@@ -44,18 +44,22 @@ main.sala{padding:0 0 var(--barra);background:var(--night);color:#fffbf4;min-hei
 .restano{display:block;position:relative;z-index:1;text-align:center;font-size:13px;color:var(--fumo);padding-top:14px}
 .vuoto .carta{align-items:center;justify-content:center;text-align:center;background:none;color:inherit;box-shadow:none}.vuoto .crest{transform:scale(1.5);margin-bottom:14px}.vuoto strong{font:400 25px/1.1 var(--display)}.vuoto p{color:var(--fumo)}
 /* la sala */
-.sala .sala,#dentro .sala{position:relative;aspect-ratio:1/1.12;max-height:680px;margin:8px 12px 0;border-radius:22px;background:#381826;overflow:hidden}
+.sala .sala,#dentro .sala{position:relative;aspect-ratio:1/var(--r,1.12);max-height:calc(607px*var(--r,1.12));margin:8px 12px 0;border-radius:22px;background:#381826;overflow:hidden}
 #dentro .sala{margin:0}
-.pass,.banco,.porta{position:absolute;font-size:12px;color:var(--fumo);display:grid;place-items:center}
-.pass{top:0;left:22%;width:42%;height:7%;background:#4d2435;border-radius:0 0 12px 12px}.banco{right:0;top:12%;width:9%;height:62%;background:#4d2435;border-radius:12px 0 0 12px;writing-mode:vertical-rl}.porta{bottom:0;left:62%;width:26%;height:6%;border-top:2px solid var(--gold);color:var(--gold)}
+.luogo{position:absolute;font-size:12px;font-weight:440;line-height:1;color:var(--fumo);display:grid;place-items:center;min-height:0;background:#4d2435;border-radius:0 0 12px 12px}.luogo.giu{border-radius:12px 12px 0 0}.luogo.destra{border-radius:12px 0 0 12px;writing-mode:vertical-rl}.luogo.sinistra{border-radius:0 12px 12px 0;writing-mode:vertical-rl}
+.luogo.porta{background:none;color:var(--gold);border:0 solid var(--gold);border-radius:0}.porta.giu{border-top-width:2px}.porta.su{border-bottom-width:2px}.porta.destra{border-left-width:2px}.porta.sinistra{border-right-width:2px}
 .tav{position:absolute;transform:translate(-50%,-50%);flex-direction:column;gap:4px;min-height:0;font-size:12px;line-height:1.15;color:#fffbf4}
 .piano{width:86px;height:70px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid #a37f87;position:relative}
-.p2 .piano{width:74px;height:74px;border-radius:50%}.p8 .piano{width:138px}
+.f-tondo .piano{width:74px;height:74px;border-radius:50%}.f-lungo .piano{width:138px}.f-alto{flex-direction:row}.f-alto .piano{width:70px;height:138px}
 .piano strong{font-size:14px;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.num{position:absolute;left:-7px;top:-7px;min-width:23px;height:23px;border-radius:20px;display:grid;place-items:center;background:var(--night);color:var(--gold);font-weight:660;font-size:13px}
-.sedie{display:flex;gap:10px}.sedie i{width:19px;height:6px;border-radius:6px;background:#6d4150}.sedie i.piena{background:var(--gold)}
+.sedie{display:flex;justify-content:center;gap:clamp(3px,1.4vw,10px);width:86px}.f-tondo .sedie{width:60px}.f-lungo .sedie{width:130px}.f-alto .sedie{flex-direction:column;width:6px;height:130px}.sedie i{flex:0 1 19px;height:6px;border-radius:6px;background:#6d4150}.sedie i.piena{background:var(--gold)}
 .occupato .piano{background:var(--ruby);border-color:var(--ruby)}.pagato .piano{background:#ead9c6;border-color:#ead9c6;color:var(--ink)}.atteso .piano{border:1.5px dashed var(--gold);color:var(--gold)}
 .nuovo .piano{background:var(--gold);border-color:var(--gold);color:var(--wine)}.tav:disabled{opacity:.35;cursor:default}
 @media(prefers-reduced-motion:no-preference){.nuovo .piano{animation:chiama 1.5s ease-out infinite}@keyframes chiama{0%{box-shadow:0 0 0 0 #ffda8b99}80%,100%{box-shadow:0 0 0 17px #ffda8b00}}}
+/* sistema la sala */
+.modifica .tav,.modifica .luogo{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.modifica .piano{border-style:solid;border-color:var(--gold);background:#4d2435;color:#fffbf4}.modifica .luogo{color:var(--gold);outline:1px dashed #a37f87;outline-offset:-3px}.modifica .luogo:after{content:'';position:absolute;inset:-9px}
+.modifica .inmano{cursor:grabbing;z-index:3}.modifica .inmano .piano{background:var(--gold);color:var(--wine);box-shadow:0 10px 26px #0008}.modifica .male .piano{background:#f0b9a6;border-color:#ff8f70;color:#4a1208}
+.fermo .mosse{flex-wrap:wrap}.forme{display:grid;grid-template-columns:1fr 1fr;gap:10px}.forma{flex-direction:column;gap:10px;min-height:96px;border:1px solid var(--stroke);border-radius:14px;font-size:14px;padding:12px 6px}.forma i{display:block;width:34px;height:28px;border-radius:7px;background:#bba596}.forma .f-tondo{width:30px;height:30px;border-radius:50%}.forma .f-lungo{width:56px}.forma .f-alto{width:28px;height:44px}.forma[aria-pressed=true]{border:2px solid var(--wine);background:#f4e6d2}.forma[aria-pressed=true] i{background:var(--ruby)}
 /* ordini e liste */
 .ordine{border:1px solid var(--stroke);background:#fffdf9;border-radius:16px;padding:14px 16px;margin-bottom:12px;color:var(--ink)}.ordine.nuovo{border:2px solid #c98a2b}
 .riga{display:flex;align-items:center;justify-content:space-between;gap:12px}.ordine .riga strong{font:400 23px/1.1 var(--display);letter-spacing:-.03em}.ordine .stato{margin-left:auto}.stato{font-size:13px;font-weight:570;color:var(--ruby)}.quando{font-size:13px;color:var(--muted)}
@@ -82,12 +86,12 @@ dialog{inset:auto 0 0;margin:0 auto;width:min(100%,555px);max-width:100vw;max-he
 label{display:grid;gap:6px;font-size:15px;font-weight:540}.due{display:grid;grid-template-columns:1fr 1fr;gap:12px}.errore{color:#a32222}.errore:empty{display:none}
 #avviso{position:fixed;z-index:20;left:50%;bottom:calc(var(--barra) + 14px);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:.18s;background:#ffedc5;color:#34131e;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:560;width:max-content;max-width:90vw;box-shadow:0 3px 20px #0003}#avviso.su{opacity:1;transform:translate(-50%,0)}
 #stampa{display:none}
-@media(max-width:350px){#nav button{font-size:10px}.piano{width:74px}.p8 .piano{width:120px}.p2 .piano{width:66px;height:66px}.sala .sala{aspect-ratio:1/1.4}#insegna span:last-child{display:none}}
+@media(max-width:350px){#nav button{font-size:10px}.piano{width:74px}.f-lungo .piano{width:120px}.f-tondo .piano{width:66px;height:66px}.sedie{width:74px}.f-lungo .sedie{width:114px}.sala .sala{aspect-ratio:1/calc(var(--r,1.12)*1.25)}#insegna span:last-child{display:none}}
 @media(min-width:900px){
  body{padding-left:230px}#nav{inset:0 auto 0 0;width:230px;height:auto;display:flex;flex-direction:column;padding:92px 14px 20px;gap:6px}#nav button{font-stretch:96%;flex-direction:row;justify-content:flex-start;gap:14px;font-size:16px;padding:0 16px;min-height:54px;border-radius:14px}#nav [aria-current]{background:#4a2032}
  #cima{padding-left:24px;margin-left:-230px;padding-block:14px;z-index:6}main{padding:30px 34px 50px}main.sala{display:grid;grid-template-columns:minmax(300px,1fr) minmax(420px,1.5fr);align-items:start;padding:20px;min-height:calc(100vh - 72px)}
  .accanto{display:block;padding:4px 18px}.accanto .riga{justify-content:flex-start;align-items:baseline;padding:10px 0;border-top:1px solid #4d2435;font-size:15px}.accanto .riga>:nth-child(2){flex:1;color:var(--fumo)}main{margin-left:0}
- .sala .sala{margin:0;aspect-ratio:1/1.02;max-height:calc(100vh - 116px)}.colonne{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}main.menu,main.prenotazioni,main.serata{max-width:820px;margin-left:0}
+ .sala .sala{margin:0;aspect-ratio:auto;max-height:none;height:max(min(100vh - 116px,760px),366px*var(--r,1.12))}.colonne{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}main.menu,main.prenotazioni,main.serata{max-width:820px;margin-left:0}
  dialog{inset:0;margin:auto;border-radius:24px}#avviso{bottom:26px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -2242,7 +2246,10 @@ const giorno=t=>calendario(t-5*60*MIN),oggi=()=>giorno(Date.now()) // la serata 
 const nuovoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5)
 // Piantina d'esempio: si cambia con quella vera del locale. x e y in percentuale.
 const PIANTA=[['1',4,17,25],['2',4,46,25],['3',2,72,25],['4',4,19,53],['5',8,58,53],['6',2,17,81],['7',4,47,81]]
-const vuota=()=>({tavoli:PIANTA.map(([id,posti,x,y])=>({id,posti,x,y,stato:'libero'})),ordini:[],prenotazioni:[],incassi:[],menu:{},recensioni:[],chiamate:[],avvisi:[],google:'',suono:true,esempio:false})
+const LUOGHI=[['cucina','su',43],['bar','destra',43],['porta','giu',75]]
+// della piantina resta tutto, della serata niente
+const piantina=s=>({tavoli:s.tavoli.map(({id,posti,x,y,forma})=>({id,posti,x,y,...(forma&&{forma}),stato:'libero'})),luoghi:s.luoghi,...(s.alta&&{alta:s.alta}),...(s.mia&&{mia:true})})
+const vuota=()=>({luoghi:LUOGHI.map(([id,lato,p])=>({id,lato,p})),tavoli:PIANTA.map(([id,posti,x,y])=>({id,posti,x,y,stato:'libero'})),ordini:[],prenotazioni:[],incassi:[],menu:{},recensioni:[],chiamate:[],avvisi:[],google:'',suono:true,esempio:false})
 function esempio(){
  const s={...vuota(),giorno:oggi()},ora=Date.now(),t=i=>s.tavoli.find(x=>x.id===i),prezzo=id=>VOCE(id).prezzo
  const ordine=(tavolo,min,stato,...r)=>s.ordini.push({id:nuovoId(),tavolo,quando:ora-min*MIN,stato,righe:r.map(([id,q])=>({id,q,chi:null,prezzo:prezzo(id)}))})
@@ -2260,7 +2267,7 @@ function esempio(){
 const VOCE=id=>LOCALE.piatti.find(p=>p.id===id)
 function leggi(){
  try{// dal disco il browser puo ridare una copia vecchia: vince la piu recente
- const[a,b]=[localStorage.getItem(CHIAVE),DISCO&&storia.state?.[CHIAVE]].map(x=>x?JSON.parse(x):null),x=a&&b?(b.agg||0)>(a.agg||0)?b:a:a||b;if(x){const s={...vuota(),...x};return s.esempio&&s.giorno!==oggi()?{...esempio(),menu:s.menu,suono:s.suono,google:s.google}:s}}catch{}
+ const[a,b]=[localStorage.getItem(CHIAVE),DISCO&&storia.state?.[CHIAVE]].map(x=>x?JSON.parse(x):null),x=a&&b?(b.agg||0)>(a.agg||0)?b:a:a||b;if(x){const s={...vuota(),...x};return s.esempio&&s.giorno!==oggi()?{...(s.mia?{...vuota(),...piantina(s)}:esempio()),menu:s.menu,suono:s.suono,google:s.google}:s}}catch{}
  return VERO?vuota():esempio()
 }
 let S=leggi()
@@ -2306,10 +2313,11 @@ const raccontaStati=t=>Filo.manda({tipo:'stati',tavolo:t.id,stati:Object.fromEnt
 // ---- quello che arriva dai tavoli ----
 // Il menu manda sempre il tavolo intero: se un messaggio arriva due volte non succede niente.
 function arrivaTavolo(m){
- const t=tavolo(m.tavolo);if(!t)return null
+ let t=tavolo(m.tavolo)
  const vecchi=new Set(S.ordini.map(o=>o.id)),gruppi={}
  for(const r of m.righe)if(r.o)(gruppi[r.o]??=[]).push(r)
  const nuovi=Object.keys(gruppi).filter(o=>!vecchi.has(o)&&Date.now()-(gruppi[o][0].quando||0)<12*60*MIN)
+ if(!t){if(!nuovi.length)return null;t=aggiungiTavolo(m.tavolo)} // ha il suo QR ma non era nella piantina: l'ordine non si perde
  if(!t.telefoni?.includes(m.sid)){ // piu telefoni allo stesso tavolo: ognuno ha i suoi ordini, il conto del tavolo li somma
   if(!nuovi.length)return null // un tavolo gia chiuso: non si riapre
   if(t.stato==='libero')siede(t,m.persone.length,m.modo==='separati'?m.persone[0]:null)
@@ -2320,6 +2328,135 @@ function arrivaTavolo(m){
  const pagato=somma(m.pagati.filter(p=>!p.cassa).map(p=>p.cent)),cent=pagato-somma(S.incassi.filter(x=>x.sid===m.sid).map(x=>x.cent))
  if(cent>0)incassa(t,cent,{id:m.sid+':'+pagato,sid:m.sid,...(VERO&&{prova:true})})
  return{t,nuovi,cent:Math.max(0,cent)}
+}
+</script>
+<script>
+// La piantina: disegno, misure e «Sistema la sala». Tutto in percentuale, cosi vale su ogni schermo.
+// Le misure in pixel sono quelle di stile.css, prima sul telefono normale (366 px di sala) e poi su quello stretto (296 px).
+const FORME={quadro:[86,74,90],tondo:[74,66,94],lungo:[138,120,90],alto:[90,90,138]},LUNGHI={cucina:42,bar:62,porta:26},SPESSI={su:7,giu:6,destra:9,sinistra:9}
+const spesso=l=>l==='su'||l==='giu'?SPESSI[l]*1.12/alta():SPESSI[l] // in alto e in basso resta alto uguale anche se la sala si allunga
+const formaDi=t=>t.forma||(t.posti<=2?'tondo':t.posti>=6?'lungo':'quadro')
+// con tanti tavoli la sala si allunga, i tavoli non si rimpiccioliscono: restano toccabili
+const alta=()=>Math.max(1.12,Math.ceil(S.tavoli.length/3)*.38,S.alta||0)
+const lati=t=>{const[w,s,a]=FORME[formaDi(t)];return[Math.max(w/366,s/296)*100,a/(366*alta())*100]}
+const riquadro=(t,x=t.x,y=t.y)=>{const[w,a]=lati(t);return[x-w/2,y-a/2,x+w/2,y+a/2]}
+const riquadroLuogo=({id,lato,p})=>{const m=LUNGHI[id]/2,s=spesso(lato);return lato==='su'?[p-m,0,p+m,s]:lato==='giu'?[p-m,100-s,p+m,100]:lato==='destra'?[100-s,p-m,100,p+m]:[0,p-m,s,p+m]}
+const tocca=(a,b)=>a[0]<b[2]-.01&&b[0]<a[2]-.01&&a[1]<b[3]-.01&&b[1]<a[3]-.01
+function liberoIn(t,x,y,altri=S.tavoli){
+ const r=riquadro(t,x,y)
+ return r[0]>=0&&r[1]>=0&&r[2]<=100&&r[3]<=100&&!altri.some(o=>o.id!==t.id&&tocca(r,riquadro(o)))&&!S.luoghi.some(l=>tocca(r,riquadroLuogo(l)))
+}
+// il posto libero piu vicino a dove l'ha lasciato
+function vicino(t,x,y,altri){
+ if(liberoIn(t,x,y,altri))return{x,y}
+ for(let d=1.5;d<120;d+=1.5)for(let k=0;k<24;k++){const X=Math.round((x+d*Math.cos(k*Math.PI/12))*10)/10,Y=Math.round((y+d*Math.sin(k*Math.PI/12))*10)/10;if(liberoIn(t,X,Y,altri))return{x:X,y:Y}}
+ return null
+}
+// dopo un cambio di misure chi si trova addosso a un altro si sposta il meno possibile
+function assesta(primo){
+ for(;;){
+  const fermi=[],posti=new Map(),fila=primo?[primo,...S.tavoli.filter(t=>t!==primo)]:S.tavoli
+  for(const t of fila){const p=vicino(t,t.x,t.y,fermi);if(!p)break;posti.set(t,p);fermi.push({...t,...p})}
+  if(posti.size===fila.length||alta()>8){for(const[t,p]of posti)Object.assign(t,p);return}
+  S.alta=Math.round((alta()+.15)*100)/100 // non ci stanno: la sala si allunga
+ }
+}
+function metti(t,x=t.x,y=t.y){const p=vicino(t,x,y);if(p)Object.assign(t,p);else assesta(t)}
+const numeroLibero=()=>{let n=1;while(tavolo(String(n)))n++;return String(n)}
+function aggiungiTavolo(id,posti=4,forma){
+ const t={id,posti,x:50,y:50,stato:'libero',...(forma&&{forma})};S.tavoli.push(t)
+ // il primo posto libero, riga per riga; se non c'e la sala si allunga
+ for(;;){for(let y=Math.ceil(18/alta());y<=94;y+=2)for(let x=15;x<=86;x+=1)if(liberoIn(t,x,y))return Object.assign(t,{x,y});S.alta=Math.round((alta()+.15)*100)/100;if(S.alta>12)return t}
+}
+// un ordine non resta mai senza tavolo, nemmeno se un altro dispositivo l'ha tolto dalla piantina
+function ripara(){for(const id of new Set([...S.ordini.filter(o=>!o.chiuso),...S.chiamate].map(o=>o.tavolo)))if(!tavolo(id))aggiungiTavolo(id)}
+
+const NOMI={cucina:()=>tr('Cucina','Keuken','Kitchen'),bar:()=>'Bar',porta:()=>tr('Ingresso','Ingang','Entrance')}
+const dove=({id,lato,p})=>{const l=LUNGHI[id],s=spesso(lato);return lato==='su'||lato==='giu'?`left:${p-l/2}%;width:${l}%;height:${s}%;${lato==='su'?'top':'bottom'}:0`:`top:${p-l/2}%;height:${l}%;width:${s}%;${lato==='destra'?'right':'left'}:0`}
+const luogo=l=>sistema?h('button',{type:'button',className:`luogo ${l.id} ${l.lato}`,style:dove(l),'aria-label':NOMI[l.id]()+': '+tr('sposta','verplaats','move'),onpointerdown:e=>portaLuogo(e,l),onclick:()=>{if(mosso)return;const g=['su','destra','giu','sinistra'];appoggia(l,g[(g.indexOf(l.lato)+1)%4],50)}},NOMI[l.id]()):h('span',{className:`luogo ${l.id} ${l.lato}`,style:dove(l)},NOMI[l.id]())
+
+let sistema=false,mosso=false,inMano=false // inMano: mentre un tavolo e sotto il dito la pagina non si ridisegna
+function pianta(scegli){
+ const presi=new Map();for(const p of S.prenotazioni.filter(p=>p.stato==='confermata'&&p.quando-Date.now()<75*MIN&&giorno(p.quando)===oggi()).sort((a,b)=>a.quando-b.quando)){const t=S.tavoli.filter(t=>t.stato==='libero'&&t.posti>=p.persone&&!presi.has(t.id)).sort((a,b)=>a.posti-b.posti)[0];if(t)presi.set(t.id,p)}
+ const s=box('sala'+(sistema&&!scegli?' modifica':''),S.luoghi.map(l=>luogo(l)),S.tavoli.map(t=>{
+  const nuovo=ordiniDi(t).some(o=>o.stato==='nuovo'),p=presi.get(t.id),stato=t.stato==='libero'&&p?'atteso':t.stato,su=[Math.ceil(t.posti/2),Math.floor(t.posti/2)]
+  const righe=sistema&&!scegli?[t.posti+tr(' posti',' plaatsen',' seats'),'']:t.stato==='occupato'?[totaleDi(t)?euro(restoDi(t)):tr('Seduti','Zitten','Seated'),minuti(t.da)]:t.stato==='pagato'?[provaDi(t)?tr('Alla cassa','Naar kassa','At the till'):tr('Pagato','Betaald','Paid'),tuttoServito(t)?tr('riordina','opruimen','clear it'):tr('in arrivo','onderweg','on its way')]:p?[p.nome,ora(p.quando)]:[tr('Libero','Vrij','Free'),t.posti+tr(' posti',' plaatsen',' seats')]
+  const sedie=[0,1].map(l=>box('sedie '+(l?'giu':'su'),Array.from({length:Math.min(su[l],7)},(_,i)=>h('i',{className:t.persone>(l?su[0]+i:i)?'piena':''}))))
+  const b=h('button',{type:'button',className:`tav f-${formaDi(t)} ${stato}${nuovo?' nuovo':''}`,style:`left:${t.x}%;top:${t.y}%`,'aria-label':`${nomeT(t)}, ${righe.filter(Boolean).join(', ')}${nuovo?', '+tr('nuovo ordine','nieuwe bestelling','new order'):''}`,
+   ...(sistema&&!scegli?{onpointerdown:e=>portaTavolo(e,t),onkeydown:e=>spingi(e,t),onclick:()=>mosso||schedaPosto(t)}:{onclick:()=>scegli?scegli(t):schedaTavolo(t)})},sedie[0],box('piano',txt('num',t.id),forte(righe[0]),righe[1]&&txt('',righe[1])),sedie[1])
+  if(scegli)b.disabled=t.stato!=='libero';return b
+ }));s.style.setProperty('--r',alta());return s
+}
+
+// ---- sistema la sala ----
+const mia=()=>{S.mia=true;fatto()}
+function porta(e,muovi,lascia){
+ if(e.button)return
+ const el=e.currentTarget,s=el.parentElement.getBoundingClientRect(),x0=e.clientX,y0=e.clientY;mosso=false;inMano=true
+ try{el.setPointerCapture(e.pointerId)}catch{}
+ const m=v=>{if(v.pointerId!==e.pointerId)return;if(!mosso&&Math.hypot(v.clientX-x0,v.clientY-y0)<6)return;mosso=true;el.classList.add('inmano');muovi(el,(v.clientX-x0)/s.width*100,(v.clientY-y0)/s.height*100,(v.clientX-s.left)/s.width*100,(v.clientY-s.top)/s.height*100)}
+ const via=v=>{if(v.pointerId!==e.pointerId)return;for(const[k,f]of[['pointermove',m],['pointerup',via],['pointercancel',via]])el.removeEventListener(k,f);inMano=false;if(mosso){if(v.type==='pointerup')lascia();else disegna()}}
+ el.addEventListener('pointermove',m);el.addEventListener('pointerup',via);el.addEventListener('pointercancel',via)
+}
+function portaTavolo(e,t){
+ let x=t.x,y=t.y
+ // una piccola calamita: allinea con gli altri tavoli
+ const calamita=(v,k)=>S.tavoli.filter(o=>o!==t).map(o=>o[k]).find(a=>Math.abs(a-v)<1.6)??Math.round(v*10)/10
+ porta(e,(el,dx,dy)=>{const[w,a]=lati(t);x=calamita(Math.min(100-w/2,Math.max(w/2,t.x+dx)),'x');y=calamita(Math.min(100-a/2,Math.max(a/2,t.y+dy)),'y');el.style.left=x+'%';el.style.top=y+'%';el.classList.toggle('male',!liberoIn(t,x,y))},
+  ()=>{metti(t,x,y);mia()})
+}
+function spingi(e,t){
+ const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(!d)return
+ e.preventDefault();const x=t.x+d[0],y=t.y+d[1];if(!liberoIn(t,x,y))return
+ Object.assign(t,{x,y});S.mia=true;salva();e.currentTarget.style.left=x+'%';e.currentTarget.style.top=y+'%'
+}
+function appoggia(l,lato,p){
+ const m=LUNGHI[l.id]/2,prima={lato:l.lato,p:l.p};Object.assign(l,{lato,p:Math.round(Math.min(100-m,Math.max(m,p)))})
+ if(S.luoghi.some(o=>o!==l&&tocca(riquadroLuogo(o),riquadroLuogo(l)))){Object.assign(l,prima);avviso(tr('Lì c’è già qualcosa.','Daar staat al iets.','Something is already there.'));return disegna()}
+ assesta();mia()
+}
+function portaLuogo(e,l){
+ let lato=l.lato,p=l.p
+ porta(e,(el,dx,dy,x,y)=>{[lato]=Object.entries({su:y,giu:100-y,sinistra:x,destra:100-x}).sort((a,b)=>a[1]-b[1])[0];p=lato==='su'||lato==='giu'?x:y;const m=LUNGHI[l.id]/2;p=Math.min(100-m,Math.max(m,p));el.className=`luogo ${l.id} ${lato} inmano`;el.setAttribute('style',dove({id:l.id,lato,p}))},()=>appoggia(l,lato,p))
+}
+function passi(n,min,max,cambia){
+ const conta=h('output',{},n),b=(k,d,l)=>h('button',{type:'button',className:'tondo','aria-label':l,onclick:()=>{n=Math.min(max,Math.max(min,n+d));conta.textContent=n;cambia(n)}},icon(k))
+ return box('passo',b('minus',-1,tr('Uno in meno','Eén minder','One fewer')),conta,b('plus',1,tr('Uno in più','Eén meer','One more')))
+}
+const nomiForme=()=>({quadro:tr('Quadrato','Vierkant','Square'),tondo:tr('Tondo','Rond','Round'),lungo:tr('Lungo','Lang','Long'),alto:tr('Lungo in piedi','Lang, gedraaid','Long, turned')})
+function scegliForma(ora,cambia){
+ const r=box('forme',Object.entries(nomiForme()).map(([k,n])=>h('button',{type:'button',className:'forma','aria-pressed':String(k===ora),onclick:e=>{for(const b of r.children)b.setAttribute('aria-pressed',String(b===e.currentTarget));cambia(k)}},h('i',{className:'f-'+k}),n)))
+ r.setAttribute('role','group');r.setAttribute('aria-label',tr('Forma','Vorm','Shape'));return r
+}
+function schedaPosto(t){
+ const cambia=x=>{Object.assign(t,x);metti(t);mia()}
+ apri(nomeT(t),box('riga',forte(tr('Posti','Plaatsen','Seats')),passi(t.posti,1,20,n=>{const f=formaDi(t);cambia({posti:n,forma:f})})),scegliForma(formaDi(t),k=>cambia({forma:k})),
+  btn('primo',()=>foglio.close(),tr('Va bene','Klaar','Done')),
+  t.stato==='libero'?btn('secondo',()=>{S.tavoli=S.tavoli.filter(x=>x.id!==t.id);assesta();foglio.close();mia();avviso(nomeT(t)+tr(' tolto dalla sala',' weggehaald',' removed'))},tr('Togli questo tavolo','Haal deze tafel weg','Remove this table')):h('p',{className:'tenue'},tr('Questo tavolo è occupato: lo puoi togliere quando si libera.','Deze tafel is bezet: weghalen kan zodra hij vrij is.','This table is taken: you can remove it once it is free.')))
+}
+function nuovoTavolo(){
+ let posti=4,forma='quadro';const c=h('input',{type:'text',maxlength:6,required:true,autocomplete:'off',value:numeroLibero()}),e=h('p',{className:'errore',role:'alert'})
+ apri(tr('Nuovo tavolo','Nieuwe tafel','New table'),h('form',{onsubmit:v=>{v.preventDefault();const id=c.value.trim()
+   if(!/^[A-Za-z0-9-]{1,6}$/.test(id)){e.textContent=tr('Usa un numero o lettere, per esempio 8 o T1.','Gebruik een nummer of letters, bijvoorbeeld 8 of T1.','Use a number or letters, for example 8 or T1.');return}
+   if(S.tavoli.some(t=>t.id.toLowerCase()===id.toLowerCase())){e.textContent=nomeT(id)+tr(' c’è già.',' bestaat al.',' already exists.');return}
+   if(S.tavoli.length>=60){e.textContent=tr('Sessanta tavoli sono il massimo.','Zestig tafels is het maximum.','Sixty tables is the most.');return}
+   aggiungiTavolo(id,posti,forma);foglio.close();mia();avviso(nomeT(id)+tr(' aggiunto: trascinalo al suo posto',' toegevoegd: sleep hem naar zijn plek',' added: drag it into place'));document.querySelector('.tav:last-of-type')?.scrollIntoView({block:'center',behavior:calmo.matches?'auto':'smooth'})}},
+  h('label',{},tr('Numero del tavolo','Tafelnummer','Table number'),c),box('riga',forte(tr('Posti','Plaatsen','Seats')),passi(4,1,20,n=>posti=n)),scegliForma(forma,k=>forma=k),e,
+  VERO&&h('p',{className:'tenue'},tr('Qui funziona subito. Per ordinare dal telefono il tavolo ha bisogno del suo QR.','Hier werkt hij meteen. Om met de telefoon te bestellen heeft de tafel een eigen QR nodig.','It works here at once. To order by phone the table needs its own QR.')),
+  h('button',{type:'submit',className:'primo'},tr('Aggiungi','Toevoegen','Add'))));c.select()
+}
+function cartaSistema(){
+ const n=cose().length
+ return box('mazzo fermo',box('carta',box('capo',forte(tr('Sistema la sala','Richt de zaal in','Arrange the room'))),h('p',{},tr('Trascina i tavoli come sono nel locale. Tocca un tavolo per posti e forma. Anche cucina, bar e ingresso si spostano.','Sleep de tafels zoals ze in de zaak staan. Tik op een tafel voor plaatsen en vorm. Keuken, bar en ingang kun je ook verplaatsen.','Drag the tables to match your room. Tap a table for seats and shape. Kitchen, bar and entrance move too.')),n>0&&h('p',{className:'tenue'},tr('Intanto ci sono cose da fare: ','Intussen te doen: ','Meanwhile, things to do: ')+n),box('mosse',btn('primo',()=>{sistema=false;disegna()},tr('Fatto','Klaar','Done')),btn('dopo',nuovoTavolo,icon('plus'),tr('Aggiungi tavolo','Tafel toevoegen','Add table')))))
+}
+
+// ---- il campanello insiste ----
+// Un ordine o una chiamata che nessuno guarda suona di nuovo ogni 20 secondi; dopo un minuto suona piu forte. «Dopo» lo fa tacere.
+let suonato=0
+function insisti(){
+ const a=[...S.ordini.filter(o=>o.stato==='nuovo'&&!o.chiuso).map(o=>['o'+o.id,o.quando]),...S.chiamate.map(x=>['h'+x.id,x.quando||Date.now()])].filter(([k])=>!rimandate.includes(k))
+ document.title=(a.length?'('+a.length+') ':'')+'Full House · '+tr('Titolare','Eigenaar','Owner')
+ if(a.length&&Date.now()-suonato>=20000)campanello(a.some(([,q])=>Date.now()-q>60000))
 }
 </script>
 <script>
@@ -2349,10 +2486,11 @@ let orologio
 function avviso(x){const a=$('avviso');clearTimeout(orologio);(foglio.open?foglio:document.body).append(a);a.textContent=x;a.classList.add('su');orologio=setTimeout(()=>a.classList.remove('su'),2600)}
 // due note, come il campanello del pass
 let audio
-function campanello(){
- if(!S.suono)return
+function campanello(forte){
+ suonato=Date.now();if(!S.suono)return
+ try{navigator.vibrate?.(forte?[300,120,300,120,300]:[160,90,160])}catch{}
  try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume();const t=audio.currentTime
-  for(const[f,d]of[[988,0],[1319,.13]]){const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.16,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.7);o.connect(g).connect(audio.destination);o.start(t+d);o.stop(t+d+.75)}}catch{}
+  for(const[f,d]of forte?[[988,0],[1319,.13],[988,.5],[1319,.63]]:[[988,0],[1319,.13]]){const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(forte?.34:.16,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.7);o.connect(g).connect(audio.destination);o.start(t+d);o.stop(t+d+.75)}}catch{}
 }
 addEventListener('pointerdown',()=>{try{audio??=new AudioContext();audio.resume()}catch{}},{once:true})
 
@@ -2388,21 +2526,11 @@ function esce(carta,poi){
 }
 
 // ---- sala ----
-function pianta(scegli){
- const presi=new Map();for(const p of S.prenotazioni.filter(p=>p.stato==='confermata'&&p.quando-Date.now()<75*MIN&&giorno(p.quando)===oggi()).sort((a,b)=>a.quando-b.quando)){const t=S.tavoli.filter(t=>t.stato==='libero'&&t.posti>=p.persone&&!presi.has(t.id)).sort((a,b)=>a.posti-b.posti)[0];if(t)presi.set(t.id,p)}
- return box('sala',txt('pass',tr('Cucina','Keuken','Kitchen')),txt('banco','Bar'),txt('porta',tr('Ingresso','Ingang','Entrance')),S.tavoli.map(t=>{
-  const nuovo=ordiniDi(t).some(o=>o.stato==='nuovo'),p=presi.get(t.id),stato=t.stato==='libero'&&p?'atteso':t.stato,su=t.posti===2?[1,1]:[Math.ceil(t.posti/2),Math.floor(t.posti/2)]
-  const righe=t.stato==='occupato'?[totaleDi(t)?euro(restoDi(t)):tr('Seduti','Zitten','Seated'),minuti(t.da)]:t.stato==='pagato'?[provaDi(t)?tr('Alla cassa','Naar kassa','At the till'):tr('Pagato','Betaald','Paid'),tuttoServito(t)?tr('riordina','opruimen','clear it'):tr('in arrivo','onderweg','on its way')]:p?[p.nome,ora(p.quando)]:[tr('Libero','Vrij','Free'),t.posti+tr(' posti',' plaatsen',' seats')]
-  const sedie=[0,1].map(l=>box('sedie '+(l?'giu':'su'),Array.from({length:su[l]},(_,i)=>h('i',{className:t.persone>(l?su[0]+i:i)?'piena':''}))))
-  const b=h('button',{type:'button',className:`tav p${t.posti} ${stato}${nuovo?' nuovo':''}`,style:`left:${t.x}%;top:${t.y}%`,'aria-label':`${nomeT(t)}, ${righe.join(', ')}${nuovo?', '+tr('nuovo ordine','nieuwe bestelling','new order'):''}`,onclick:()=>scegli?scegli(t):schedaTavolo(t)},sedie[0],box('piano',txt('num',t.id),forte(righe[0]),txt('',righe[1])),sedie[1])
-  if(scegli)b.disabled=t.stato!=='libero';return b
- }))
-}
 function schedaTavolo(t){
  if(t.stato==='libero'){
-  let n=Math.min(2,t.posti);const conta=h('output',{},n),passo=(k,d,l)=>h('button',{type:'button',className:'tondo','aria-label':l,onclick:()=>{n=Math.min(t.posti,Math.max(1,n+d));conta.textContent=n}},icon(k))
+  let n=Math.min(2,t.posti)
   const attesi=S.prenotazioni.filter(p=>['arrivati','confermata'].includes(p.stato)&&giorno(p.quando)===oggi()&&p.persone<=t.posti).sort((a,b)=>a.quando-b.quando)
-  return apri(nomeT(t),box('riga',forte(tr('Quanti sono?','Met hoeveel?','How many?')),box('passo',passo('minus',-1,tr('Uno in meno','Eén minder','One fewer')),conta,passo('plus',1,tr('Uno in più','Eén meer','One more')))),btn('primo',()=>{siede(t,n);foglio.close();fatto()},tr('Fai sedere','Laat plaatsnemen','Seat them')),attesi.length>0&&[h('h3',{},tr('Oppure una prenotazione','Of een reservering','Or a booking')),attesi.map(p=>btn('scelta',()=>{siede(t,p.persone,p.nome);p.stato='seduti';p.tavolo=t.id;foglio.close();fatto()},forte(p.nome),txt('',ora(p.quando)+', '+gente(p.persone))))])
+  return apri(nomeT(t),box('riga',forte(tr('Quanti sono?','Met hoeveel?','How many?')),passi(n,1,t.posti,x=>n=x)),btn('primo',()=>{siede(t,n);foglio.close();fatto()},tr('Fai sedere','Laat plaatsnemen','Seat them')),attesi.length>0&&[h('h3',{},tr('Oppure una prenotazione','Of een reservering','Or a booking')),attesi.map(p=>btn('scelta',()=>{siede(t,p.persone,p.nome);p.stato='seduti';p.tavolo=t.id;foglio.close();fatto()},forte(p.nome),txt('',ora(p.quando)+', '+gente(p.persone))))])
  }
  if(t.stato==='pagato'&&provaDi(t))return apri(nomeT(t),h('p',{},tr('Nel menu hanno pagato per prova: niente soldi veri. Incassa alla cassa.','In het menu was het een proefbetaling: er is geen geld ontvangen. Reken af aan de kassa.','They paid as a test in the menu: no real money. Take payment at the till.')),ordiniDi(t).map(cartaOrdine),btn('primo',()=>{incassaDavvero(t);foglio.close()},tr('Incassato ','Ontvangen ','Payment taken ')+euro(provaDi(t))))
  if(t.stato==='pagato')return apri(nomeT(t),h('p',{},tr('Il conto è chiuso.','De rekening is betaald.','The bill is settled.')),ordiniDi(t).map(cartaOrdine),btn('primo',()=>{libera(t);foglio.close();fatto()},tr('Tavolo pronto','Tafel klaar','Table ready')))
@@ -2422,7 +2550,7 @@ function cartaOrdine(o){
 const pagine={
 sala(){
  const arrivi=S.prenotazioni.filter(p=>p.stato==='confermata'&&giorno(p.quando)===oggi()).sort((a,b)=>a.quando-b.quando),cucina=S.ordini.filter(o=>o.stato==='cucina'&&!o.chiuso).sort((a,b)=>a.quando-b.quando)
- return[box('lato',mazzo(),box('accanto',cucina.length>0&&[h('h3',{},tr(...STATI.cucina)),cucina.map(o=>box('riga',forte(nomeT(o.tavolo)),txt('',elenco(o.righe)),txt('',minuti(o.quando))))],arrivi.length>0&&[h('h3',{},tr('Prossimi arrivi','Volgende gasten','Arriving next')),arrivi.map(p=>box('riga',forte(ora(p.quando)),txt('',p.nome+', '+gente(p.persone))))])),pianta()]
+ return[box('lato',sistema?cartaSistema():mazzo(),box('accanto',cucina.length>0&&[h('h3',{},tr(...STATI.cucina)),cucina.map(o=>box('riga',forte(nomeT(o.tavolo)),txt('',elenco(o.righe)),txt('',minuti(o.quando))))],arrivi.length>0&&[h('h3',{},tr('Prossimi arrivi','Volgende gasten','Arriving next')),arrivi.map(p=>box('riga',forte(ora(p.quando)),txt('',p.nome+', '+gente(p.persone))))])),pianta()]
 },
 ordini(){
  const a=S.ordini.filter(o=>!o.chiuso),g=['nuovo','cucina','servito'].map(k=>[k,a.filter(o=>o.stato===k).sort((x,y)=>k==='servito'?y.quando-x.quando:x.quando-y.quando)])
@@ -2447,7 +2575,7 @@ serata(){
  return[testa(tr('La serata','De avond','Tonight')),box('cifra',txt('',tr('Incassato oggi','Ontvangen vandaag','Taken today')),forte(euro(inc)),h('p',{},euro(aperto+prova)+tr(' ancora sui tavoli, ',' nog open, ',' still open, ')+cop+tr(' coperti',' gasten',' covers')+(chiusi?', '+euro(Math.round(inc/chiusi))+tr(' a persona',' per persoon',' per person'):''))),
  h('section',{},h('h3',{},tr('I più ordinati','Meest besteld','Most ordered')),top.length?h('ol',{className:'top'},top.map(([k,q])=>h('li',{},txt('',per(VOCE(k).nome)),box('barra',h('i',{style:`width:${q/max*100}%`})),forte(q)))):h('p',{className:'tenue'},tr('Ancora niente.','Nog niets.','Nothing yet.'))),
  h('section',{},h('h3',{},tr('Recensioni','Recensies','Reviews'),txt('conta',S.recensioni.length)),h('p',{className:'tenue'},tr('Puoi rispondere a tutte. Le critiche non si cancellano: per questo i clienti si fidano.','Je kunt op alles antwoorden. Kritiek blijft staan: daarom vertrouwen gasten het.','You can reply to all of them. Criticism stays: that is why guests trust it.')),[...S.recensioni].sort((a,b)=>b.quando-a.quando).map(r=>box('rec',box('riga',forte(r.nome),r.esempio&&txt('tenue',tr('Esempio','Voorbeeld','Example')),h('span',{className:'stelle','aria-label':r.stelle+'/5'},Array.from({length:5},(_,i)=>txt(i<r.stelle?'on':'',icon('star'))))),txt('tenue',per(VOCE(r.piatto).nome)),per(r.commento)&&h('p',{},per(r.commento)),r.risposta?box('risp',forte(tr('La tua risposta','Jouw antwoord','Your reply')),h('p',{},r.risposta)):null,btn('link',()=>rispondi(r),r.risposta?tr('Cambia risposta','Antwoord wijzigen','Edit reply'):tr('Rispondi','Antwoord','Reply'))))),
- h('section',{className:'strumenti'},h('h3',{},tr('Strumenti','Hulpmiddelen','Tools')),h('button',{type:'button',className:'secondo','aria-pressed':String(S.suono),onclick:()=>{S.suono=!S.suono;fatto();campanello()}},S.suono?tr('Suono acceso','Geluid aan','Sound on'):tr('Suono spento','Geluid uit','Sound off')),btn('secondo',linkGoogle,S.google?tr('Link recensioni Google: a posto','Google-reviewlink: ingesteld','Google review link: set'):tr('Metti il link recensioni Google','Google-reviewlink instellen','Set the Google review link')),btn('secondo',()=>print(),tr('Stampa il foglio del giorno','Dagstaat afdrukken','Print the day sheet')),btn('secondo',()=>apri(tr('Nuova serata?','Nieuwe avond?','New evening?'),h('p',{},tr('Tavoli, ordini, prenotazioni e incassi si svuotano. Prezzi e piatti finiti restano.','Tafels, bestellingen, reserveringen en omzet worden leeg. Prijzen en uitverkochte gerechten blijven.','Tables, orders, bookings and takings are cleared. Prices and sold-out dishes stay.')),btn('primo',()=>{const vecchie=S.recensioni,via=S.tavoli.filter(t=>t.telefoni?.length).map(t=>({tipo:'libero',tavolo:t.id,sids:t.telefoni}));S={...vuota(),menu:S.menu,suono:S.suono,google:S.google,cursore:S.cursore,tavoli:S.tavoli.map(({id,posti,x,y})=>({id,posti,x,y,stato:'libero'})),ordini:S.ordini.map(o=>({...o,chiuso:true,righe:[]}))};if(VERO)S.recensioni=vecchie;for(const m of via)Filo.manda(m);foglio.close();fatto()},tr('Sì, parti da zero','Ja, begin opnieuw','Yes, start fresh')),btn('secondo',()=>foglio.close(),tr('No','Nee','No'))),tr('Parti da una serata vuota','Begin een lege avond','Start an empty evening')))]
+ h('section',{className:'strumenti'},h('h3',{},tr('Strumenti','Hulpmiddelen','Tools')),btn('secondo',()=>{sistema=true;vai('sala')},tr('Sistema i tavoli della sala','Tafels in de zaal inrichten','Arrange the tables in the room')),h('button',{type:'button',className:'secondo','aria-pressed':String(S.suono),onclick:()=>{S.suono=!S.suono;fatto();campanello()}},S.suono?tr('Suono acceso','Geluid aan','Sound on'):tr('Suono spento','Geluid uit','Sound off')),btn('secondo',linkGoogle,S.google?tr('Link recensioni Google: a posto','Google-reviewlink: ingesteld','Google review link: set'):tr('Metti il link recensioni Google','Google-reviewlink instellen','Set the Google review link')),btn('secondo',()=>print(),tr('Stampa il foglio del giorno','Dagstaat afdrukken','Print the day sheet')),btn('secondo',()=>apri(tr('Nuova serata?','Nieuwe avond?','New evening?'),h('p',{},tr('Tavoli, ordini, prenotazioni e incassi si svuotano. Prezzi e piatti finiti restano.','Tafels, bestellingen, reserveringen en omzet worden leeg. Prijzen en uitverkochte gerechten blijven.','Tables, orders, bookings and takings are cleared. Prices and sold-out dishes stay.')),btn('primo',()=>{const vecchie=S.recensioni,via=S.tavoli.filter(t=>t.telefoni?.length).map(t=>({tipo:'libero',tavolo:t.id,sids:t.telefoni}));S={...vuota(),menu:S.menu,suono:S.suono,google:S.google,cursore:S.cursore,...piantina(S),ordini:S.ordini.map(o=>({...o,chiuso:true,righe:[]}))};if(VERO)S.recensioni=vecchie;for(const m of via)Filo.manda(m);foglio.close();fatto()},tr('Sì, parti da zero','Ja, begin opnieuw','Yes, start fresh')),btn('secondo',()=>foglio.close(),tr('No','Nee','No'))),tr('Parti da una serata vuota','Begin een lege avond','Start an empty evening')))]
 }}
 const testa=(t,...a)=>box('testa',h('h1',{},t),a)
 const CAT={starter:['Antipasti','Voorgerechten','Starters'],main:['Secondi','Hoofdgerechten','Mains'],fish:['Pesce','Vis','Fish'],kids:['Bambini','Kinderen','Kids'],dessert:['Dolci','Desserts','Desserts'],coffee:['Caffè','Koffie','Coffee'],drink:['Bibite e birre','Fris en bier','Drinks & beers'],wine:['Vini','Wijnen','Wine']}
@@ -2480,8 +2608,10 @@ function nuovaPrenotazione(){
 const NAV=[['sala','table',['Sala','Zaal','Floor']],['ordini','cover',['Ordini','Bestellingen','Orders']],['prenotazioni','people',['Prenotazioni','Reserveringen','Bookings']],['menu','carte',['Menu','Kaart','Menu']],['serata','ticket',['Serata','Avond','Tonight']]]
 let pagina='sala',ultima=''
 function disegna(){
+ if(inMano)return // un tavolo e sotto il dito
+ ripara()
  const campo=document.activeElement?.closest?.('main input');if(campo&&pagina==='menu')return
- document.documentElement.lang=lang;document.title='Full House · '+tr('Titolare','Eigenaar','Owner')
+ document.documentElement.lang=lang;insisti()
  const n={ordini:S.ordini.filter(o=>o.stato==='nuovo'&&!o.chiuso).length,prenotazioni:S.prenotazioni.filter(p=>['attesa','arrivati'].includes(p.stato)).length}
  $('insegna').replaceChildren(mark(),h('span',{},LOCALE.nome));$('ora').textContent=ora(Date.now());$('lingua').value=lang;$('lingua').setAttribute('aria-label',tr('Lingua','Taal','Language'))
  $('esempio').hidden=!S.esempio;$('esempio').textContent=tr('Serata di esempio','Voorbeeldavond','Sample evening')
@@ -2492,7 +2622,7 @@ function disegna(){
  const m=document.querySelector('.mazzo .carta');if(m&&!calmo.matches&&(ultima!==pagina||document.querySelector('.mazzo').dataset.k!==prima))m.animate([{transform:'translateY(16px) rotate(-2deg)',opacity:.2},{}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})
  ultima=pagina;stampa()
 }
-function vai(k){pagina=k;document.activeElement?.blur();disegna()}
+function vai(k){if(k!=='sala')sistema=false;pagina=k;document.activeElement?.blur();disegna()}
 function stampa(){
  const l=S.prenotazioni.filter(p=>giorno(p.quando)===oggi()&&p.stato!=='annullata').sort((a,b)=>a.quando-b.quando)
  $('stampa').replaceChildren(h('h1',{},LOCALE.nome),h('p',{},new Date().toLocaleDateString(lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(S.esempio?' · '+tr('Serata di esempio','Voorbeeldavond','Sample evening'):'')),h('table',{},h('tr',{},[tr('Ora','Tijd','Time'),tr('Nome','Naam','Name'),tr('Persone','Personen','People'),tr('Tavolo','Tafel','Table'),tr('Nota','Opmerking','Note')].map(x=>h('th',{},x))),l.map(p=>h('tr',{},[ora(p.quando),p.nome,p.persone,p.tavolo||'',per(p.note)].map(x=>h('td',{},x)))),Array.from({length:Math.max(0,14-l.length)},()=>h('tr',{},Array.from({length:5},()=>h('td',{},'\u00a0'))))))
@@ -2507,13 +2637,15 @@ Filo.quando(m=>{
   if(r.nuovi.length){campanello();rimandate=rimandate.filter(k=>!r.nuovi.includes(k.slice(1)));avviso(nomeT(r.t)+tr(' ha ordinato',' heeft besteld',' has ordered'));raccontaStati(r.t)}
   else if(r.cent){if(VERO)campanello();avviso(nomeT(r.t)+(VERO?tr(' va alla cassa: ',' komt naar de kassa: ',' is coming to the till: '):tr(' ha pagato ',' heeft betaald: ',' has paid '))+euro(r.cent))}
  }
- if(m.tipo==='chiama'&&tavolo(m.tavolo)&&!S.chiamate.some(x=>x.id===m.id)){S.chiamate=S.chiamate.filter(x=>x.tavolo!==m.tavolo||x.nota!==m.nota);S.chiamate.push({id:m.id,tavolo:m.tavolo,nota:String(m.nota||'').slice(0,120)});if(m.nota)tavolo(m.tavolo).nota=String(m.nota).slice(0,120);fatto();campanello();avviso(nomeT(m.tavolo)+tr(' chiama',' roept',' is calling'))}
+ if(m.tipo==='chiama'&&!tavolo(m.tavolo))aggiungiTavolo(m.tavolo)
+ if(m.tipo==='chiama'&&!S.chiamate.some(x=>x.id===m.id)){S.chiamate=S.chiamate.filter(x=>x.tavolo!==m.tavolo||x.nota!==m.nota);S.chiamate.push({id:m.id,tavolo:m.tavolo,quando:Date.now(),nota:String(m.nota||'').slice(0,120)});if(m.nota)tavolo(m.tavolo).nota=String(m.nota).slice(0,120);fatto();campanello();avviso(nomeT(m.tavolo)+tr(' chiama',' roept',' is calling'))}
  if(m.tipo==='prenota'&&!S.prenotazioni.some(p=>p.id===m.id)){S.prenotazioni.push({id:m.id,nome:String(m.nome).slice(0,40),persone:m.persone,quando:+new Date(m.giorno+'T'+m.ora),stato:'attesa',...(m.tel&&{tel:m.tel})});fatto();campanello();avviso(m.nome+tr(' vuole prenotare',' wil reserveren',' wants to book'))}
  if(m.tipo==='recensione'&&!S.recensioni.some(r=>r.id===m.id)){const{tipo,...r}=m;S.recensioni.push(r);fatto();avviso(m.nome+tr(' ha dato ',' gaf ',' gave ')+m.stelle+tr(' stelle',' sterren',' stars'))}
  if(m.tipo==='togli-recensione'){S.recensioni=S.recensioni.filter(r=>r.id!==m.id||VERO&&r.segreto!==m.segreto);fatto()}
 })
 disegna();salva();raccontaMenu();Filo.manda({tipo:'cisei'})
 setInterval(()=>{if(!foglio.open&&!document.hidden&&!$('pagina').contains(document.activeElement))disegna()},20000)
+setInterval(insisti,5000)
 </script>
 <script>
 // Con l'archivio acceso, l'app del titolare vive su piu dispositivi insieme: telefono di Jan, tablet in cucina.
