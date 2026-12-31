@@ -77,6 +77,12 @@ input:not([type=checkbox]),textarea{display:block;width:100%;min-height:50px;pad
 .accanto{display:none}.rec{margin-top:12px;border-top:1px solid var(--stroke);padding:14px 0 6px}.rec p{margin-top:5px;font:italic 18px/1.4 var(--display)}.stelle{display:flex;gap:2px;margin-left:auto;color:#ae7222}.stelle .ico{width:15px;height:15px}.on .ico{fill:currentColor}
 .risp{margin-top:8px;padding-left:12px;border-left:2px solid var(--ruby);font-size:14px}.risp p{font:440 15px/1.4 var(--sans)}
 .strumenti{display:grid;gap:10px}
+/* Elena: si chiede scrivendo, le azioni sono bottoni */
+#elena{flex:none;gap:7px;padding:0 14px;border-radius:30px;background:var(--gold);color:var(--wine);font-size:14px;font-weight:640}#elena .ico{width:19px}
+.chat{display:flex;flex-direction:column;gap:14px;min-height:30svh}.dico{align-self:flex-end;max-width:86%;background:var(--wine);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 15px;overflow-wrap:anywhere}
+.dice{display:grid;gap:8px;justify-items:start}.dice p{font:400 19px/1.38 var(--display);overflow-wrap:anywhere}.tasto{border:1px solid var(--ruby);color:var(--ruby);border-radius:24px;padding:10px 18px;font-weight:570;text-align:left;justify-content:flex-start;line-height:1.25}
+.scrivi{position:sticky;bottom:0;background:var(--paper);padding:10px 0 calc(12px + env(safe-area-inset-bottom));gap:10px}.corpo:has(.chat){padding-bottom:0}
+.spunti{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.spunto{flex:none;border:1px solid var(--stroke);background:#fffdf9;border-radius:30px;padding:8px 14px;font-size:14px}.pieno{background:var(--wine);color:#fff;border-color:transparent;width:50px;height:50px}
 /* foglio */
 html:has(dialog[open]){overflow:hidden}
 dialog{inset:auto 0 0;margin:0 auto;width:min(100%,555px);max-width:100vw;max-height:92dvh;border:0;background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;overflow:hidden}dialog::backdrop{background:#140712b0}
@@ -86,7 +92,7 @@ dialog{inset:auto 0 0;margin:0 auto;width:min(100%,555px);max-width:100vw;max-he
 label{display:grid;gap:6px;font-size:15px;font-weight:540}.due{display:grid;grid-template-columns:1fr 1fr;gap:12px}.errore{color:#a32222}.errore:empty{display:none}
 #avviso{position:fixed;z-index:20;left:50%;bottom:calc(var(--barra) + 14px);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:.18s;background:#ffedc5;color:#34131e;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:560;width:max-content;max-width:90vw;box-shadow:0 3px 20px #0003}#avviso.su{opacity:1;transform:translate(-50%,0)}
 #stampa{display:none}
-@media(max-width:350px){#nav button{font-size:10px}.piano{width:74px}.f-lungo .piano{width:120px}.f-tondo .piano{width:66px;height:66px}.sedie{width:74px}.f-lungo .sedie{width:114px}.sala .sala{aspect-ratio:1/calc(var(--r,1.12)*1.25)}#insegna span:last-child{display:none}}
+@media(max-width:560px){#ora,#elena .ico{display:none}#elena{margin-left:auto;padding:0 12px}#cima{gap:10px}}@media(max-width:350px){#cima{gap:8px}#nav button{font-size:10px}.piano{width:74px}.f-lungo .piano{width:120px}.f-tondo .piano{width:66px;height:66px}.sedie{width:74px}.f-lungo .sedie{width:114px}.sala .sala{aspect-ratio:1/calc(var(--r,1.12)*1.25)}#insegna span:last-child{display:none}}
 @media(min-width:900px){
  body{padding-left:230px}#nav{inset:0 auto 0 0;width:230px;height:auto;display:flex;flex-direction:column;padding:92px 14px 20px;gap:6px}#nav button{font-stretch:96%;flex-direction:row;justify-content:flex-start;gap:14px;font-size:16px;padding:0 16px;min-height:54px;border-radius:14px}#nav [aria-current]{background:#4a2032}
  #cima{padding-left:24px;margin-left:-230px;padding-block:14px;z-index:6}main{padding:30px 34px 50px}main.sala{display:grid;grid-template-columns:minmax(300px,1fr) minmax(420px,1.5fr);align-items:start;padding:20px;min-height:calc(100vh - 72px)}
@@ -102,7 +108,7 @@ label{display:grid;gap:6px;font-size:15px;font-weight:540}.due{display:grid;grid
 </style>
 </head>
 <body>
-<header id="cima"><span id="insegna"></span><span id="esempio" hidden></span><span id="rete" role="status" hidden></span><span id="ora"></span><select id="lingua"><option value="it">IT</option><option value="nl">NL</option><option value="en">EN</option></select></header>
+<header id="cima"><span id="insegna"></span><span id="esempio" hidden></span><span id="rete" role="status" hidden></span><span id="ora"></span><button type="button" id="elena"></button><select id="lingua"><option value="it">IT</option><option value="nl">NL</option><option value="en">EN</option></select></header>
 <nav id="nav"></nav>
 <main id="pagina"></main>
 <div id="stampa"></div>
@@ -2613,8 +2619,8 @@ function disegna(){
  const campo=document.activeElement?.closest?.('main input');if(campo&&pagina==='menu')return
  document.documentElement.lang=lang;insisti()
  const n={ordini:S.ordini.filter(o=>o.stato==='nuovo'&&!o.chiuso).length,prenotazioni:S.prenotazioni.filter(p=>['attesa','arrivati'].includes(p.stato)).length}
- $('insegna').replaceChildren(mark(),h('span',{},LOCALE.nome));$('ora').textContent=ora(Date.now());$('lingua').value=lang;$('lingua').setAttribute('aria-label',tr('Lingua','Taal','Language'))
- $('esempio').hidden=!S.esempio;$('esempio').textContent=tr('Serata di esempio','Voorbeeldavond','Sample evening')
+ $('insegna').replaceChildren(mark(),h('span',{},LOCALE.nome));$('ora').textContent=ora(Date.now());$('elena').replaceChildren(icon('parla'),txt('','Elena'));$('elena').setAttribute('aria-label',tr('Chiedi a Elena','Vraag het Elena','Ask Elena'));$('lingua').value=lang;$('lingua').setAttribute('aria-label',tr('Lingua','Taal','Language'))
+ $('esempio').hidden=!S.esempio;$('esempio').textContent=tr('Serata di esempio','Voorbeeld\u00adavond','Sample evening')
  $('nav').replaceChildren(...NAV.map(([k,i,t])=>h('button',{type:'button','aria-current':pagina===k&&'page',onclick:()=>vai(k)},txt('ic',icon(i),n[k]>0&&h('b',{},n[k])),txt('',tr(...t)))))
  const y=scrollY,prima=document.querySelector('.mazzo')?.dataset.k
  $('pagina').className=pagina;$('pagina').replaceChildren(...pagine[pagina]().flat(9).filter(x=>x!=null&&typeof x!=='boolean'))
@@ -2627,6 +2633,7 @@ function stampa(){
  const l=S.prenotazioni.filter(p=>giorno(p.quando)===oggi()&&p.stato!=='annullata').sort((a,b)=>a.quando-b.quando)
  $('stampa').replaceChildren(h('h1',{},LOCALE.nome),h('p',{},new Date().toLocaleDateString(lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(S.esempio?' · '+tr('Serata di esempio','Voorbeeldavond','Sample evening'):'')),h('table',{},h('tr',{},[tr('Ora','Tijd','Time'),tr('Nome','Naam','Name'),tr('Persone','Personen','People'),tr('Tavolo','Tafel','Table'),tr('Nota','Opmerking','Note')].map(x=>h('th',{},x))),l.map(p=>h('tr',{},[ora(p.quando),p.nome,p.persone,p.tavolo||'',per(p.note)].map(x=>h('td',{},x)))),Array.from({length:Math.max(0,14-l.length)},()=>h('tr',{},Array.from({length:5},()=>h('td',{},'\u00a0'))))))
 }
+$('elena').onclick=()=>Elena.apri(true)
 $('lingua').onchange=e=>{lang=e.target.value;try{localStorage.setItem('fh:lang',lang)}catch{};document.activeElement.blur();disegna()}
 foglio.addEventListener('click',e=>{if(e.target===foglio)foglio.close()});foglio.addEventListener('close',()=>{document.body.append($('avviso'));$('dentro').replaceChildren()})
 Filo.quando(m=>{
@@ -2646,6 +2653,217 @@ Filo.quando(m=>{
 disegna();salva();raccontaMenu();Filo.manda({tipo:'cisei'})
 setInterval(()=>{if(!foglio.open&&!document.hidden&&!$('pagina').contains(document.activeElement))disegna()},20000)
 setInterval(insisti,5000)
+</script>
+<script>
+// Le parole del menu, in tre lingue: le usano Elena del cliente ed Elena del titolare. Niente rete: si legge solo locale.js.
+const Parole=(()=>{
+const P=LOCALE.piatti,CIBO=['starter','main','fish']
+const norm=s=>s.toLowerCase().replace(/(\d):(\d)/g,'$1.$2').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'`´]/g,' ').replace(/[^a-z0-9€.,?\s-]/g,' ').replace(/\s+/g,' ').trim()
+const testo=p=>norm([p.nome.nl,p.testo.nl,p.testo.en].join(' '))
+const CORPO=Object.fromEntries(P.map(p=>[p.id,testo(p)]))
+// nome, come lo chiede il cliente, come sta scritto nel menu
+const COSE=[
+ [['manzo','rund','beef'],/\b(manzo|bovin\w*|bistecc\w*|filetto|rund\w*|biefstuk|ossenhaas|beef|steaks?)\b/,/rund|ossenhaas|biefstuk|ribeye|steak|t-bone|entrecote/],
+ [['maiale','varken','pork'],/\b(maiale|suino|costine|pancetta|prosciutto|varken\w*|spareribs?|pork|bacon|ribs)\b/,/varken|spek|sparerib|pork|bacon|frikandel|zwijn/],
+ [['carne','vlees','meat'],/\b(carne|vlees|meat)\b/,/rund|ossenhaas|biefstuk|ribeye|steak|t-bone|entrecote|varken|spek|sparerib|pork|bacon|frikandel|kroket|kip|chicken|lam|kalf|veal|schnitzel|gehakt|meatball/],
+ [['pollo','kip','chicken'],/\b(pollo|kip|chicken|nuggets)\b/,/\bkip|chicken/],
+ [['agnello','lam','lamb'],/\b(agnello|lams?\w*|lamb)\b/,/\blam/],
+ [['gamberi','gamba’s','prawns'],/\b(gamber\w*|gambas?|garna\w*|prawns?|shrimps?)\b/,/gamba|prawn/],
+ [['salmone','zalm','salmon'],/\b(salmone|zalm\w*|salmon)\b/,/zalm|salmon/],
+ [['crostacei','schaaldieren','shellfish'],/\b(crostace\w*|schaaldier\w*|shellfish|crustacean\w*|granchio|krab|crab)\b/,/gamba|krab|crab/],
+ [['pesce','vis','fish'],/\b(pesc[ei]|vis|visgerecht\w*|fish|seafood)\b/,/zalm|tong|zeetang|visfilet|paling|sole|turbot|salmon|\beel/],
+ [['formaggio','kaas','cheese'],/\b(formagg\w*|kaas|cheese|camembert|brie)\b/,/kaas|camembert|brie|gorgonzola|parmez|mascarpone|cheese|munster/],
+ [['funghi','champignons','mushrooms'],/\b(fungh\w*|champignons?|paddenstoel\w*|mushrooms?)\b/,/champignon|funghi/],
+ [['cioccolato','chocolade','chocolate'],/\b(cioccolat\w*|chocola\w*|choco)\b/,/choco/],
+ [['gelato','ijs','ice cream'],/\b(gelat[oi]|ijs\w*|ice ?cream)\b/,/roomijs|kaneelijs|ice cream/],
+ [['zuppa','soep','soup'],/\b(zupp\w*|minestr\w*|soep|soup)\b/,/soep|soup|lentil/],
+ [['insalata','salade','salad'],/\b(insalat\w*|salade|salad)\b/,/salade|salad/],
+ [['carpaccio','carpaccio','carpaccio'],/\bcarpacci\w*\b/,/carpaccio/],
+ [['saté','saté','satay'],/\b(sate|satay|spiedin\w*)\b/,/sate|satay/],
+ [['birra','bier','beer'],/\b(birr\w*|bier\w*|pils|beers?)\b/,/tapbier|beer/],
+ [['vino rosso','rode wijn','red wine'],/\b(rosso|rood|rode|red)\b/,/huiswijn rood/],
+ [['vino bianco','witte wijn','white wine'],/\b(bianco|wit|witte|white)\b/,/huiswijn wit/],
+ [['analcolico','alcoholvrij','alcohol-free'],/\b(analcolic\w*|zonder alcohol|senza alcol\w*|alcohol.?free|soft drinks?|fris\w*)\b/,/coca|fanta|ice tea|appelsap|fristi/],
+ [['piccante','pittig','spicy'],/\b(piccant\w*|pittig\w*|spicy|hot dish|sambal)\b/,/sambal/],
+ [['da dividere','om te delen','to share'],/\b(divider\w*|condivid\w*|delen|share|sharing|tapas)\b/,/tapas|stokbrood ·|mandje/],
+ [['patatine','friet','fries'],/\b(patat\w*|friet\w*|frites|fries|chips)\b/,/friet/],
+ [['croccante','krokant','crispy'],/\b(croccant\w*|krokant\w*|knapperig\w*|crisp\w*|crunchy)\b/,/schnitzel|kroket|nugget|toast/],
+ [['fritto','gefrituurd','fried'],/\b(fritt\w*|gefrituurd\w*|frituur|fried|deep.?fried)\b/,/friet|kroket|frikandel|schnitzel|nugget|gebakken/],
+ [['verdure','groenten','vegetables'],/\b(verdur\w*|groente\w*|vegetables?|veggies)\b/,/groente|linzen|champignon/],
+ [['frutta','fruit','fruit'],/\b(frutta(?! a guscio)|fruit)\b/,/meloen|aardbei|banaan|kersen|seizoensfruit|vruchten|ananas/]
+]
+const NUMERI={un:1,una:1,uno:1,een:1,a:1,an:1,one:1,due:2,tre:3,quattro:4,cinque:5,twee:2,drie:3,vier:4,vijf:5,zes:6,two:2,three:3,four:4,five:5,six:6,sei:6,sette:7,otto:8,nove:9,dieci:10,zeven:7,acht:8,negen:9,tien:10,seven:7,eight:8,nine:9,ten:10}
+// quanto si somigliano due parole: chi scrive in fretta sbaglia una lettera
+function dista(a,b){if(Math.abs(a.length-b.length)>2)return 9;let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(r[j]+1,q[j-1]+1,r[j-1]+(a[i-1]!==b[j-1]));r=q}return r[b.length]}
+const COMUNI=new Set('full house lekker alle een van der grill glas koffie coffee the best beter iets big mixed tapbier gerecht vegetarisch mijn naam zijn coupe huiswijn wit rood droog zoet rose salade carpaccio gamba zalm gerookte saute sate ossenhaas uit het vet full plat rund pallet warm white lady cherry banana split irish spanish mexican french brother schone vieze munster atlantische turf gebakken tour france kinder steak lady'.split(' '))
+const pezzi=p=>norm(p.nome.nl).split(/[^a-z0-9]+/).filter(x=>x.length>2),conta={};for(const p of P)for(const x of new Set(pezzi(p)))conta[x]=(conta[x]||0)+1
+function nominati(q,larga){
+ const parole=q.split(/[^a-z0-9]+/),w=new Set(parole)
+ let t=P.filter(p=>{const z=pezzi(p);return z.length&&z.every(x=>w.has(x))&&!(z.length===1&&COMUNI.has(z[0]))})
+ t=t.filter(p=>!t.some(o=>o!==p&&pezzi(p).every(x=>pezzi(o).includes(x))&&pezzi(o).length>pezzi(p).length))
+ if(!t.length)t=P.filter(p=>pezzi(p).some(x=>x.length>3&&conta[x]<=2&&!COMUNI.has(x)&&w.has(x))).sort((a,b)=>CIBO.indexOf(b.categoria)-CIBO.indexOf(a.categoria))
+ if(!t.length&&larga)t=P.filter(p=>pezzi(p).some(x=>x.length>5&&conta[x]===1&&!COMUNI.has(x)&&parole.some(y=>y.length>4&&dista(x,y)<=(x.length>8?2:1))))
+ return t.slice(0,3)
+}
+// come la gente chiama le cose che nel menu hanno un altro nome. Piu codici = bisogna scegliere.
+const ALIAS=[
+ [/\b(fluitje\w*|birr\w* piccol\w*|klein\w* bier\w*|small beers?)\b/,['d6']],[/\b(vaasje\w*|birr\w* (?:grand\w*|medi\w*)|grot?e? bier\w*|large beers?)\b/,['d7']],[/\b(birr\w*|bier\w*|pils\w*|beers?)\b/,['d6','d7']],
+ [/\b(coc[ah]\w*|cola\w*|cokes?)\b/,['d1']],[/\b(fanta|aranciat\w*|sinas\w*|cassis)\b/,['d2']],[/\b(ice ?tea|te freddo|lipton)\b/,['d3']],[/\b(appelsap|succ\w*|apple juice)\b/,['d4']],[/\b(chocomel|fristi)\b/,['d5']],
+ [/\b(bianc\w* dolc\w*|zoet\w* wit\w*|wit\w* zoet\w*|sweet white)\b/,['w3']],[/\b(vin\w* ross\w*|ross[oi]|rode wijn\w*|rood|red wines?)\b/,['w1']],[/\b(vin\w* bianc\w*|bianc[oh]i?|witte wijn\w*|white wines?)\b/,['w2','w3']],[/\brose\b/,['w4']],[/\b(vin[oi]|wijn\w*|wines?)\b/,['w1','w2','w3','w4']],
+ [/\bespress\w*\b/,['c2']],[/\bcappuccin\w*\b/,['c3']],[/\bmacchiat\w*\b/,['c4']],[/\birish\b/,['c5']],[/\b(caffe|koffie\w*|coffees?)\b/,['c1']],
+ [/\b(schnitzels?|schnizels?|cotolett\w*|cutlets?)\b/,['m1']],[/\b(tomatensoep\w*|tomato soups?|zupp\w* (?:di )?pomodoro)\b/,['s2']],[/\b(zupp\w*|soep\w*|soups?)\b/,['s2','s02']],[/\b(pane|stokbrood|brood|bread)\b/,['s1']],[/\b(salmon\w* affumicat\w*|gerookte zalm|smoked salmon)\b/,['s05']],
+ [/\bcarpacci\w*\b/,['s04']],[/\brib ?eyes?\b/,['b5']],[/\b(kipsate|sate di pollo|chicken sate|chicken satay|kip sate)\b/,['sa1']],[/\bt bones?\b/,['b8']],[/\bspareribs?\b/,['m3']],[/\bcreme brulees?\b/,['des5']],[/\bcheese ?cakes?\b/,['des6']],[/\b(walnoot|coppa alle noci)\b/,['des11']]
+]
+const contiene=(p,c)=>c[2].test(CORPO[p.id])||c[0][0]==='pesce'&&(p.originale||[]).includes('Vis')
+const piano=s=>s.replace(/[^a-z0-9]+/g,' ').trim()
+const NOMI=P.map(p=>[p.id,piano(norm(p.nome.nl))]).filter(x=>x[1].includes(' ')).sort((a,b)=>b[1].length-a[1].length)
+// che cosa e questo pezzo di frase: un codice, piu codici fra cui scegliere, o niente
+function chiE(s){
+ const m=s.match(/\bzz(\d+)zz\b/);if(m)return[P[m[1]].id]
+ for(const[r,ids]of ALIAS)if(r.test(s))return ids
+ return nominati(s,true).map(p=>p.id)
+}
+const RIEMPI=/\b(ciao|buonasera|buongiorno|salve|hallo|hoi|hi|hello|io|noi|vorrei|vorremmo|voglio|vogliamo|prend\w*|ordin\w*|aggiung\w*|mett\w*|ci|mi|port\w*|puoi|potrei|potremmo|avere|dammi|dacci|per (?:me|noi|favore)|grazie|ancora|altr[oaei]|subito|anche|di|del|dell|della|delle|dei|degli|il|lo|la|le|gli|l|bicchier\w*|bottigli\w*|glas|glazen|glass|glasses|porzion\w*|ik|we|wij|wil|willen|graag|mag|mogen|doe|mij|maar|bestel\w*|nog|ook|neem|nemen|kunt|u|alstublieft|alsjeblieft|aub|de|het|can|could|i|have|get|ll|d|like|want|order|add|please|some|the|of|another|more|to|would|also|for|take|bring|us|me|just)\b/g
+const VUOLE=/\b(vorre\w*|vogli\w*|prend\w*|ordin\w*|aggiung\w*|mettimi|mettici|metti|port[aio]\w*|dammi|dacci|ik wil|we willen|graag|mag ik|mogen we|doe (?:mij|maar)|bestel\w*|neem|nemen|can i (?:have|get)|could (?:i|we)|i ll have|we ll have|i d like|i want|order|add|bring)\b/
+const N='\\d{1,2}|'+Object.keys(NUMERI).join('|'),TAGLIO=new RegExp(',|\\b(?:e|ed|en|and|plus|poi|dan|then)\\b|(?=\\s(?:'+N.split('|').filter(x=>!['a','an'].includes(x)).join('|')+')\\s)')
+// «due schnitzel e una birra» → righe sicure, righe da scegliere, pezzi non trovati
+function leggiOrdine(q){
+ let s=' '+q.replace(/[^a-z0-9, ]+/g,' ').replace(/\s+/g,' ')+' '
+ for(const[id,n]of NOMI)s=s.replace(new RegExp('\\b'+n.replace(/ /g,'(?: (?:and|en|e|n))? ')+'\\b','g'),'zz'+P.findIndex(p=>p.id===id)+'zz')
+ const r={righe:[],scegli:[],ignoti:[],conta:false,vuole:VUOLE.test(q)}
+ for(const x of s.split(TAGLIO)){
+  let k=' '+x.replace(RIEMPI,' ').replace(/\s+/g,' ').trim(),q1=1;const m=k.match(new RegExp('^ ('+N+')\\b'));if(m){q1=NUMERI[m[1]]||+m[1];r.conta=true;k=k.slice(m[0].length)}
+  const c=k.search(/\b(con|senza|met|zonder|with|without|no|geen)\b/),nota=c>0?k.slice(c).trim():'';if(c>0)k=k.slice(0,c)
+  k=k.trim();if(!k||q1<1)continue
+  const ids=chiE(k);if(!ids.length){r.ignoti.push(k);continue}
+  const y={q:Math.min(q1,20),nota,ids};if(ids.length>1)r.scegli.push(y);else{const g=r.righe.find(z=>z.ids[0]===ids[0]&&z.nota===nota);if(g)g.q+=y.q;else r.righe.push(y)}
+ }
+ return r
+}
+return{norm,CORPO,COSE,CIBO,NUMERI,nominati,contiene,chiE,leggiOrdine}
+})()
+</script>
+<script>
+// Elena per chi lavora in sala: legge la serata su questo telefono e risponde. Non inventa numeri e non fa niente da sola:
+// quando c'e qualcosa da cambiare mette un bottone, e lo tocca una persona.
+const Elena=(()=>{
+const{norm,COSE,NUMERI,contiene,chiE}=Parole
+const n3=a=>tr(...a),lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+tr('e','en','and')+' '+a.at(-1)
+const nome=i=>per(VOCE(i).nome),plur=(n,...a)=>n+' '+tr(...a[n===1?0:1])
+const aperti=()=>S.ordini.filter(o=>!o.chiuso),seduti=()=>S.tavoli.filter(t=>t.stato==='occupato'),attesi=()=>S.prenotazioni.filter(p=>['attesa','confermata','arrivati'].includes(p.stato)&&giorno(p.quando)===oggi()).sort((a,b)=>a.quando-b.quando)
+const vaiA=k=>()=>{foglio.close();vai(k)},apriT=t=>({t:tr('Apri il ','Open ','Open ')+nomeT(t).toLowerCase(),f:()=>schedaTavolo(tavolo(t.id)||t)})
+const vivo=o=>S.ordini.find(x=>x.id===o.id&&!x.chiuso) // la serata puo essere cambiata da un altro telefono: si riguarda al tocco
+const conta=righe=>{const m={};for(const r of righe)m[r.id]=(m[r.id]||0)+r.q;return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+const daCuocere=()=>conta(aperti().filter(o=>o.stato!=='servito').flatMap(o=>o.righe))
+const incassi=()=>S.incassi.filter(x=>giorno(x.quando)===oggi()),vero=()=>somma(incassi().filter(x=>!x.prova).map(x=>x.cent)),sospeso=()=>somma(S.tavoli.map(restoDi))+somma(S.tavoli.map(provaDi))
+const lente=()=>aperti().filter(o=>o.stato==='cucina').sort((a,b)=>a.quando-b.quando)
+const allergie=()=>[...S.tavoli.filter(t=>t.nota&&t.stato!=='libero').map(t=>nomeT(t)+': '+t.nota),...attesi().filter(p=>/allerg/i.test(JSON.stringify(p.note||''))).map(p=>p.nome+', '+ora(p.quando)+': '+per(p.note))]
+
+function situazione(){
+ const f=[],nuovi=aperti().filter(o=>o.stato==='nuovo'),l=lente(),a=attesi(),tardi=l.filter(o=>da(o.quando)>=15),al=allergie()
+ if(S.chiamate.length)f.push(lista(S.chiamate.map(x=>nomeT(x.tavolo)))+tr(S.chiamate.length>1?' chiamano.':' chiama.',S.chiamate.length>1?' roepen.':' roept.',S.chiamate.length>1?' are calling.':' is calling.'))
+ if(nuovi.length)f.push(plur(nuovi.length,['ordine da mandare in cucina','bestelling voor de keuken','order to send to the kitchen'],['ordini da mandare in cucina','bestellingen voor de keuken','orders to send to the kitchen'])+'.')
+ if(tardi.length)f.push(nomeT(tardi[0].tavolo)+tr(' aspetta da ',' wacht al ',' has waited ')+minuti(tardi[0].quando)+(tardi.length>1?tr(', e altri ',', en nog ',', and ')+(tardi.length-1)+tr(' oltre i 15.',' langer dan 15.',' more over 15.'):'.'))
+ else if(l.length)f.push(plur(l.length,['ordine in cucina, nei tempi','bestelling in de keuken, op tijd','order in the kitchen, on time'],['ordini in cucina, nei tempi','bestellingen in de keuken, op tijd','orders in the kitchen, on time'])+'.')
+ const s=seduti();f.push(s.length?plur(s.length,['tavolo occupato','tafel bezet','table taken'],['tavoli occupati','tafels bezet','tables taken'])+tr(' su ',' van de ',' of ')+S.tavoli.length+', '+euro(sospeso())+tr(' ancora da incassare.',' nog te ontvangen.',' still to collect.'):tr('Sala vuota.','De zaal is leeg.','The room is empty.'))
+ if(a.length)f.push(plur(a.length,['prenotazione ancora da sedere','reservering nog te plaatsen','booking still to seat'],['prenotazioni ancora da sedere','reserveringen nog te plaatsen','bookings still to seat'])+', '+gente(somma(a.map(p=>p.persone)))+'.')
+ if(al.length)f.push(tr('Attenzione alle allergie: ','Let op allergieën: ','Mind the allergies: ')+al.join('; ')+'.')
+ return{t:f.join(' ')}
+}
+// ---- azioni, sempre con un bottone ----
+function finito(ids,si){
+ const v=ids.filter(i=>!!S.menu[i]?.finito!==si);if(!v.length)return{t:lista(ids.map(nome))+(si?tr(': già segnato finito.',': staat al op uitverkocht.',': already marked sold out.'):tr(': è già in vendita.',': staat al op de kaart.',': already on sale.'))}
+ const fa=x=>()=>{for(const i of x)cambiaVoce(i,{finito:si});disegna();dice({t:lista(x.map(nome))+(si?tr(x.length>1?': finiti. I clienti lo vedono già.':': finito. I clienti lo vedono già.',': uitverkocht. Gasten zien het al.',': sold out. Guests can see it now.'):tr(': di nuovo in vendita.',': weer te bestellen.',': back on sale.')),tasti:[{t:tr('Annulla','Ongedaan maken','Undo'),f:()=>{for(const i of x)cambiaVoce(i,{finito:!si});disegna();dice({t:tr('Rimesso come prima.','Teruggezet.','Put back as it was.')})}}]})}
+ const verbo=si?tr('Segna finito: ','Uitverkocht: ','Mark sold out: '):tr('Rimetti in vendita: ','Weer te bestellen: ','Put back on sale: ')
+ return{t:v.length>1?tr('Quale di questi?','Welke van deze?','Which of these?'):si?tr('Lo tolgo dal menu dei clienti per oggi?','Voor vandaag van de kaart halen?','Take it off the guests’ menu for today?'):tr('Lo rimetto nel menu?','Weer op de kaart zetten?','Put it back on the menu?'),tasti:[...(v.length>1?[{t:(si?tr('Tutti finiti (','Allemaal op (','All sold out ('):tr('Tutti di nuovo (','Allemaal weer (','All back ('))+v.length+')',f:fa(v)}]:[]),...v.slice(0,8).map(i=>({t:verbo+nome(i),f:fa([i])}))]}
+}
+function qualePiatto(q){ // «il salmone» e un ingrediente: valgono tutti i piatti che lo hanno
+ const ing=COSE.filter(c=>c[1].test(q)&&!['carne','pesce','birra','vino rosso','vino bianco','verdure','patatine','analcolico','fritto'].includes(c[0][0])),diretti=chiE(q)
+ if(diretti.length===1&&!ing.length||diretti.length>1&&!ing.length)return diretti
+ const conIng=ing.length?LOCALE.piatti.filter(p=>contiene(p,ing[0])).map(p=>p.id):[]
+ return[...new Set([...diretti,...conIng])]
+}
+function prezzoNuovo(q){
+ const m=q.match(/\b(?:a|naar|op|to|at|voor|for)\s*(?:€\s*)?(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|euro)?[ .!?]*$/)||q.match(/(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|euro)/);if(!m)return null
+ const ids=chiE(q.replace(m[0],' '));if(!ids.length)return null
+ const[a,b='']=m[1].split(/[.,]/),cent=+a*100+ +((b+'00').slice(0,2)||0)
+ return{t:tr('Cambio il prezzo? Gli ordini già partiti tengono quello di prima.','Prijs wijzigen? Verstuurde bestellingen houden de oude prijs.','Change the price? Orders already sent keep the old one.'),tasti:ids.slice(0,6).map(i=>({t:nome(i)+': '+euro(prezzoDi(i))+tr(' diventa ',' wordt ',' becomes ')+euro(cent),f:()=>{const prima=prezzoDi(i);cambiaVoce(i,{prezzo:cent});disegna();dice({t:nome(i)+': '+euro(cent)+tr('. Il menu è già cambiato.','. De kaart is al aangepast.','. The menu has already changed.'),tasti:[{t:tr('Torna a ','Terug naar ','Back to ')+euro(prima),f:()=>{cambiaVoce(i,{prezzo:prima});disegna();dice({t:tr('Rimesso ','Teruggezet op ','Back to ')+euro(prima)+'.'})}}]})}}))}
+}
+const GIORNI=[/\b(domenica|zondag|sunday)\b/,/\b(lunedi|maandag|monday)\b/,/\b(martedi|dinsdag|tuesday)\b/,/\b(mercoledi|woensdag|wednesday)\b/,/\b(giovedi|donderdag|thursday)\b/,/\b(venerdi|vrijdag|friday)\b/,/\b(sabato|zaterdag|saturday)\b/]
+const NUM='\\d{1,2}|'+Object.keys(NUMERI).join('|')
+function leggiPrenotazione(crudo,q){
+ let r=q,ore=null,min=0,m;const num=x=>NUMERI[x]||+x
+ if(m=r.match(new RegExp('\\b(?:om )?half ('+NUM+')\\b'))){ore=num(m[1])-1;min=30}
+ else if(m=r.match(new RegExp('\\b(?:alle|ore|om|at|verso le|rond|around)\\s+(?:ore\\s+)?('+NUM+')(?:[.,](\\d{2}))?(?: ?(?:uur|pm|di sera))?( e mezz[ao]| e un quarto| thirty)?'))||r.match(/\b(\d{1,2})[.,](\d{2})\b()/)){ore=num(m[1]);min=m[2]?+m[2]:/mezz|thirty/.test(m[3]||'')?30:m[3]?15:0}
+ if(m)r=r.replace(m[0],' ; ');if(ore!==null&&ore<11)ore+=12
+ const p=r.match(new RegExp('\\b(?:in|per|da|siamo|met|voor|for|of|x)\\s+('+NUM+')\\b(?!\\s*(?:gennaio|januari))'))||r.match(new RegExp('\\b('+NUM+')\\s*(?:person\\w*|pers\\b|people|guests|gasten|coperti|man\\b)'))
+ const d=new Date();let detto=false;if(/\b(dopodomani|overmorgen|day after tomorrow)\b/.test(q)){d.setDate(d.getDate()+2);detto=true}else if(/\b(domani|morgen|tomorrow)\b/.test(q)){d.setDate(d.getDate()+1);detto=true}else{const g=GIORNI.findIndex(x=>x.test(q));if(g>=0){d.setDate(d.getDate()+((g-d.getDay()+7)%7||7));detto=true}}
+ const NO=/^(un|una|uno|il|la|tavolo|tavoli|per|in|alle|ore|domani|dopodomani|oggi|stasera|nuova|nuovo|een|tafel|voor|met|om|morgen|overmorgen|vandaag|vanavond|a|the|table|for|at|on|of|tomorrow|today|tonight|nome|naam|name|op|van|under|prenotazione|reservering|booking|reservation|persone|personen|people|uur)$/
+ const parole=crudo.replace(/^\s*\S+/,x=>/^(prenot|reserv|book|boek|aggiung|segna|nuov|nieuw|new|add)/i.test(x)?'':x).match(/[\p{L}'’-]+/gu)||[],buone=parole.filter(x=>{const k=norm(x);return!NO.test(k)&&!NUMERI[k]&&!GIORNI.some(g=>g.test(k))&&!/^(prenot|reserv|book|boek|half|mezz|quarto|sera|and|e|en|pm|gasten|guests|pers|man|coperti|siamo|da|verso|rond|around|le)/.test(k)})
+ const i=buone.findIndex(x=>/^\p{Lu}/u.test(x));let chi=buone[Math.max(0,i)];for(let j=i+1;i>=0&&j<buone.length&&/^\p{Lu}/u.test(buone[j]);j++)chi+=' '+buone[j]
+ if(ore!==null&&ore<24)d.setHours(ore,min,0,0)
+ return{nome:chi&&chi[0].toUpperCase()+chi.slice(1),persone:p&&num(p[1]),quando:ore!==null&&ore<24?+d:null,detto}
+}
+function prenota(crudo,q){
+ const p=leggiPrenotazione(crudo,q),manca=[!p.nome&&tr('il nome','de naam','the name'),!p.persone&&tr('quante persone','hoeveel personen','how many people'),!p.quando&&tr('l’ora','de tijd','the time')].filter(Boolean),modulo={t:tr('Apri il modulo','Open het formulier','Open the form'),f:nuovaPrenotazione}
+ if(manca.length)return{t:tr('Mi manca ','Ik mis nog ','I still need ')+lista(manca)+tr('. Scrivi per esempio: «prenota Marco in 4 domani alle 20».','. Schrijf bijvoorbeeld: “reserveer Marco met 4 morgen om 20 uur”.','. For example: “book Marco for 4 tomorrow at 8”.'),tasti:[modulo]}
+ if(p.quando<Date.now()-30*MIN&&!p.detto)return{t:ora(p.quando)+tr(' è già passata. Per un altro giorno dimmelo, per esempio «domani».',' is al voorbij. Zeg erbij welke dag, bijvoorbeeld “morgen”.',' has already passed. Tell me which day, for example “tomorrow”.'),tasti:[modulo]}
+ const quando=(giorno(p.quando)===oggi()?tr('oggi','vandaag','today'):new Date(p.quando).toLocaleDateString(lang,{weekday:'long',day:'numeric',month:'long'}))+', '+ora(p.quando)
+ return{t:p.nome+', '+gente(p.persone)+', '+quando+'.',tasti:[{t:tr('Salva la prenotazione','Reservering opslaan','Save the booking'),f:()=>{S.prenotazioni.push({id:nuovoId(),nome:p.nome,persone:p.persone,quando:p.quando,stato:'confermata',note:''});fatto();dice({t:tr('Segnata: ','Genoteerd: ','Saved: ')+p.nome+', '+quando+'.'})}},modulo]}
+}
+function delTavolo(t){
+ if(t.stato==='libero')return{t:nomeT(t)+tr(' è libero, ',' is vrij, ',' is free, ')+t.posti+tr(' posti.',' plaatsen.',' seats.'),tasti:[apriT(t)]}
+ const o=ordiniDi(t),f=[nomeT(t)+': '+[t.nome,t.persone&&gente(t.persone),minuti(t.da)].filter(Boolean).join(', ')+'.'];for(const x of o)f.push(tr(...STATI[x.stato])+': '+elenco(x.righe)+'.')
+ if(!o.length)f.push(tr('Non hanno ancora ordinato.','Nog niets besteld.','They have not ordered yet.'));else f.push(tr('Da incassare ','Te ontvangen ','To collect ')+euro(restoDi(t)+provaDi(t))+tr(' su ',' van ',' of ')+euro(totaleDi(t))+'.');if(t.nota)f.push(t.nota+'.')
+ return{t:f.join(' '),tasti:[...o.filter(x=>x.stato!=='servito').map(x=>({t:(x.stato==='nuovo'?tr('Manda in cucina: ','Naar de keuken: ','Send to kitchen: '):tr('Servito: ','Geserveerd: ','Served: '))+elenco(x.righe),f:()=>{const o=vivo(x);if(o&&o.stato===x.stato)avanza(o);dice(delTavolo(tavolo(t.id)||t))}})),apriT(t)]}
+}
+let ultimoDetto=[],lingua=null
+function rispondi(crudo){
+ const q=norm(crudo);if(!q)return null
+ const is=(...r)=>r.some(x=>x.test(q)),mt=q.match(/\b(?:tavolo|tafel|table)\s+([\w-]+)/),t=mt&&S.tavoli.find(x=>x.id.toLowerCase()===mt[1]),nPer=q.match(new RegExp('\\b(?:tavolo|posto|tafel|plek|plaats|table|room|seats?)\\s+(?:libero\\s+|vrij\\s+)?(?:per|voor|for)\\s+('+NUM+')\\b'))
+ if(is(/\b(prenota|prenotare|prenotami|segna una prenotazione|nuova prenotazione|reserveer|boek|nieuwe reservering|book|new booking)\b/))return prenota(crudo,q)
+ if(is(/\b(prezz\w*|metti|costa ora|prijs|zet|price|set|change|euro)\b/,/€/,/\bnaar \d/)&&/\d/.test(q)){const r=prezzoNuovo(q);if(r)return r}
+ const torna=is(/\b(di nuovo|ancora disponibil\w*|torna\w*|rimett\w*|e arrivat\w*|sono arrivat\w*|weer|terug op|back on|back in|available again)\b/),fin=is(/\b(finit[oaie]|esaurit\w*|terminat\w*|non c e piu|non abbiamo piu|(?:is|zijn|staat) op\b|op is\b|uitverkocht|sold out|ran out|out of|no more|is gone)\b/)
+ if(fin||torna){const pulita=q.replace(/\b(finit[oaie]|di nuovo|ancora|disponibil\w*|torna\w*|rimett\w*|arrivat\w*|weer|terug|op|uitverkocht|sold out|ran out|out of|no more|back on|back in|available again|gone|e|sono|il|lo|la|i|gli|le|de|het|is|zijn|the)\b/g,' '),ids=qualePiatto(pulita)
+  if(ids.length)return finito(ids,!torna)
+  const gia=Object.keys(S.menu).filter(i=>S.menu[i].finito);return{t:gia.length?tr('Finiti adesso: ','Nu uitverkocht: ','Sold out now: ')+lista(gia.map(nome))+'.':tr('Niente è segnato finito. Dimmi il piatto, per esempio «è finito il salmone».','Niets staat op uitverkocht. Noem het gerecht, bijvoorbeeld “de zalm is op”.','Nothing is marked sold out. Name the dish, for example “we ran out of salmon”.'),tasti:gia.map(i=>({t:tr('Rimetti in vendita: ','Weer te bestellen: ','Put back on sale: ')+nome(i),f:()=>{cambiaVoce(i,{finito:false});disegna();dice({t:nome(i)+tr(': di nuovo in vendita.',': weer te bestellen.',': back on sale.')})}}))}}
+ if(nPer||is(/\b(chi e alla porta|dove (?:li |le )?(?:metto|siedo|faccio sedere)|waar zet ik|where do i (?:seat|put))\b/)){
+  const n=nPer?NUMERI[nPer[1]]||+nPer[1]:attesi()[0]?.persone;if(n){const l=postoPer(n);if(l)return{t:nomeT(l)+tr(' è libero e ha ',' is vrij en heeft ',' is free and has ')+l.posti+tr(' posti.',' plaatsen.',' seats.'),tasti:[{t:tr('Fai sedere ','Laat plaatsnemen: ','Seat ')+gente(n),f:()=>{const y=tavolo(l.id)||l;if(y.stato==='libero'){siede(y,n);fatto()}dice(delTavolo(y))}}]}
+   const pag=S.tavoli.filter(x=>x.stato==='pagato'&&x.posti>=n),lib=S.tavoli.filter(x=>x.stato==='libero');return{t:tr('Nessun tavolo libero per ','Geen vrije tafel voor ','No free table for ')+n+'. '+(pag.length?lista(pag.map(nomeT))+tr(' ha pagato: riordina e si libera.',' heeft betaald: opruimen en hij is vrij.',' has paid: clear it and it’s free.'):somma(lib.map(x=>x.posti))>=n?tr('Unendo i liberi ci state: ','Vrije tafels samen kan wel: ','Joining free tables would work: ')+lib.map(x=>x.id+' ('+x.posti+')').join(', ')+'.':'')}}}
+ if(t)return delTavolo(t);if(mt&&/^\d+$/.test(mt[1]))return{t:tr('Il tavolo ','Tafel ','Table ')+mt[1]+tr(' non è in piantina.',' staat niet op de plattegrond.',' is not on the floor plan.')}
+ if(is(/\b(allerg\w*|intolleran\w*)\b/)){const a=allergie();return{t:a.length?a.join('. ')+'.':tr('Nessuna allergia segnalata finora. Vale solo quello che gli ospiti hanno scritto: chiedi sempre.','Nog geen allergie gemeld. Dit is alleen wat gasten hebben ingevuld: vraag het altijd na.','No allergies reported so far. This is only what guests wrote: always ask.')}}
+ if(is(/\b(cucin\w*|preparare|da fare|cuocere|keuken|klaarmaken|bereiden|kitchen|cook|prepare)\b/)){let m=daCuocere();const uno=chiE(q.replace(/\b(quant\w*|cucina|preparare|keuken|hoeveel|kitchen|how many|cook)\b/g,' ')),solo=m.filter(([i])=>uno.includes(i));if(uno.length&&(solo.length||/\b(quant|hoeveel|how many)/.test(q)))return{t:solo.length?solo.map(([i,n])=>n+' × '+nome(i)).join(', ')+'.':uno.map(nome).slice(0,2).join(', ')+tr(': nessuno in attesa.',': geen in de wacht.',': none waiting.')}
+  const bar=([i])=>['drink','wine','coffee'].includes(VOCE(i).categoria),q1=l=>l.map(([i,n])=>n+' × '+nome(i)).join(', ')+'.',cibo=m.filter(x=>!bar(x)),bere=m.filter(bar);return{t:m.length?(cibo.length?tr('In cucina: ','Keuken: ','Kitchen: ')+q1(cibo)+' ':'')+(bere.length?tr('Al bar: ','Bar: ','Bar: ')+q1(bere):''):tr('In cucina non c’è niente in attesa.','Er wacht niets in de keuken.','Nothing is waiting in the kitchen.'),tasti:[{t:tr('Vedi gli ordini','Bekijk de bestellingen','See the orders'),f:vaiA('ordini')}]}}
+ if(is(/\b(aspett\w*|attes\w*|ritardo|lent\w*|wacht\w*|te laat|traag|wait\w*|late|slow\w*)\b/)){const l=lente(),n=aperti().filter(o=>o.stato==='nuovo');return{t:(l.length?l.map(o=>nomeT(o.tavolo)+', '+minuti(o.quando)+': '+elenco(o.righe)).join('. ')+'.':tr('Nessuno aspetta dalla cucina.','Niemand wacht op de keuken.','Nobody is waiting on the kitchen.'))+(n.length?' '+tr('Ancora da mandare: ','Nog te versturen: ','Not sent yet: ')+n.map(o=>nomeT(o.tavolo)).join(', ')+'.':''),tasti:l.slice(0,4).map(o=>({t:tr('Servito: ','Geserveerd: ','Served: ')+nomeT(o.tavolo),f:()=>{const y=vivo(o);if(y?.stato==='cucina')avanza(y);dice(rispondi(tr('chi aspetta','wie wacht er','who is waiting')))}}))}}
+ if(is(/\b(deve (?:ancora )?pagare|devono pagare|non ha\w* pagato|apert[oi]|da incassare|conti|openstaand\w*|moet\w* (?:nog )?betalen|niet betaald|rekening\w*|owes?|unpaid|to collect|bills?|has to pay|have to pay)\b/)){const l=S.tavoli.filter(x=>restoDi(x)+provaDi(x)>0);return{t:l.length?l.map(x=>nomeT(x)+' '+euro(restoDi(x)+provaDi(x))+(provaDi(x)?tr(' (va alla cassa)',' (naar de kassa)',' (coming to the till)'):'')).join(', ')+tr('. In tutto ','. Samen ','. In total ')+euro(sospeso())+'.':tr('Nessun conto aperto.','Geen openstaande rekeningen.','No open bills.'),tasti:l.slice(0,4).map(apriT)}}
+ if(is(/\b(incass\w*|guadagn\w*|fatturat\w*|quanto abbiamo fatto|omzet|verdiend|ontvangen|kassa|takings|revenue|earned|how much (?:did|have) we|made (?:today|tonight))\b/)){const i=incassi(),c=somma(i.map(x=>x.persone));return{t:tr('Incassati oggi ','Vandaag ontvangen ','Taken today ')+euro(vero())+'. '+euro(sospeso())+tr(' ancora sui tavoli.',' nog op de tafels.',' still on the tables.')+(c?' '+tr('In media ','Gemiddeld ','On average ')+euro(Math.round(somma(i.map(x=>x.cent))/c))+tr(' a persona.',' per persoon.',' per person.'):'')}}
+ if(is(/\b(piu (?:vendut\w*|ordinat\w*)|cosa (?:va|tira|vende)|vend\w* di piu|meest (?:besteld|verkocht)|loopt goed|best ?sell\w*|most (?:ordered|sold)|popular)\b/)){const m=conta([...incassi().flatMap(x=>Object.entries(x.voci||{}).map(([id,q])=>({id,q}))),...seduti().flatMap(ordiniDi).flatMap(o=>o.righe)]).slice(0,5);return{t:m.length?tr('Finora: ','Tot nu toe: ','So far: ')+m.map(([i,n])=>nome(i)+' '+n).join(', ')+'.':tr('Ancora nessun ordine.','Nog geen bestellingen.','No orders yet.')}}
+ if(is(/\b(prenotazion\w*|chi (?:arriva|viene)|arriv\w*|reservering\w*|wie komt|bookings?|reservations?|who s coming|arriving)\b/)){const a=attesi();return{t:a.length?a.map(p=>ora(p.quando)+' '+p.nome+', '+gente(p.persone)+(per(p.note)?' ('+per(p.note)+')':'')).join('. ')+'.':tr('Oggi non arriva più nessuno su prenotazione.','Vandaag geen reserveringen meer.','No more bookings today.'),tasti:[{t:tr('Aggiungi una prenotazione','Reservering toevoegen','Add a booking'),f:nuovaPrenotazione}]}}
+ if(is(/\b(liber[oi]|vrij\w*|free|available)\b/)){const l=S.tavoli.filter(x=>x.stato==='libero');return{t:l.length?tr('Liberi: ','Vrij: ','Free: ')+l.map(x=>x.id+' ('+x.posti+tr(' posti',' plaatsen',' seats')+')').join(', ')+'.':tr('Tutti i tavoli sono presi.','Alle tafels zijn bezet.','All tables are taken.')}}
+ if(is(/\b(recension\w*|vot[oi]|stelle|recensie\w*|sterren|reviews?|ratings?|stars)\b/)){const r=S.recensioni,no=r.filter(x=>!x.risposta);return{t:r.length?plur(r.length,['recensione','recensie','review'],['recensioni','recensies','reviews'])+tr(', media ',', gemiddeld ',', average ')+(somma(r.map(x=>x.stelle))/r.length).toLocaleString(lang,{maximumFractionDigits:1})+tr(' su 5. ',' van 5. ',' out of 5. ')+(no.length?no.length+tr(' senza risposta.',' zonder antwoord.',' without a reply.'):tr('Hai risposto a tutte.','Alles is beantwoord.','You replied to all of them.'))+(r.some(x=>x.esempio)?' '+tr('Sono recensioni di esempio.','Dit zijn voorbeeldrecensies.','These are sample reviews.'):''):tr('Ancora nessuna recensione.','Nog geen recensies.','No reviews yet.'),tasti:no.slice(0,3).map(x=>({t:tr('Rispondi a ','Antwoord ','Reply to ')+x.nome,f:()=>rispondiA(x)}))}}
+ if(is(/\b(come (?:va|siamo)|situazione|adesso|riassunt\w*|punto|novita|hoe gaat|overzicht|stand van zaken|nu|how s it|how are we|status|overview|summary|now)\b/,/^(ciao|hoi|hallo|hi|hello|hey)\b/))return situazione()
+ if(is(/\b(grazie|bedankt|dank\w*|thanks?)\b/))return{t:tr('Buon lavoro!','Werk ze!','Have a good shift!')}
+ return{t:tr('Non ho capito, e non invento. Prova così:','Dat begrijp ik niet en ik verzin niets. Probeer dit:','I didn’t get that, and I won’t make it up. Try this:'),scelte:true}
+}
+const rispondiA=r=>window.rispondi(r) // la finestra della risposta sta in app.js
+const spunti=()=>[tr('Come siamo messi?','Hoe gaat het?','How are we doing?'),tr('Cosa c’è da preparare?','Wat moet de keuken maken?','What’s left to cook?'),tr('Chi aspetta?','Wie wacht er?','Who is waiting?'),tr('Chi deve pagare?','Wie moet nog betalen?','Who still has to pay?'),tr('Tavolo per 4','Tafel voor 4','Table for 4'),tr('È finito il salmone','De zalm is op','We ran out of salmon'),tr('Prenota Marco in 4 domani alle 20','Reserveer Marco met 4 morgen om 20 uur','Book Marco for 4 tomorrow at 8'),tr('Allergie di stasera','Allergieën vanavond','Allergies tonight')]
+let chat
+function mostra(){
+ if(!chat?.isConnected)return
+ chat.replaceChildren(...ultimoDetto.map((b,i)=>b.io?box('dico',b.t):box('dice',h('p',{},b.t),i===ultimoDetto.length-1&&(b.tasti||[]).map(t=>btn('tasto',t.f,t.t)))))
+ const io=[...chat.querySelectorAll('.dico')].at(-1);requestAnimationFrame(()=>{$('dentro').scrollTop=io?io.offsetTop-80:0})
+}
+function dice(r){ultimoDetto.push(r);ultimoDetto=ultimoDetto.slice(-30);if(chat?.isConnected)mostra();else apriElena()}
+function chiedi(d){const r=rispondi(d);if(!r)return;ultimoDetto.push({io:true,t:d});dice(r)}
+function apriElena(nuova){
+ if(nuova||lingua!==lang||!ultimoDetto.length){lingua=lang;ultimoDetto=[situazione()]}
+ const c=h('input',{type:'text',maxlength:200,autocomplete:'off',enterkeyhint:'send','aria-label':tr('Scrivi a Elena','Schrijf aan Elena','Write to Elena'),placeholder:tr('È finito il salmone…','De zalm is op…','We ran out of salmon…')})
+ chat=box('chat');chat.setAttribute('aria-live','polite')
+ apri('Elena',chat,h('form',{className:'scrivi',onsubmit:e=>{e.preventDefault();const v=c.value.trim();if(v){c.value='';chiedi(v)}}},box('spunti',spunti().map(s=>btn('spunto',()=>chiedi(s),s))),box('riga',c,h('button',{type:'submit',className:'tondo pieno','aria-label':tr('Invia','Verstuur','Send')},icon('right')))))
+ mostra()
+}
+return{apri:apriElena,rispondi,situazione,leggiPrenotazione}
+})()
 </script>
 <script>
 // Con l'archivio acceso, l'app del titolare vive su piu dispositivi insieme: telefono di Jan, tablet in cucina.
